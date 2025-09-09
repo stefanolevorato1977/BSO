@@ -1,0 +1,915 @@
+<!DOCTYPE html>  
+<html lang="it">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Eventi e Spettacoli - Ballando Sull'Onda Mobile</title>  
+    <link rel="preconnect" href="https://fonts.googleapis.com">  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">  
+      
+    <style>  
+        /* ===== RESET E BASE ===== */  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }  
+  
+        html {  
+            scroll-behavior: smooth;  
+            scroll-padding-top: 80px;  
+        }  
+  
+        body {  
+            font-family: 'Poppins', sans-serif;  
+            line-height: 1.6;  
+            color: #333;  
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);  
+            overflow-x: hidden;  
+        }  
+  
+        /* ===== VARIABILI COLORE LOGO BLU E BIANCO ===== */  
+        :root {  
+            --primary-color: #1e3a8a;  
+            --primary-light: #3b82f6;  
+            --primary-dark: #1e40af;  
+            --secondary-color: #0f172a;  
+            --accent-color: #06b6d4;  
+            --text-dark: #0f172a;  
+            --text-light: #475569;  
+            --bg-light: #f8fafc;  
+            --bg-blue: #eff6ff;  
+            --white: #ffffff;  
+            --shadow: 0 2px 15px rgba(30, 58, 138, 0.1);  
+            --shadow-hover: 0 8px 25px rgba(30, 58, 138, 0.2);  
+        }  
+  
+        /* ===== HEADER MOBILE ===== */  
+        .mobile-header {  
+            position: fixed;  
+            top: 0;  
+            left: 0;  
+            right: 0;  
+            background: var(--white);  
+            box-shadow: var(--shadow);  
+            z-index: 1000;  
+        }  
+  
+        .header-top {  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+            padding: 15px 20px;  
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));  
+        }  
+  
+        .logo h1 {  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 1.8rem;  
+            color: var(--white);  
+            font-weight: 700;  
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);  
+        }  
+  
+        .menu-toggle {  
+            background: none;  
+            border: none;  
+            font-size: 1.8rem;  
+            color: var(--white);  
+            cursor: pointer;  
+            padding: 5px;  
+            border-radius: 4px;  
+            transition: background-color 0.3s ease;  
+        }  
+  
+        .menu-toggle:hover {  
+            background-color: rgba(255,255,255,0.2);  
+        }  
+  
+        /* ===== NAVIGAZIONE MOBILE ===== */  
+        .mobile-nav {  
+            position: fixed;  
+            top: 70px;  
+            left: -100%;  
+            width: 280px;  
+            height: calc(100vh - 70px);  
+            background: var(--white);  
+            box-shadow: var(--shadow-hover);  
+            transition: left 0.3s ease;  
+            overflow-y: auto;  
+            z-index: 999;  
+        }  
+  
+        .mobile-nav.active {  
+            left: 0;  
+        }  
+  
+        .mobile-nav a {  
+            display: block;  
+            padding: 18px 25px;  
+            color: var(--text-dark);  
+            text-decoration: none;  
+            font-weight: 500;  
+            border-bottom: 1px solid #eee;  
+            transition: all 0.3s ease;  
+            font-size: 1.1rem;  
+        }  
+  
+        .mobile-nav a:hover,  
+        .mobile-nav a:active {  
+            background-color: var(--bg-blue);  
+            color: var(--primary-color);  
+            padding-left: 35px;  
+        }  
+  
+        .desktop-switch {  
+            margin: 20px;  
+            padding: 15px 0;  
+            border-top: 2px solid var(--primary-color);  
+        }  
+  
+        .desktop-switch button {  
+            width: 100%;  
+            padding: 12px;  
+            background: var(--primary-color);  
+            color: var(--white);  
+            border: none;  
+            border-radius: 8px;  
+            font-size: 1rem;  
+            font-weight: 600;  
+            cursor: pointer;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .desktop-switch button:hover {  
+            background: var(--secondary-color);  
+            transform: translateY(-2px);  
+        }  
+  
+        /* ===== HERO SECTION ===== */  
+        .hero-section {  
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 50%, var(--accent-color) 100%);  
+            color: var(--white);  
+            padding: 120px 20px 60px;  
+            text-align: center;  
+            margin-top: 70px;  
+        }  
+  
+        .hero-section h1 {  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 2.5rem;  
+            font-weight: 700;  
+            margin-bottom: 15px;  
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);  
+        }  
+  
+        .hero-section p {  
+            font-size: 1.1rem;  
+            opacity: 0.95;  
+            margin-bottom: 30px;  
+            line-height: 1.5;  
+        }  
+  
+        /* ===== CONTENUTO PRINCIPALE ===== */  
+        .main-content {  
+            padding: 0 0 100px;  
+        }  
+  
+        .container {  
+            max-width: 100%;  
+            margin: 0 auto;  
+            padding: 0 20px;  
+        }  
+  
+        .section {  
+            padding: 50px 0;  
+        }  
+  
+        .section-title {  
+            font-size: 2rem;  
+            color: var(--secondary-color);  
+            text-align: center;  
+            margin-bottom: 40px;  
+            font-weight: 700;  
+        }  
+  
+        /* ===== TIPI DI EVENTI ===== */  
+        .eventi-types {  
+            background: var(--bg-blue);  
+            padding: 40px 0;  
+        }  
+  
+        .types-grid {  
+            display: grid;  
+            gap: 20px;  
+            margin-bottom: 40px;  
+        }  
+  
+        .type-card {  
+            background: var(--white);  
+            padding: 25px;  
+            border-radius: 15px;  
+            box-shadow: var(--shadow);  
+            transition: all 0.3s ease;  
+            border-left: 5px solid var(--primary-color);  
+        }  
+  
+        .type-card:hover {  
+            transform: translateY(-3px);  
+            box-shadow: var(--shadow-hover);  
+        }  
+  
+        .type-icon {  
+            font-size: 2.5rem;  
+            margin-bottom: 15px;  
+            display: block;  
+        }  
+  
+        .type-title {  
+            font-size: 1.3rem;  
+            color: var(--secondary-color);  
+            font-weight: 600;  
+            margin-bottom: 10px;  
+        }  
+  
+        .type-desc {  
+            color: var(--text-light);  
+            line-height: 1.5;  
+        }  
+  
+        /* ===== EVENTI CARDS ===== */  
+        .eventi-list {  
+            display: grid;  
+            gap: 25px;  
+            margin-bottom: 40px;  
+        }  
+  
+        .evento-card {  
+            background: var(--white);  
+            border-radius: 15px;  
+            padding: 25px;  
+            box-shadow: var(--shadow);  
+            transition: all 0.3s ease;  
+            position: relative;  
+            overflow: hidden;  
+        }  
+  
+        .evento-card:hover {  
+            transform: translateY(-5px);  
+            box-shadow: var(--shadow-hover);  
+        }  
+  
+        .evento-status {  
+            position: absolute;  
+            top: 15px;  
+            right: 15px;  
+            padding: 5px 12px;  
+            border-radius: 20px;  
+            font-size: 0.8rem;  
+            font-weight: 600;  
+            text-transform: uppercase;  
+        }  
+  
+        .status-realizzato {  
+            background: #10b981;  
+            color: var(--white);  
+        }  
+  
+        .status-programmato {  
+            background: var(--accent-color);  
+            color: var(--white);  
+        }  
+  
+        .evento-date {  
+            color: var(--primary-color);  
+            font-weight: 600;  
+            font-size: 1.1rem;  
+            margin-bottom: 10px;  
+        }  
+  
+        .evento-title {  
+            font-size: 1.5rem;  
+            color: var(--secondary-color);  
+            font-weight: 700;  
+            margin-bottom: 10px;  
+            line-height: 1.3;  
+        }  
+  
+        .evento-location {  
+            color: var(--text-light);  
+            margin-bottom: 15px;  
+            font-weight: 500;  
+        }  
+  
+        .evento-desc {  
+            color: var(--text-dark);  
+            line-height: 1.6;  
+            margin-bottom: 15px;  
+        }  
+  
+        .evento-highlight {  
+            background: var(--bg-blue);  
+            padding: 15px;  
+            border-radius: 10px;  
+            color: var(--primary-color);  
+            font-weight: 600;  
+            text-align: center;  
+        }  
+  
+        /* ===== NEWSLETTER SECTION ===== */  
+        .newsletter-section {  
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));  
+            color: var(--white);  
+            padding: 40px 25px;  
+            border-radius: 20px;  
+            text-align: center;  
+            margin: 40px 0;  
+        }  
+  
+        .newsletter-title {  
+            font-size: 1.5rem;  
+            font-weight: 700;  
+            margin-bottom: 15px;  
+        }  
+  
+        .newsletter-desc {  
+            margin-bottom: 25px;  
+            opacity: 0.95;  
+            line-height: 1.5;  
+        }  
+  
+        .newsletter-form {  
+            display: flex;  
+            flex-direction: column;  
+            gap: 15px;  
+            max-width: 300px;  
+            margin: 0 auto;  
+        }  
+  
+        .newsletter-input {  
+            padding: 12px 15px;  
+            border: none;  
+            border-radius: 50px;  
+            font-size: 1rem;  
+            outline: none;  
+        }  
+  
+        .newsletter-btn {  
+            padding: 12px 25px;  
+            background: var(--white);  
+            color: var(--primary-color);  
+            border: none;  
+            border-radius: 50px;  
+            font-weight: 600;  
+            cursor: pointer;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .newsletter-btn:hover {  
+            background: var(--bg-light);  
+            transform: translateY(-2px);  
+        }  
+  
+        .privacy-note {  
+            font-size: 0.9rem;  
+            opacity: 0.8;  
+            margin-top: 15px;  
+        }  
+  
+        /* ===== PARTECIPA SECTION ===== */  
+        .partecipa-section {  
+            background: var(--bg-blue);  
+            padding: 40px 25px;  
+            border-radius: 20px;  
+            text-align: center;  
+            margin: 40px 0;  
+        }  
+  
+        .partecipa-title {  
+            font-size: 1.5rem;  
+            color: var(--secondary-color);  
+            font-weight: 700;  
+            margin-bottom: 15px;  
+        }  
+  
+        .partecipa-desc {  
+            color: var(--text-dark);  
+            margin-bottom: 25px;  
+            line-height: 1.6;  
+        }  
+  
+        .partecipa-features {  
+            display: grid;  
+            gap: 15px;  
+            margin-bottom: 25px;  
+        }  
+  
+        .feature-item {  
+            background: var(--white);  
+            padding: 15px;  
+            border-radius: 10px;  
+            box-shadow: var(--shadow);  
+        }  
+  
+        .feature-item strong {  
+            color: var(--primary-color);  
+        }  
+  
+        /* ===== CONTATTI EVENTI ===== */  
+        .contatti-eventi {  
+            background: var(--white);  
+            padding: 30px;  
+            border-radius: 15px;  
+            box-shadow: var(--shadow);  
+            text-align: center;  
+            margin: 30px 0;  
+        }  
+  
+        .contatti-title {  
+            color: var(--secondary-color);  
+            font-size: 1.3rem;  
+            font-weight: 600;  
+            margin-bottom: 20px;  
+        }  
+  
+        .contatti-grid {  
+            display: grid;  
+            gap: 15px;  
+        }  
+  
+        .contatto-item {  
+            padding: 15px;  
+            background: var(--bg-blue);  
+            border-radius: 10px;  
+        }  
+  
+        .contatto-nome {  
+            font-weight: 700;  
+            color: var(--secondary-color);  
+            margin-bottom: 5px;  
+        }  
+  
+        .contatto-item a {  
+            color: var(--primary-color);  
+            text-decoration: none;  
+            font-weight: 600;  
+        }  
+  
+        /* ===== BACK TO HOME ===== */  
+        .back-home {  
+            text-align: center;  
+            margin: 40px 0;  
+        }  
+  
+        .btn-home {  
+            display: inline-block;  
+            padding: 15px 30px;  
+            background: var(--primary-color);  
+            color: var(--white);  
+            text-decoration: none;  
+            border-radius: 50px;  
+            font-weight: 600;  
+            transition: all 0.3s ease;  
+            box-shadow: var(--shadow);  
+        }  
+  
+        .btn-home:hover {  
+            background: var(--primary-dark);  
+            transform: translateY(-2px);  
+            box-shadow: var(--shadow-hover);  
+        }  
+  
+        /* ===== QUICK ACTIONS ===== */  
+        .quick-actions {  
+            position: fixed;  
+            bottom: 0;  
+            left: 0;  
+            right: 0;  
+            background: var(--white);  
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);  
+            padding: 15px 20px;  
+            z-index: 900;  
+        }  
+  
+        .actions-grid {  
+            display: grid;  
+            grid-template-columns: repeat(3, 1fr);  
+            gap: 10px;  
+            max-width: 300px;  
+            margin: 0 auto;  
+        }  
+  
+        .action-btn {  
+            display: flex;  
+            flex-direction: column;  
+            align-items: center;  
+            padding: 12px 8px;  
+            text-decoration: none;  
+            color: var(--text-dark);  
+            border-radius: 10px;  
+            transition: all 0.3s ease;  
+            background: var(--bg-blue);  
+        }  
+  
+        .action-btn:hover,  
+        .action-btn:active {  
+            background: var(--primary-color);  
+            color: var(--white);  
+            transform: translateY(-2px);  
+        }  
+  
+        .action-icon {  
+            font-size: 1.4rem;  
+            margin-bottom: 4px;  
+        }  
+  
+        .action-text {  
+            font-size: 0.8rem;  
+            font-weight: 500;  
+            text-align: center;  
+            line-height: 1.2;  
+        }  
+  
+        /* ===== OVERLAY MENU ===== */  
+        .mobile-nav.active::before {  
+            content: '';  
+            position: fixed;  
+            top: 70px;  
+            left: 280px;  
+            right: 0;  
+            bottom: 0;  
+            background: rgba(0,0,0,0.5);  
+            z-index: -1;  
+        }  
+  
+        /* ===== MEDIA QUERIES ===== */  
+        @media screen and (max-width: 480px) {  
+            .hero-section h1 {  
+                font-size: 2rem;  
+            }  
+              
+            .evento-title {  
+                font-size: 1.3rem;  
+            }  
+              
+            .newsletter-form {  
+                flex-direction: column;  
+            }  
+              
+            .actions-grid {  
+                grid-template-columns: repeat(2, 1fr);  
+                gap: 15px;  
+            }  
+              
+            .action-btn {  
+                flex-direction: row;  
+                justify-content: flex-start;  
+                padding: 15px;  
+            }  
+              
+            .action-icon {  
+                margin-bottom: 0;  
+                margin-right: 10px;  
+            }  
+        }  
+  
+        @media screen and (max-width: 360px) {  
+            .container {  
+                padding: 0 15px;  
+            }  
+              
+            .hero-section {  
+                padding: 100px 15px 50px;  
+            }  
+        }  
+  
+        /* ===== ANIMAZIONI ===== */  
+        @keyframes fadeInUp {  
+            from {  
+                opacity: 0;  
+                transform: translateY(30px);  
+            }  
+            to {  
+                opacity: 1;  
+                transform: translateY(0);  
+            }  
+        }  
+  
+        .evento-card,  
+        .type-card {  
+            animation: fadeInUp 0.6s ease forwards;  
+        }  
+    </style>  
+      
+    <!-- Switch to Desktop -->  
+    <script>  
+        function switchToDesktop() {  
+            window.location.href = '../eventi-spettacoli.html?desktop=true';  
+        }  
+    </script>  
+</head>  
+<body>  
+    <!-- Header Mobile -->  
+    <header class="mobile-header">  
+        <div class="header-top">  
+            <div class="logo">  
+                <h1>Ballando Sull'Onda</h1>  
+            </div>  
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>  
+        </div>  
+          
+        <!-- Menu Mobile -->  
+        <nav class="mobile-nav" id="mobileNav">  
+            <a href="index.html">🏠 Home</a>  
+            <a href="index.html#about">👥 Chi Siamo</a>  
+            <a href="index.html#sedi">📍 Sedi</a>  
+            <a href="index.html#corsi">💃 Corsi</a>  
+            <a href="direttori-tecnici.html">⭐ Direttori Tecnici</a>  
+            <a href="index.html#team">👨‍🏫 Team</a>  
+            <a href="settore-agonistico.html">🏆 Agonistico</a>  
+            <a href="eventi-spettacoli.html">🎭 Eventi</a>  
+            <a href="index.html#contatti">📞 Contatti</a>  
+            <div class="desktop-switch">  
+                <button onclick="switchToDesktop()">🖥️ Versione Desktop</button>  
+            </div>  
+        </nav>  
+    </header>  
+  
+    <!-- Hero Section -->  
+    <section class="hero-section">  
+        <div class="container">  
+            <h1>Eventi e Spettacoli</h1>  
+            <p>La danza che emoziona: dalle sagre paesane ai grandi palcoscenici, portiamo l'arte della danza in ogni angolo del Veneto</p>  
+        </div>  
+    </section>  
+  
+    <main class="main-content">  
+        <!-- Tipi di Eventi -->  
+        <section class="eventi-types">  
+            <div class="container">  
+                <h2 class="section-title">I Nostri Eventi</h2>  
+                  
+                <div class="types-grid">  
+                    <div class="type-card">  
+                        <span class="type-icon">🎪</span>  
+                        <h3 class="type-title">Sagre e Manifestazioni</h3>  
+                        <p class="type-desc">Esibizioni nelle sagre tradizionali e manifestazioni popolari del Veneto</p>  
+                    </div>  
+  
+                    <div class="type-card">  
+                        <span class="type-icon">🎭</span>  
+                        <h3 class="type-title">Festival di Danza</h3>  
+                        <p class="type-desc">Partecipazione ai principali festival di danza regionali e nazionali</p>  
+                    </div>  
+  
+                    <div class="type-card">  
+                        <span class="type-icon">🏆</span>  
+                        <h3 class="type-title">Competizioni Agonistiche</h3>  
+                        <p class="type-desc">Campionati regionali e competizioni di alto livello</p>  
+                    </div>  
+  
+                    <div class="type-card">  
+                        <span class="type-icon">🎓</span>  
+                        <h3 class="type-title">Workshop e Masterclass</h3>  
+                        <p class="type-desc">Masterclass internazionali e workshop formativi specializzati</p>  
+                    </div>  
+  
+                    <div class="type-card">  
+                        <span class="type-icon">🎪</span>  
+                        <h3 class="type-title">Spettacoli Teatrali</h3>  
+                        <p class="type-desc">Spettacoli teatrali e performance artistiche sui grandi palcoscenici</p>  
+                    </div>  
+  
+                    <div class="type-card">  
+                        <span class="type-icon">💒</span>  
+                        <h3 class="type-title">Eventi Privati</h3>  
+                        <p class="type-desc">Matrimoni, cerimonie e eventi privati su misura</p>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- Eventi Realizzati e Programmati -->  
+        <section class="section">  
+            <div class="container">  
+                <h2 class="section-title">🎭 Eventi in Evidenza</h2>  
+                  
+                <div class="eventi-list">  
+                    <!-- Evento Realizzato -->  
+                    <div class="evento-card">  
+                        <div class="evento-status status-realizzato">Realizzato</div>  
+                        <div class="evento-date">15 Agosto 2024</div>  
+                        <h3 class="evento-title">Sagra dell'Assunta 2024</h3>  
+                        <div class="evento-location">📍 Saonara (PD)</div>  
+                        <p class="evento-desc">  
+                            Grande successo per la nostra esibizione alla tradizionale Sagra dell'Assunta. I nostri allievi hanno incantato il pubblico con spettacolari coreografie di danze nazionali e balli da sala.  
+                        </p>  
+                        <div class="evento-highlight">  
+                            Evento Concluso con Grande Successo  
+                        </div>  
+                    </div>  
+  
+                    <!-- Eventi Programmati -->  
+                    <div class="evento-card">  
+                        <div class="evento-status status-programmato">Programmato</div>  
+                        <div class="evento-date">Maggio 2025</div>  
+                        <h3 class="evento-title">Festival delle Tradizioni Venete</h3>  
+                        <div class="evento-location">📍 Vazzola (TV)</div>  
+                        <p class="evento-desc">  
+                            Un evento dedicato alle tradizioni del Veneto con spettacoli di Mazurka, Valzer Viennese e Polka. Un viaggio nella cultura popolare della nostra regione.  
+                        </p>  
+                        <div class="evento-highlight">  
+                            In Programmazione  
+                        </div>  
+                    </div>  
+  
+                    <div class="evento-card">  
+                        <div class="evento-status status-programmato">Programmato</div>  
+                        <div class="evento-date">Estate 2025</div>  
+                        <h3 class="evento-title">Notte Bianca della Danza</h3>  
+                        <div class="evento-location">📍 Varie Sedi del Veneto</div>  
+                        <p class="evento-desc">  
+                            Una notte dedicata interamente alla danza con esibizioni simultanee in tutte le nostre sedi. Un evento unico che coinvolgerà tutto il territorio veneto.  
+                        </p>  
+                        <div class="evento-highlight">  
+                            Evento Multi-Sede  
+                        </div>  
+                    </div>  
+  
+                    <div class="evento-card">  
+                        <div class="evento-status status-programmato">Programmato</div>  
+                        <div class="evento-date">Autunno 2025</div>  
+                        <h3 class="evento-title">Campionati Regionali</h3>  
+                        <div class="evento-location">📍 Location da definire</div>  
+                        <p class="evento-desc">  
+                            I nostri atleti del settore agonistico si prepareranno per i campionati regionali di danza sportiva. Un appuntamento imperdibile per vedere i nostri talenti in gara.  
+                        </p>  
+                        <div class="evento-highlight">  
+                            Competizione Agonistica  
+                        </div>  
+                    </div>  
+  
+                    <div class="evento-card">  
+                        <div class="evento-status status-programmato">Programmato</div>  
+                        <div class="evento-date">Inverno 2025</div>  
+                        <h3 class="evento-title">Workshop Formativo</h3>  
+                        <div class="evento-location">📍 Sede Principale - Saonara</div>  
+                        <p class="evento-desc">  
+                            Masterclass internazionali con ospiti di prestigio. Un'opportunità formativa unica per allievi e insegnanti di danza.  
+                        </p>  
+                        <div class="evento-highlight">  
+                            Masterclass Internazionali  
+                        </div>  
+                    </div>  
+  
+                    <div class="evento-card">  
+                        <div class="evento-status status-programmato">Programmato</div>  
+                        <div class="evento-date">Dicembre 2025</div>  
+                        <h3 class="evento-title">Gran Gala</h3>  
+                        <div class="evento-location">📍 Teatro Principale</div>  
+                        <p class="evento-desc">  
+                            Spettacolo di Fine Anno che conclude la stagione 2024/25. Il gran finale con tutti i nostri allievi protagonisti di uno spettacolo indimenticabile.  
+                        </p>  
+                        <div class="evento-highlight">  
+                            Spettacolo di Fine Anno  
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- Newsletter Section -->  
+        <section class="section">  
+            <div class="container">  
+                <div class="newsletter-section">  
+                    <h3 class="newsletter-title">📧 Non Perdere Nessun Evento!</h3>  
+                    <p class="newsletter-desc">  
+                        Iscriviti alla nostra newsletter per ricevere aggiornamenti su tutti i nostri eventi e spettacoli  
+                    </p>  
+                    <form class="newsletter-form">  
+                        <input type="email" class="newsletter-input" placeholder="La tua email" required>  
+                        <button type="submit" class="newsletter-btn">Iscriviti</button>  
+                    </form>  
+                    <p class="privacy-note">  
+                        I tuoi dati sono al sicuro. Niente spam, solo eventi di danza!  
+                    </p>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- Partecipa Section -->  
+        <section class="section">  
+            <div class="container">  
+                <div class="partecipa-section">  
+                    <h3 class="partecipa-title">🌟 Unisciti a Noi sul Palcoscenico!</h3>  
+                    <p class="partecipa-desc">  
+                        Ogni evento è un'opportunità per i nostri allievi di esibirsi e condividere la passione per la danza. <strong>Anche tu puoi far parte dei nostri spettacoli!</strong>  
+                    </p>  
+                      
+                    <div class="partecipa-features">  
+                        <div class="feature-item">  
+                            <strong>🎭 Esibizioni pubbliche</strong> - Palcoscenici prestigiosi  
+                        </div>  
+                        <div class="feature-item">  
+                            <strong>🏆 Competizioni</strong> - Gare regionali e nazionali  
+                        </div>  
+                        <div class="feature-item">  
+                            <strong>🎓 Workshop esclusivi</strong> - Formazione di alto livello  
+                        </div>  
+                        <div class="feature-item">  
+                            <strong>🤝 Eventi sociali</strong> - Community di appassionati  
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- Contatti Eventi -->  
+        <section class="section">  
+            <div class="container">  
+                <div class="contatti-eventi">  
+                    <h3 class="contatti-title">📞 Contatti Eventi</h3>  
+                    <p style="margin-bottom: 20px; color: var(--text-light);">  
+                        Per informazioni su eventi, partecipazioni e collaborazioni  
+                    </p>  
+                      
+                    <div class="contatti-grid">  
+                        <div class="contatto-item">  
+                            <div class="contatto-nome">Simone Daniele</div>  
+                            <div>Direttore Tecnico</div>  
+                            <div>📱 <a href="tel:3479701700">347 9701700</a></div>  
+                            <div>✉️ <a href="mailto:simone.daniele@ballandosullonda.it">simone.daniele@ballandosullonda.it</a></div>  
+                        </div>  
+                          
+                        <div class="contatto-item">  
+                            <div class="contatto-nome">Ilaria Pedron</div>  
+                            <div>Direttore Tecnico</div>  
+                            <div>📱 <a href="tel:3471423843">347 1423843</a></div>  
+                            <div>✉️ <a href="mailto:ilaria.pedron@ballandosullonda.it">ilaria.pedron@ballandosullonda.it</a></div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Back to Home -->  
+                <div class="back-home">  
+                    <a href="index.html" class="btn-home">🏠 Torna alla Home</a>  
+                </div>  
+            </div>  
+        </section>  
+    </main>  
+  
+    <!-- Quick Actions Mobile -->  
+    <section class="quick-actions">  
+        <div class="container">  
+            <div class="actions-grid">  
+                <a href="tel:3479701700" class="action-btn">  
+                    <span class="action-icon">📞</span>  
+                    <span class="action-text">Chiama Simone</span>  
+                </a>  
+                <a href="tel:3471423843" class="action-btn">  
+                    <span class="action-icon">📞</span>  
+                    <span class="action-text">Chiama Ilaria</span>  
+                </a>  
+                <a href="index.html" class="action-btn">  
+                    <span class="action-icon">🏠</span>  
+                    <span class="action-text">Home</span>  
+                </a>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- JavaScript Mobile -->  
+    <script>  
+        function toggleMenu() {  
+            const nav = document.getElementById('mobileNav');  
+            nav.classList.toggle('active');  
+        }  
+  
+        // Chiudi menu quando si clicca su un link  
+        document.querySelectorAll('.mobile-nav a').forEach(link => {  
+            link.addEventListener('click', () => {  
+                document.getElementById('mobileNav').classList.remove('active');  
+            });  
+        });  
+  
+        // Chiudi menu quando si clicca fuori  
+        document.addEventListener('click', (e) => {  
+            const nav = document.getElementById('mobileNav');  
+            const menuToggle = document.querySelector('.menu-toggle');  
+              
+            if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {  
+                nav.classList.remove('active');  
+            }  
+        });  
+  
+        // Gestione Newsletter  
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {  
+            e.preventDefault();  
+            const email = this.querySelector('.newsletter-input').value;  
+            alert('Grazie per esserti iscritto alla newsletter!\nRiceverai presto aggiornamenti sui nostri eventi.');  
+            this.reset();  
+        });  
+    </script>  
+</body>  
+</html>  

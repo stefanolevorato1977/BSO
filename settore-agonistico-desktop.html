@@ -1,0 +1,860 @@
+<!DOCTYPE html>  
+<html lang="it">  
+<head>  
+
+ 
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Settore Agonistico - Ballando Sull'Onda</title>  
+    <link rel="icon" href="images/ballando-logo-circle.png" type="image/png">  
+   
+
+    <!-- Fonts -->  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">  
+      
+    <!-- Bootstrap 5 -->  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">  
+      
+    <!-- Font Awesome -->  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">  
+      
+    <!-- AOS Animation -->  
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">  
+      
+    <style>  
+        :root {  
+            --primary-navy: #1a237e;  
+            --primary-cyan: #00bcd4;  
+            --secondary-navy: #283593;  
+            --light-cyan: #b2ebf2;  
+            --accent-silver: #eceff1;  
+            --text-dark: #2c3e50;  
+            --text-light: #ecf0f1;  
+        }  
+  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }  
+  
+        body {  
+            font-family: 'Poppins', sans-serif;  
+            line-height: 1.6;  
+            color: var(--text-dark);  
+            overflow-x: hidden;  
+        }  
+  
+        /* NAVBAR - STESSO STILE DELL'INDEX.HTML */  
+        .navbar {  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            padding: 0.5rem 0;  
+            transition: all 0.3s ease;  
+            box-shadow: 0 2px 20px rgba(26, 35, 126, 0.3);  
+        }  
+  
+        .navbar.scrolled {  
+            background: rgba(26, 35, 126, 0.95);  
+            backdrop-filter: blur(10px);  
+            padding: 0.3rem 0;  
+        }  
+  
+        .navbar-brand {  
+            display: flex;  
+            align-items: center;  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 1.5rem;  
+            font-weight: 700;  
+            color: var(--text-light) !important;  
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);  
+        }  
+  
+        .navbar-brand img {  
+            height: 60px;  
+            width: auto;  
+            margin-right: 15px;  
+            filter: drop-shadow(3px 3px 8px rgba(0, 0, 0, 0.6));  
+            transition: all 0.3s ease;  
+        }  
+  
+        .navbar.scrolled .navbar-brand img {  
+            height: 45px;  
+        }  
+  
+        .navbar-nav .nav-link {  
+            color: var(--text-light) !important;  
+            font-weight: 500;  
+            margin: 0 0.5rem;  
+            position: relative;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .navbar-nav .nav-link::after {  
+            content: '';  
+            position: absolute;  
+            bottom: -5px;  
+            left: 0;  
+            width: 0;  
+            height: 2px;  
+            background: var(--primary-cyan);  
+            transition: width 0.3s ease;  
+        }  
+  
+        .navbar-nav .nav-link:hover::after {  
+            width: 100%;  
+        }  
+  
+        .navbar-nav .nav-link:hover {  
+            color: var(--primary-cyan) !important;  
+            transform: translateY(-2px);  
+        }  
+  
+        /* NAVBAR LINK ATTIVO PER AGONISTICO */  
+        .navbar-nav .nav-link.active {  
+            color: var(--primary-cyan) !important;  
+            font-weight: 600;  
+        }  
+  
+        .navbar-nav .nav-link.active::after {  
+            width: 100%;  
+        }  
+  
+        /* HERO SECTION */  
+        .hero-section {  
+            height: 100vh;  
+            background: linear-gradient(rgba(26, 35, 126, 0.8), rgba(0, 188, 212, 0.8)),   
+                        url('images/ballando-wave-bg.png') center/cover no-repeat;  
+            background-attachment: fixed;  
+            display: flex;  
+            align-items: center;  
+            position: relative;  
+            overflow: hidden;  
+            color: var(--text-light);  
+        }  
+  
+        .hero-content {  
+            position: relative;  
+            z-index: 2;  
+            text-align: center;  
+        }  
+  
+        .hero-title {  
+            font-size: 3.5rem;  
+            font-weight: 700;  
+            margin-bottom: 1rem;  
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);  
+            font-family: 'Poppins', sans-serif;  
+            color: var(--text-light);  
+        }  
+  
+        .hero-subtitle {  
+            font-size: 1.3rem;  
+            opacity: 0.9;  
+            margin-bottom: 2rem;  
+            color: var(--light-cyan);  
+        }  
+  
+        /* FILTER SECTION */  
+        .filter-section {  
+            background: white;  
+            padding: 60px 0;  
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);  
+        }  
+  
+        .filter-btn {  
+            background: var(--accent-silver);  
+            border: 2px solid var(--primary-cyan);  
+            color: var(--primary-navy);  
+            font-weight: 600;  
+            padding: 12px 24px;  
+            margin: 5px;  
+            border-radius: 50px;  
+            transition: all 0.3s ease;  
+            font-family: 'Poppins', sans-serif;  
+            text-transform: uppercase;  
+        }  
+  
+        .filter-btn:hover,  
+        .filter-btn.active {  
+            background: var(--primary-cyan) !important;  
+            color: white;  
+            transform: translateY(-2px);  
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);  
+        }  
+  
+        /* COMPETITORS SECTION */  
+        .competitors-section {  
+            padding: 80px 0;  
+            background: linear-gradient(135deg, #f8f9fa, #e3f2fd);  
+        }  
+  
+        .competitor-card {  
+            background: white;  
+            border-radius: 20px;  
+            overflow: hidden;  
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);  
+            transition: all 0.3s ease;  
+            margin-bottom: 30px;  
+            border: 3px solid transparent;  
+            height: 100%;  
+        }  
+  
+        .competitor-card:hover {  
+            transform: translateY(-10px);  
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);  
+            border-color: var(--primary-cyan);  
+        }  
+  
+/* MODIFICA LA CLASSE .competitor-image NEL TUO CSS */  
+.competitor-image {  
+    width: 100%;  
+    height: 300px;  
+    object-fit: contain; /* CAMBIATO DA cover A contain */  
+    object-position: center; /* CENTRA L'IMMAGINE */  
+    background: linear-gradient(135deg, #f8f9fa, #e3f2fd); /* BACKGROUND ELEGANTE */  
+    position: relative;  
+    border-radius: 15px 15px 0 0; /* BORDI ARROTONDATI SOPRA */  
+}  
+  
+/* ALTERNATIVA: ALTEZZA DINAMICA PER MANTENERE PROPORZIONI */  
+.competitor-image-dynamic {  
+    width: 100%;  
+    height: auto; /* ALTEZZA AUTOMATICA */  
+    min-height: 250px; /* ALTEZZA MINIMA */  
+    max-height: 350px; /* ALTEZZA MASSIMA */  
+    object-fit: contain;  
+    object-position: center;  
+    background: linear-gradient(135deg, #f8f9fa, #e3f2fd);  
+    border-radius: 15px 15px 0 0;  
+}  
+
+
+
+/* OVERLAY CORRETTO PER CONTAIN */  
+.competitor-overlay {  
+    position: absolute;  
+    top: 0;  
+    left: 0;  
+    right: 0;  
+    bottom: 0;  
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));  
+    opacity: 0;  
+    transition: opacity 0.3s ease;  
+    border-radius: 15px 15px 0 0; /* STESSO BORDER RADIUS */  
+}
+
+/* RESPONSIVE PER MOBILE */  
+@media (max-width: 768px) {  
+    .competitor-image {  
+        height: 250px; /* ALTEZZA RIDOTTA SU MOBILE */  
+        object-fit: contain; /* MANTIENE contain ANCHE SU MOBILE */  
+    }  
+}  
+
+        .competitor-card:hover .competitor-overlay {  
+            opacity: 1;  
+        }  
+  
+        .competitor-info {  
+            padding: 25px;  
+            text-align: center;  
+        }  
+  
+        .competitor-names {  
+            font-size: 1.4rem;  
+            font-weight: 700;  
+            color: var(--primary-navy) !important;  
+            margin-bottom: 10px;  
+            font-family: 'Poppins', sans-serif;  
+        }  
+  
+        .competitor-class {  
+            display: inline-block;  
+            background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));  
+            color: var(--primary-navy);  
+            padding: 8px 20px;  
+            border-radius: 25px;  
+            font-weight: 600;  
+            font-size: 1rem;  
+            margin-bottom: 15px;  
+        }  
+  
+        .competitor-details {  
+            color: #666;  
+            font-size: 0.95rem;  
+            line-height: 1.6;  
+        }  
+  
+        /* STATS SECTION */  
+        .stats-section {  
+            background: white;  
+            padding: 80px 0;  
+            text-align: center;  
+        }  
+  
+        .stat-item {  
+            padding: 30px;  
+        }  
+  
+        .stat-number {  
+            font-size: 3rem;  
+            font-weight: 700;  
+            color: var(--primary-navy) !important;  
+            display: block;  
+            font-family: 'Poppins', sans-serif;  
+        }  
+  
+        .stat-label {  
+            font-size: 1.1rem;  
+            color: #666;  
+            margin-top: 10px;  
+        }  
+  
+        /* SECTION TITLES */  
+        .section-title {  
+            text-align: center;  
+            margin-bottom: 3rem;  
+            position: relative;  
+        }  
+  
+        .section-title h2 {  
+            font-size: 2.5rem;  
+            font-weight: 700;  
+            color: var(--primary-navy);  
+            margin-bottom: 1rem;  
+        }  
+  
+        .section-title::after {  
+            content: '';  
+            position: absolute;  
+            bottom: -10px;  
+            left: 50%;  
+            transform: translateX(-50%);  
+            width: 80px;  
+            height: 4px;  
+            background: linear-gradient(90deg, var(--primary-cyan), var(--light-cyan));  
+            border-radius: 2px;  
+        }  
+  
+        /* FOOTER */  
+        .footer {  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            color: var(--text-light);  
+            padding: 60px 0 20px;  
+            text-align: center;  
+        }  
+  
+        .footer h5 {  
+            color: var(--primary-cyan);  
+            margin-bottom: 1rem;  
+            font-weight: 600;  
+        }  
+  
+        .social-links a {  
+            color: var(--text-light);  
+            font-size: 1.5rem;  
+            margin-right: 1rem;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .social-links a:hover {  
+            color: var(--primary-cyan);  
+            transform: translateY(-3px);  
+        }  
+  
+        /* CLASSI COLORATE */  
+        .class-as { border-left: 5px solid var(--primary-cyan); }  
+        .class-a { border-left: 5px solid #4ecdc4; }  
+        .class-a2 { border-left: 5px solid #45b7d1; }  
+        .class-b1 { border-left: 5px solid #96ceb4; }  
+        .class-b2 { border-left: 5px solid #feca57; }  
+  
+        /* RESPONSIVE */  
+        @media (max-width: 768px) {  
+            .hero-title { font-size: 2.5rem; }  
+            .hero-subtitle { font-size: 1.1rem; }  
+            .filter-btn { padding: 10px 20px; font-size: 0.9rem; }  
+            .competitor-image { height: 250px; }  
+              
+            .navbar-brand {  
+                font-size: 1.3rem;  
+            }  
+              
+            .navbar-brand img {  
+                height: 45px;  
+            }  
+        }  
+  
+        /* ANIMATIONS */  
+        .fade-in {  
+            animation: fadeInUp 0.8s ease forwards;  
+        }  
+  
+        @keyframes fadeInUp {  
+            from {  
+                opacity: 0;  
+                transform: translateY(30px);  
+            }  
+            to {  
+                opacity: 1;  
+                transform: translateY(0);  
+            }  
+        }  
+    </style>  
+</head>  
+<body>  
+    <!-- NAVBAR IDENTICO ALL'INDEX -->  
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">  
+        <div class="container">  
+            <a class="navbar-brand" href="index-desktop.html">  
+                <img src="images/ballando-main-logo.png" alt="Ballando Sull'Onda">  
+                Ballando Sull'Onda  
+            </a>  
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">  
+                <span class="navbar-toggler-icon"></span>  
+            </button>  
+            <div class="collapse navbar-collapse" id="navbarNav">  
+                <ul class="navbar-nav ms-auto">  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#home">Home</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#about">Chi Siamo</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#sedi">Sedi</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#corsi">Corsi</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="direttori-tecnici-desktop.html">  
+                            <i class="fas fa-crown"></i> Direttori Tecnici  
+                        </a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#team">Team</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link active" href="#settore-agonistico">  
+                            <i class="fas fa-trophy"></i> Agonistico  
+                        </a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#contatti">Contatti</a>  
+                    </li>  
+                </ul>  
+            </div>  
+        </div>  
+    </nav>  
+  
+    <!-- HERO SECTION -->  
+    <section class="hero-section" id="settore-agonistico">  
+        <div class="container">  
+            <div class="hero-content">  
+                <h1 class="hero-title">🏆 Settore Agonistico</h1>  
+                <p class="hero-subtitle">I nostri campioni di Danza Sportiva</p>  
+                <div class="d-flex justify-content-center align-items-center">  
+                    <i class="fas fa-trophy" style="font-size: 3rem; margin-right: 20px; opacity: 0.8;"></i>  
+                    <span style="font-size: 1.2rem;">12 Coppie Competitive • 5 Classi • Eccellenza Italiana</span>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- FILTER SECTION -->  
+    <section class="filter-section">  
+        <div class="container">  
+            <div class="section-title" data-aos="fade-up">  
+                <h3>Filtra per Classe</h3>  
+            </div>  
+            <div class="text-center">  
+                <div class="filter-buttons">  
+                    <button class="btn filter-btn active" data-filter="all">Tutte le Classi</button>  
+                    <button class="btn filter-btn" data-filter="AS">Classe AS</button>  
+                    <button class="btn filter-btn" data-filter="A">Classe A</button>  
+                    <button class="btn filter-btn" data-filter="A2">Classe A2</button>  
+                    <button class="btn filter-btn" data-filter="B1">Classe B1</button>  
+                    <button class="btn filter-btn" data-filter="B2">Classe B2</button>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- COMPETITORS SECTION -->  
+    <section class="competitors-section">  
+        <div class="container">  
+            <div class="row" id="competitors-grid">  
+                  
+                <!-- Alberto e Daniela -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="AS" data-aos="fade-up" data-aos-delay="100">  
+                    <div class="competitor-card class-as fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/alberto.jpg" alt="Alberto e Daniela" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Alberto & Daniela</h4>  
+                            <span class="competitor-class">Classe AS</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-star"></i> Categoria Elite</p>  
+                                <p><i class="fas fa-map-marker-alt"></i> Sedi: Terranegra, Torre</p>  
+                                <p><i class="fas fa-trophy"></i> Competizioni Nazionali</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Eric e Luisella -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="B1" data-aos="fade-up" data-aos-delay="200">  
+                    <div class="competitor-card class-b1 fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/eric.jpg" alt="Eric e Luisella" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Eric & Luisella</h4>  
+                            <span class="competitor-class">Classe B1</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-heart"></i> Danze Standard</p>  
+                                <p><i class="fas fa-map-marker-alt"></i> Sede: Piove di Sacco</p>  
+                                <p><i class="fas fa-medal"></i> In crescita costante</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Luigino e Francesca -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="A" data-aos="fade-up" data-aos-delay="300">  
+                    <div class="competitor-card class-a fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/Luigino.jpg" alt="Luigino e Francesca" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Luigino & Francesca</h4>  
+                            <span class="competitor-class">Classe A</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-star"></i> Esperienza ventennale</p>  
+                                <p><i class="fas fa-trophy"></i> Numerosi podi</p>  
+                                <p><i class="fas fa-heart"></i> Passione autentica</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Giuseppe e Nadia -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="A" data-aos="fade-up" data-aos-delay="400">  
+                    <div class="competitor-card class-a fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/beppi.jpg" alt="Giuseppe e Nadia" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Giuseppe & Nadia</h4>  
+                            <span class="competitor-class">Classe A</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-fire"></i> Stile unico</p>  
+                                <p><i class="fas fa-star"></i> Tecnica impeccabile</p>  
+                                <p><i class="fas fa-trophy"></i> Risultati costanti</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Edoardo e Giulia -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="A" data-aos="fade-up" data-aos-delay="500">  
+                    <div class="competitor-card class-a fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/edoardo.jpg" alt="Edoardo e Giulia" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Edoardo & Giulia</h4>  
+                            <span class="competitor-class">Classe A</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-star"></i> Giovani talenti</p>  
+                                <p><i class="fas fa-rocket"></i> Crescita rapida</p>  
+                                <p><i class="fas fa-trophy"></i> Futuro promettente</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Valter e Daniela -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="A" data-aos="fade-up" data-aos-delay="600">  
+                    <div class="competitor-card class-a fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/valter.jpg" alt="Valter e Daniela" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Valter & Daniela</h4>  
+                            <span class="competitor-class">Classe A</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-medal"></i> Categoria: 55/60</p>  
+                                <p><i class="fas fa-heart"></i> Danze Standard</p>  
+                                <p><i class="fas fa-star"></i> Esperienza consolidata</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Fernando e Simonetta -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="A" data-aos="fade-up" data-aos-delay="700">  
+                    <div class="competitor-card class-a fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/fernando.jpg" alt="Fernando e Simonetta" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Fernando & Simonetta</h4>  
+                            <span class="competitor-class">Classe A</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-star"></i> Eleganza pura</p>  
+                                <p><i class="fas fa-trophy"></i> Competitori esperti</p>  
+                                <p><i class="fas fa-heart"></i> Armonia perfetta</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Giancarlo e Graziella -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="B2" data-aos="fade-up" data-aos-delay="800">  
+                    <div class="competitor-card class-b2 fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/giancarlo.jpg" alt="Giancarlo e Graziella" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Giancarlo & Graziella</h4>  
+                            <span class="competitor-class">Classe B2</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-heart"></i> Passione contagiosa</p>  
+                                <p><i class="fas fa-star"></i> Miglioramento continuo</p>  
+                                <p><i class="fas fa-trophy"></i> Determinazione</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Patrick e Ilenia -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="AS" data-aos="fade-up" data-aos-delay="900">  
+                    <div class="competitor-card class-as fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/patrickIlenia.jpg" alt="Patrick e Ilenia" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Patrick & Ilenia</h4>  
+                            <span class="competitor-class">Classe AS</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-star"></i> Categoria Elite</p>  
+                                <p><i class="fas fa-fire"></i> Performance esplosive</p>  
+                                <p><i class="fas fa-trophy"></i> Livello internazionale</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Nestore e Silvana -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="A" data-aos="fade-up" data-aos-delay="1000">  
+                    <div class="competitor-card class-a fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/nestore.jpg" alt="Nestore e Silvana" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Nestore & Silvana</h4>  
+                            <span class="competitor-class">Classe A</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-star"></i> Veterani del ballo</p>  
+                                <p><i class="fas fa-medal"></i> Saggezza tecnica</p>  
+                                <p><i class="fas fa-heart"></i> Amore per la danza</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Alessio e Laura -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="A2" data-aos="fade-up" data-aos-delay="1100">  
+                    <div class="competitor-card class-a2 fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/alessioLaura.jpeg" alt="Alessio e Laura" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Alessio & Laura</h4>  
+                            <span class="competitor-class">Classe A2</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-medal"></i> Categoria: 19/34</p>  
+                                <p><i class="fas fa-star"></i> Danze Standard + Liscio</p>  
+                                <p><i class="fas fa-map-marker-alt"></i> Trainer a Oderzo</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Marco e Daniela -->  
+                <div class="col-lg-4 col-md-6 competitor-item" data-class="A" data-aos="fade-up" data-aos-delay="1200">  
+                    <div class="competitor-card class-a fade-in">  
+                        <div class="position-relative">  
+                            <img src="images/competitori/MarcoDaniela.jpg" alt="Marco e Daniela" class="competitor-image">  
+                            <div class="competitor-overlay"></div>  
+                        </div>  
+                        <div class="competitor-info">  
+                            <h4 class="competitor-names">Marco & Daniela</h4>  
+                            <span class="competitor-class">Classe A</span>  
+                            <div class="competitor-details">  
+                                <p><i class="fas fa-fire"></i> Energia esplosiva</p>  
+                                <p><i class="fas fa-star"></i> Tecnica raffinata</p>  
+                                <p><i class="fas fa-trophy"></i> Ambizioni elevate</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- STATS SECTION -->  
+    <section class="stats-section">  
+        <div class="container">  
+            <div class="section-title" data-aos="fade-up">  
+                <h2>Le Nostre Statistiche</h2>  
+            </div>  
+            <div class="row">  
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">  
+                    <div class="stat-item">  
+                        <span class="stat-number">12</span>  
+                        <div class="stat-label">Coppie Competitive</div>  
+                    </div>  
+                </div>  
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">  
+                    <div class="stat-item">  
+                        <span class="stat-number">5</span>  
+                        <div class="stat-label">Classi Agonistiche</div>  
+                    </div>  
+                </div>  
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">  
+                    <div class="stat-item">  
+                        <span class="stat-number">24</span>  
+                        <div class="stat-label">Atleti Totali</div>  
+                    </div>  
+                </div>  
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">  
+                    <div class="stat-item">  
+                        <span class="stat-number">15+</span>  
+                        <div class="stat-label">Anni di Esperienza</div>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- FOOTER -->  
+    <footer class="footer">  
+        <div class="container">  
+            <div class="row">  
+                <div class="col-md-6">  
+                    <h5>Ballando Sull'Onda</h5>  
+                    <p>Scuola di Danza Sportiva<br>  
+                    Sede Principale: Via Friuli 2, Saonara (PD)<br>  
+                    Tel: 347 9701700 (Simone) - 347 1423843 (Ilaria)</p>  
+                </div>  
+                <div class="col-md-6 text-end">  
+                    <p>&copy; 2024 Ballando Sull'Onda. Tutti i diritti riservati.</p>  
+                    <div class="social-links">  
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>  
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>  
+                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </footer>  
+  
+    <!-- Scripts -->  
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>  
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>  
+      
+    <script>  
+        // Initialize AOS  
+        AOS.init({  
+            duration: 1000,  
+            once: true,  
+            offset: 100  
+        });  
+  
+        // Navbar scroll effect - STESSO DELL'INDEX  
+        window.addEventListener('scroll', function() {  
+            const navbar = document.getElementById('mainNavbar');  
+            if (window.scrollY > 50) {  
+                navbar.classList.add('scrolled');  
+            } else {  
+                navbar.classList.remove('scrolled');  
+            }  
+        });  
+  
+        // Filter functionality  
+        document.addEventListener('DOMContentLoaded', function() {  
+            const filterButtons = document.querySelectorAll('.filter-btn');  
+            const competitorItems = document.querySelectorAll('.competitor-item');  
+  
+            filterButtons.forEach(button => {  
+                button.addEventListener('click', () => {  
+                    // Remove active class from all buttons  
+                    filterButtons.forEach(btn => btn.classList.remove('active'));  
+                    // Add active class to clicked button  
+                    button.classList.add('active');  
+  
+                    const filterValue = button.getAttribute('data-filter');  
+  
+                    competitorItems.forEach(item => {  
+                        if (filterValue === 'all' || item.getAttribute('data-class') === filterValue) {  
+                            item.style.display = 'block';  
+                            item.querySelector('.competitor-card').classList.add('fade-in');  
+                        } else {  
+                            item.style.display = 'none';  
+                        }  
+                    });  
+                });  
+            });  
+  
+            // Smooth scrolling for navigation links  
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {  
+                anchor.addEventListener('click', function (e) {  
+                    e.preventDefault();  
+                    const target = document.querySelector(this.getAttribute('href'));  
+                    if (target) {  
+                        const offsetTop = target.offsetTop - 80;  
+                        window.scrollTo({  
+                            top: offsetTop,  
+                            behavior: 'smooth'  
+                        });  
+                    }  
+                });  
+            });  
+        });  
+  
+        // Mobile menu handling - STESSO DELL'INDEX  
+        const navbarToggler = document.querySelector('.navbar-toggler');  
+        const navbarCollapse = document.querySelector('.navbar-collapse');  
+          
+        if (navbarToggler) {  
+            navbarToggler.addEventListener('click', function() {  
+                navbarCollapse.classList.toggle('show');  
+            });  
+        }  
+  
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {  
+            link.addEventListener('click', function() {  
+                if (navbarCollapse.classList.contains('show')) {  
+                    navbarCollapse.classList.remove('show');  
+                }  
+            });  
+        });  
+    </script>  
+</body>  
+</html>  

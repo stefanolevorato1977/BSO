@@ -1,0 +1,1104 @@
+<!DOCTYPE html>  
+<html lang="it">  
+<head>  
+
+ 
+
+
+
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Eventi e Spettacoli - Ballando Sull'Onda</title>  
+    <link rel="icon" href="images/ballando-logo-circle.png" type="image/png">  
+      
+    <!-- SEO Meta Tags -->  
+    <meta name="description" content="Eventi e spettacoli di danza di Ballando Sull'Onda. Esibizioni, competizioni, sagre e manifestazioni nel Veneto.">  
+    <meta name="keywords" content="eventi danza, spettacoli ballo, esibizioni veneto, ballando sull'onda eventi">  
+    <meta name="author" content="Ballando Sull'Onda">  
+     
+ 
+
+
+    <!-- Fonts -->  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">  
+      
+    <!-- Bootstrap 5 -->  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">  
+      
+    <!-- Font Awesome -->  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">  
+      
+    <!-- AOS Animation -->  
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">  
+      
+    <style>  
+        :root {  
+            --primary-navy: #1a237e;  
+            --primary-cyan: #00bcd4;  
+            --secondary-navy: #283593;  
+            --light-cyan: #b2ebf2;  
+            --accent-silver: #eceff1;  
+            --text-dark: #2c3e50;  
+            --text-light: #ecf0f1;  
+        }  
+  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }  
+  
+        body {  
+            font-family: 'Poppins', sans-serif;  
+            line-height: 1.6;  
+            color: var(--text-dark);  
+            overflow-x: hidden;  
+        }  
+  
+        /* NAVBAR - VERSIONE OTTIMIZZATA */  
+        .navbar {  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            padding: 0.5rem 0;  
+            transition: all 0.3s ease;  
+            box-shadow: 0 2px 20px rgba(26, 35, 126, 0.3);  
+        }  
+  
+        .navbar.scrolled {  
+            background: rgba(26, 35, 126, 0.95);  
+            backdrop-filter: blur(10px);  
+            padding: 0.3rem 0;  
+        }  
+  
+        .navbar-brand {  
+            display: flex;  
+            align-items: center;  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 1.4rem;  
+            font-weight: 700;  
+            color: var(--text-light) !important;  
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);  
+            margin-right: 1rem;  
+        }  
+  
+        .navbar-brand img {  
+            height: 55px;  
+            width: auto;  
+            margin-right: 12px;  
+            filter: drop-shadow(3px 3px 8px rgba(0, 0, 0, 0.6));  
+            transition: all 0.3s ease;  
+        }  
+  
+        .navbar.scrolled .navbar-brand img {  
+            height: 40px;  
+        }  
+  
+        .navbar-collapse {  
+            flex-grow: 1;  
+        }  
+  
+        .navbar-nav {  
+            width: 100%;  
+            justify-content: space-between;  
+        }  
+  
+        .navbar-nav .nav-link {  
+            color: var(--text-light) !important;  
+            font-weight: 500;  
+            margin: 0;  
+            padding: 0.5rem 0.3rem;  
+            position: relative;  
+            transition: all 0.3s ease;  
+            font-size: 0.85rem;  
+            white-space: nowrap;  
+            text-align: center;  
+        }  
+  
+        .navbar-nav .nav-link::after {  
+            content: '';  
+            position: absolute;  
+            bottom: -5px;  
+            left: 0;  
+            width: 0;  
+            height: 2px;  
+            background: var(--primary-cyan);  
+            transition: width 0.3s ease;  
+        }  
+  
+        .navbar-nav .nav-link:hover::after {  
+            width: 100%;  
+        }  
+  
+        .navbar-nav .nav-link:hover {  
+            color: var(--primary-cyan) !important;  
+            transform: translateY(-2px);  
+        }  
+  
+        .navbar-nav .nav-link i.fas.fa-crown {  
+            color: #ffd700;  
+            margin-right: 0.3rem;  
+        }  
+  
+        .navbar-nav .nav-link i.fas.fa-trophy {  
+            color: #ffd700;  
+            margin-right: 0.3rem;  
+        }  
+  
+        .navbar-nav .nav-link.active {  
+            color: var(--primary-cyan) !important;  
+            background: rgba(0, 188, 212, 0.1);  
+            border-radius: 10px;  
+        }  
+  
+        .navbar-nav .nav-link.active::after {  
+            width: 100%;  
+        }  
+  
+        /* Breakpoint personalizzato per collapse */  
+        @media (max-width: 1300px) {  
+            .navbar-nav {  
+                text-align: center;  
+                justify-content: center;  
+            }  
+              
+            .navbar-nav .nav-link {  
+                padding: 0.5rem 0;  
+                margin: 0;  
+                font-size: 1rem;  
+            }  
+        }  
+  
+        /* HERO SECTION */  
+        .hero {  
+            height: 100vh;  
+            background: linear-gradient(rgba(26, 35, 126, 0.85), rgba(0, 188, 212, 0.85)),  
+                        url('images/eventi/hero-eventi.jpg') center/cover no-repeat;  
+            background-attachment: fixed;  
+            display: flex;  
+            align-items: center;  
+            position: relative;  
+            overflow: hidden;  
+        }  
+  
+        .hero-content {  
+            position: relative;  
+            z-index: 2;  
+            text-align: center;  
+            color: var(--text-light);  
+        }  
+  
+        .hero-logo {  
+            max-width: 400px;  
+            width: 80%;  
+            margin: 0 auto 2rem;  
+            animation: logoEntrance 2s ease-out;  
+            filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.6));  
+        }  
+  
+        @keyframes logoEntrance {  
+            0% {  
+                opacity: 0;  
+                transform: translateY(-50px) scale(0.8);  
+            }  
+            100% {  
+                opacity: 1;  
+                transform: translateY(0) scale(1);  
+            }  
+        }  
+  
+        .hero .subtitle {  
+            font-size: 2.2rem;  
+            margin-bottom: 1.5rem;  
+            color: var(--light-cyan);  
+            animation: fadeInUp 1s ease-out 0.5s both;  
+            font-weight: 600;  
+        }  
+  
+        .hero .lead {  
+            font-size: 1.3rem;  
+            margin-bottom: 2rem;  
+            animation: fadeInUp 1s ease-out 0.8s both;  
+            max-width: 700px;  
+            margin-left: auto;  
+            margin-right: auto;  
+        }  
+  
+        @keyframes fadeInUp {  
+            from {  
+                opacity: 0;  
+                transform: translateY(30px);  
+            }  
+            to {  
+                opacity: 1;  
+                transform: translateY(0);  
+            }  
+        }  
+  
+        /* SEZIONI */  
+        .section {  
+            padding: 80px 0;  
+            position: relative;  
+        }  
+  
+        .section-title {  
+            text-align: center;  
+            margin-bottom: 3rem;  
+            position: relative;  
+        }  
+  
+        .section-title h2 {  
+            font-size: 2.5rem;  
+            font-weight: 700;  
+            color: var(--primary-navy);  
+            margin-bottom: 1rem;  
+        }  
+  
+        .section-title::after {  
+            content: '';  
+            position: absolute;  
+            bottom: -10px;  
+            left: 50%;  
+            transform: translateX(-50%);  
+            width: 80px;  
+            height: 4px;  
+            background: linear-gradient(90deg, var(--primary-cyan), var(--light-cyan));  
+            border-radius: 2px;  
+        }  
+  
+        /* CARDS EVENTI */  
+        .evento-card {  
+            background: white;  
+            border-radius: 15px;  
+            overflow: hidden;  
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);  
+            transition: all 0.3s ease;  
+            height: 100%;  
+            position: relative;  
+            margin-bottom: 2rem;  
+        }  
+  
+        .evento-card:hover {  
+            transform: translateY(-10px);  
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);  
+        }  
+  
+        .evento-image {  
+            height: 250px;  
+            position: relative;  
+            overflow: hidden;  
+        }  
+  
+        .evento-image img {  
+            width: 100%;  
+            height: 100%;  
+            object-fit: cover;  
+            transition: transform 0.3s ease;  
+        }  
+  
+        .evento-card:hover .evento-image img {  
+            transform: scale(1.05);  
+        }  
+  
+        .evento-badge {  
+            position: absolute;  
+            top: 15px;  
+            right: 15px;  
+            background: linear-gradient(45deg, #ffd700, #ffeb3b);  
+            color: var(--primary-navy);  
+            padding: 0.5rem 1rem;  
+            border-radius: 20px;  
+            font-size: 0.8rem;  
+            font-weight: 700;  
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);  
+        }  
+  
+        .evento-content {  
+            padding: 2rem;  
+        }  
+  
+        .evento-title {  
+            color: var(--primary-navy);  
+            font-size: 1.4rem;  
+            font-weight: 600;  
+            margin-bottom: 1rem;  
+        }  
+  
+        .evento-data {  
+            color: var(--primary-cyan);  
+            font-weight: 500;  
+            margin-bottom: 0.5rem;  
+            display: flex;  
+            align-items: center;  
+            gap: 0.5rem;  
+        }  
+  
+        .evento-luogo {  
+            color: #666;  
+            margin-bottom: 1rem;  
+            display: flex;  
+            align-items: center;  
+            gap: 0.5rem;  
+        }  
+  
+        .evento-descrizione {  
+            color: #555;  
+            line-height: 1.6;  
+            margin-bottom: 1.5rem;  
+        }  
+  
+        .evento-status {  
+            padding: 0.5rem 1rem;  
+            border-radius: 20px;  
+            font-size: 0.9rem;  
+            font-weight: 600;  
+            text-align: center;  
+            margin-top: 1rem;  
+        }  
+  
+        .status-realizzato {  
+            background: linear-gradient(45deg, #4caf50, #81c784);  
+            color: white;  
+        }  
+  
+        .status-programmato {  
+            background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));  
+            color: var(--primary-navy);  
+        }  
+  
+        .status-in-corso {  
+            background: linear-gradient(45deg, #ff9800, #ffb74d);  
+            color: white;  
+        }  
+  
+        /* GALLERIA EVENTI */  
+        .gallery-grid {  
+            display: grid;  
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  
+            gap: 2rem;  
+            margin-top: 3rem;  
+        }  
+  
+        .gallery-item {  
+            position: relative;  
+            border-radius: 15px;  
+            overflow: hidden;  
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);  
+            transition: all 0.3s ease;  
+            cursor: pointer;  
+        }  
+  
+        .gallery-item:hover {  
+            transform: translateY(-5px);  
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);  
+        }  
+  
+        .gallery-item img {  
+            width: 100%;  
+            height: 250px;  
+            object-fit: cover;  
+            transition: transform 0.3s ease;  
+        }  
+  
+        .gallery-item:hover img {  
+            transform: scale(1.1);  
+        }  
+  
+        .gallery-overlay {  
+            position: absolute;  
+            bottom: 0;  
+            left: 0;  
+            right: 0;  
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));  
+            color: white;  
+            padding: 2rem 1.5rem 1.5rem;  
+            transform: translateY(10px);  
+            transition: all 0.3s ease;  
+        }  
+  
+        .gallery-item:hover .gallery-overlay {  
+            transform: translateY(0);  
+        }  
+  
+        /* NEWSLETTER EVENTI */  
+        .newsletter-section {  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            color: white;  
+            padding: 4rem 0;  
+            margin: 4rem 0;  
+            border-radius: 20px;  
+        }  
+  
+        .newsletter-form {  
+            max-width: 500px;  
+            margin: 0 auto;  
+            display: flex;  
+            gap: 1rem;  
+            margin-top: 2rem;  
+        }  
+  
+        .newsletter-form input {  
+            flex: 1;  
+            padding: 1rem;  
+            border: none;  
+            border-radius: 50px;  
+            font-size: 1rem;  
+        }  
+  
+        .newsletter-form button {  
+            background: linear-gradient(45deg, #ffd700, #ffeb3b);  
+            color: var(--primary-navy);  
+            border: none;  
+            padding: 1rem 2rem;  
+            border-radius: 50px;  
+            font-weight: 600;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .newsletter-form button:hover {  
+            transform: translateY(-2px);  
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);  
+        }  
+  
+        /* BUTTONS */  
+        .btn-primary-custom {  
+            background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));  
+            border: none;  
+            padding: 0.8rem 2rem;  
+            font-size: 1rem;  
+            font-weight: 600;  
+            border-radius: 50px;  
+            transition: all 0.3s ease;  
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);  
+            color: var(--primary-navy);  
+            text-decoration: none;  
+            display: inline-flex;  
+            align-items: center;  
+            gap: 0.5rem;  
+        }  
+  
+        .btn-primary-custom:hover {  
+            background: linear-gradient(45deg, var(--light-cyan), white);  
+            transform: translateY(-3px);  
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.5);  
+            color: var(--primary-navy);  
+        }  
+  
+        /* LOADING SCREEN */  
+        .loading-wave {  
+            position: fixed;  
+            top: 0;  
+            left: 0;  
+            width: 100%;  
+            height: 100%;  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            z-index: 9999;  
+            opacity: 1;  
+            transition: opacity 0.5s ease;  
+        }  
+  
+        .loading-wave.hidden {  
+            opacity: 0;  
+            pointer-events: none;  
+        }  
+  
+        .loading-wave img {  
+            max-width: 300px;  
+            width: 80%;  
+            animation: loadingPulse 2s ease-in-out infinite;  
+        }  
+  
+        @keyframes loadingPulse {  
+            0%, 100% {   
+                transform: scale(1);  
+                opacity: 0.8;  
+            }  
+            50% {   
+                transform: scale(1.08);  
+                opacity: 1;  
+            }  
+        }  
+  
+        /* FOOTER */  
+        .footer {  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            color: var(--text-light);  
+            padding: 3rem 0 1rem;  
+        }  
+  
+        .footer-content {  
+            margin-bottom: 2rem;  
+        }  
+  
+        .footer h5 {  
+            color: var(--primary-cyan);  
+            margin-bottom: 1rem;  
+            font-weight: 600;  
+        }  
+  
+        .footer-links a {  
+            color: var(--text-light);  
+            text-decoration: none;  
+            display: block;  
+            margin-bottom: 0.5rem;  
+            transition: color 0.3s ease;  
+        }  
+  
+        .footer-links a:hover {  
+            color: var(--primary-cyan);  
+        }  
+  
+        .social-links a {  
+            color: var(--text-light);  
+            font-size: 1.5rem;  
+            margin-right: 1rem;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .social-links a:hover {  
+            color: var(--primary-cyan);  
+            transform: translateY(-3px);  
+        }  
+  
+        /* RESPONSIVE */  
+        @media (max-width: 768px) {  
+            .hero-logo {  
+                max-width: 280px;  
+                margin-bottom: 1.5rem;  
+            }  
+              
+            .hero .subtitle {  
+                font-size: 1.8rem;  
+            }  
+              
+            .section-title h2 {  
+                font-size: 2rem;  
+            }  
+              
+            .navbar-brand {  
+                font-size: 1.3rem;  
+            }  
+              
+            .navbar-brand img {  
+                height: 45px;  
+            }  
+  
+            .newsletter-form {  
+                flex-direction: column;  
+            }  
+  
+            .gallery-grid {  
+                grid-template-columns: 1fr;  
+            }  
+        }  
+    </style>  
+</head>  
+<body>  
+    <!-- LOADING SCREEN -->  
+    <div class="loading-wave" id="loadingScreen">  
+        <img src="images/ballando-main-logo.png" alt="Ballando Sull'Onda - Caricamento in corso">  
+    </div>  
+      
+    <!-- NAVBAR -->  
+    <nav class="navbar navbar-expand-xl fixed-top" id="mainNavbar">  
+        <div class="container">  
+            <a class="navbar-brand" href="index-desktop.html">  
+                <img src="images/ballando-main-logo.png" alt="Ballando Sull'Onda Logo">  
+                Ballando Sull'Onda  
+            </a>  
+            <button class="navbar-toggler d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">  
+                <span class="navbar-toggler-icon"></span>  
+            </button>  
+            <div class="collapse navbar-collapse" id="navbarNav">  
+                <ul class="navbar-nav ms-auto">  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html">Home</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#about">Chi Siamo</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#sedi">Sedi</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#corsi">Corsi</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="direttori-tecnici-desktop.html">  
+                            <i class="fas fa-crown"></i> Direttori Tecnici  
+                        </a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#team">Team</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="settore-agonistico-desktop.html">  
+                            <i class="fas fa-trophy"></i> Agonistico  
+                        </a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link active" href="eventi-spettacoli-desktop.html">Eventi e Spettacoli</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html#contatti">Contatti</a>  
+                    </li>  
+                </ul>  
+            </div>  
+        </div>  
+    </nav>  
+      
+    <!-- HERO SECTION -->  
+    <section class="hero">  
+        <div class="container">  
+            <div class="hero-content">  
+                <img src="images/ballando-main-logo.png" alt="Ballando Sull'Onda - Eventi e Spettacoli" class="hero-logo">  
+                <p class="subtitle">Eventi e Spettacoli</p>  
+                <p class="lead">La danza che emoziona: dalle sagre paesane ai grandi palcoscenici, portiamo l'arte della danza in ogni angolo del Veneto</p>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- SEZIONE EVENTI PRINCIPALI -->  
+    <section class="section">  
+        <div class="container">  
+            <div class="section-title" data-aos="fade-up">  
+                <h2>I Nostri Eventi</h2>  
+                <p class="lead">Esibizioni, spettacoli e manifestazioni che portano la danza tra la gente</p>  
+            </div>  
+  
+            <div class="row">  
+                <!-- EVENTO 1 - SAGRA DELL'ASSUNTA -->  
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">  
+                    <div class="evento-card">  
+                        <div class="evento-image">  
+                            <img src="images/eventi/sagra-assunta.jpg" alt="Sagra dell'Assunta 2024" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                            <div class="evento-badge">  
+                                <i class="fas fa-check-circle"></i> Realizzato  
+                            </div>  
+                        </div>  
+                        <div class="evento-content">  
+                            <h3 class="evento-title">Sagra dell'Assunta 2024</h3>  
+                            <p class="evento-data">  
+                                <i class="fas fa-calendar"></i> 15 Agosto 2024  
+                            </p>  
+                            <p class="evento-luogo">  
+                                <i class="fas fa-map-marker-alt"></i> Saonara (PD)  
+                            </p>  
+                            <p class="evento-descrizione">  
+                                Grande successo per la nostra esibizione alla tradizionale Sagra dell'Assunta. I nostri allievi hanno incantato il pubblico con spettacolari coreografie di danze nazionali e balli da sala.  
+                            </p>  
+                            <div class="evento-status status-realizzato">  
+                                <i class="fas fa-star"></i> Evento Concluso con Grande Successo  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- EVENTO 2 - FESTIVAL DELLE TRADIZIONI -->  
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">  
+                    <div class="evento-card">  
+                        <div class="evento-image">  
+                            <img src="images/eventi/festival-tradizioni.jpg" alt="Festival delle Tradizioni" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                            <div class="evento-badge">  
+                                <i class="fas fa-clock"></i> Programmato  
+                            </div>  
+                        </div>  
+                        <div class="evento-content">  
+                            <h3 class="evento-title">Festival delle Tradizioni Venete</h3>  
+                            <p class="evento-data">  
+                                <i class="fas fa-calendar"></i> Maggio 2025  
+                            </p>  
+                            <p class="evento-luogo">  
+                                <i class="fas fa-map-marker-alt"></i> Vazzola (TV)  
+                            </p>  
+                            <p class="evento-descrizione">  
+                                Un evento dedicato alle tradizioni del Veneto con spettacoli di Mazurka, Valzer Viennese e Polka. Un viaggio nella cultura popolare della nostra regione.  
+                            </p>  
+                            <div class="evento-status status-programmato">  
+                                <i class="fas fa-calendar-plus"></i> In Programmazione  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- EVENTO 3 - NOTTE BIANCA DELLA DANZA -->  
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">  
+                    <div class="evento-card">  
+                        <div class="evento-image">  
+                            <img src="images/eventi/notte-bianca-danza.jpg" alt="Notte Bianca della Danza" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                            <div class="evento-badge">  
+                                <i class="fas fa-clock"></i> Programmato  
+                            </div>  
+                        </div>  
+                        <div class="evento-content">  
+                            <h3 class="evento-title">Notte Bianca della Danza</h3>  
+                            <p class="evento-data">  
+                                <i class="fas fa-calendar"></i> Giugno 2025  
+                            </p>  
+                            <p class="evento-luogo">  
+                                <i class="fas fa-map-marker-alt"></i> Oderzo (TV)  
+                            </p>  
+                            <p class="evento-descrizione">  
+                                Una notte magica dedicata alla danza con esibizioni en plein air, lezioni gratuite e spettacoli che animeranno il centro storico fino all'alba.  
+                            </p>  
+                            <div class="evento-status status-programmato">  
+                                <i class="fas fa-calendar-plus"></i> In Programmazione  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- EVENTO 4 - GALA DI FINE ANNO -->  
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">  
+                    <div class="evento-card">  
+                        <div class="evento-image">  
+                            <img src="images/eventi/gala-fine-anno.jpg" alt="Gala di Fine Anno" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                            <div class="evento-badge">  
+                                <i class="fas fa-clock"></i> Programmato  
+                            </div>  
+                        </div>  
+                        <div class="evento-content">  
+                            <h3 class="evento-title">Gran Gala di Fine Anno</h3>  
+                            <p class="evento-data">  
+                                <i class="fas fa-calendar"></i> Dicembre 2025  
+                            </p>  
+                            <p class="evento-luogo">  
+                                <i class="fas fa-map-marker-alt"></i> Teatro Comunale - Padova  
+                            </p>  
+                            <p class="evento-descrizione">  
+                                Il grande evento conclusivo dell'anno con tutte le nostre sedi riunite per uno spettacolo indimenticabile. Il meglio della nostra scuola sul palco.  
+                            </p>  
+                            <div class="evento-status status-programmato">  
+                                <i class="fas fa-star"></i> Evento Clou dell'Anno  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- EVENTO 5 - COMPETIZIONI REGIONALI -->  
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">  
+                    <div class="evento-card">  
+                        <div class="evento-image">  
+                            <img src="images/eventi/competizioni-regionali.jpg" alt="Competizioni Regionali" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                            <div class="evento-badge">  
+                                <i class="fas fa-play"></i> In Corso  
+                            </div>  
+                        </div>  
+                        <div class="evento-content">  
+                            <h3 class="evento-title">Campionati Regionali 2024/25</h3>  
+                            <p class="evento-data">  
+                                <i class="fas fa-calendar"></i> Stagione in corso  
+                            </p>  
+                            <p class="evento-luogo">  
+                                <i class="fas fa-map-marker-alt"></i> Varie sedi Veneto  
+                            </p>  
+                            <p class="evento-descrizione">  
+                                Le nostre 12 coppie agonistiche partecipano ai campionati regionali e nazionali rappresentando con orgoglio i colori di Ballando Sull'Onda.  
+                            </p>  
+                            <div class="evento-status status-in-corso">  
+                                <i class="fas fa-trophy"></i> Stagione Agonistica Attiva  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- EVENTO 6 - WORKSHOP INTERNAZIONALI -->  
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">  
+                    <div class="evento-card">  
+                        <div class="evento-image">  
+                            <img src="images/eventi/workshop-internazionali.jpg" alt="Workshop Internazionali" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                            <div class="evento-badge">  
+                                <i class="fas fa-clock"></i> Programmato  
+                            </div>  
+                        </div>  
+                        <div class="evento-content">  
+                            <h3 class="evento-title">Workshop con Maestri Internazionali</h3>  
+                            <p class="evento-data">  
+                                <i class="fas fa-calendar"></i> Primavera 2025  
+                            </p>  
+                            <p class="evento-luogo">  
+                                <i class="fas fa-map-marker-alt"></i> Sede Principale - Saonara  
+                            </p>  
+                            <p class="evento-descrizione">  
+                                Masterclass esclusive con campioni e maestri di fama internazionale. Un'opportunità unica di crescita e perfezionamento per i nostri allievi.  
+                            </p>  
+                            <div class="evento-status status-programmato">  
+                                <i class="fas fa-graduation-cap"></i> Formazione d'Eccellenza  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- SEZIONE GALLERIA EVENTI -->  
+    <section class="section" style="background: linear-gradient(135deg, #f8f9fa, #e3f2fd);">  
+        <div class="container">  
+            <div class="section-title" data-aos="fade-up">  
+                <h2>Galleria Eventi</h2>  
+                <p class="lead">I momenti più belli delle nostre esibizioni</p>  
+            </div>  
+  
+            <div class="gallery-grid">  
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">  
+                    <img src="images/eventi/gallery-1.jpg" alt="Esibizione Mazurka" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                    <div class="gallery-overlay">  
+                        <h4>Mazurka Tradizionale</h4>  
+                        <p>Sagra dell'Assunta 2024</p>  
+                    </div>  
+                </div>  
+  
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">  
+                    <img src="images/eventi/gallery-2.jpg" alt="Spettacolo Valzer" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                    <div class="gallery-overlay">  
+                        <h4>Valzer Viennese</h4>  
+                        <p>Festival delle Tradizioni</p>  
+                    </div>  
+                </div>  
+  
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">  
+                    <img src="images/eventi/gallery-3.jpg" alt="Balli di Gruppo" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                    <div class="gallery-overlay">  
+                        <h4>Balli di Gruppo</h4>  
+                        <p>Notte Bianca della Danza</p>  
+                    </div>  
+                </div>  
+  
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">  
+                    <img src="images/eventi/gallery-4.jpg" alt="Competizione Agonistica" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                    <div class="gallery-overlay">  
+                        <h4>Competizione Agonistica</h4>  
+                        <p>Campionati Regionali</p>  
+                    </div>  
+                </div>  
+  
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500">  
+                    <img src="images/eventi/gallery-5.jpg" alt="Workshop Formativo" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                    <div class="gallery-overlay">  
+                        <h4>Workshop Formativo</h4>  
+                        <p>Masterclass Internazionali</p>  
+                    </div>  
+                </div>  
+  
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600">  
+                    <img src="images/eventi/gallery-6.jpg" alt="Gran Gala" onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem';">  
+                    <div class="gallery-overlay">  
+                        <h4>Gran Gala</h4>  
+                        <p>Spettacolo di Fine Anno</p>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- NEWSLETTER EVENTI -->  
+    <section class="section">  
+        <div class="container">  
+            <div class="newsletter-section" data-aos="fade-up">  
+                <div class="text-center">  
+                    <h3 style="color: var(--primary-cyan); margin-bottom: 1rem; font-size: 2.2rem;">  
+                        <i class="fas fa-bell"></i> Non Perdere Nessun Evento!  
+                    </h3>  
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">  
+                        Iscriviti alla nostra newsletter per ricevere aggiornamenti su tutti i nostri eventi e spettacoli  
+                    </p>  
+                      
+                    <div class="newsletter-form">  
+                        <input type="email" placeholder="Inserisci la tua email..." required>  
+                        <button type="submit">  
+                            <i class="fas fa-paper-plane"></i> Iscriviti  
+                        </button>  
+                    </div>  
+                      
+                    <p style="font-size: 0.9rem; margin-top: 1rem; opacity: 0.8;">  
+                        <i class="fas fa-shield-alt"></i> I tuoi dati sono al sicuro. Niente spam, solo eventi di danza!  
+                    </p>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- CALL TO ACTION FINALE -->  
+    <section class="section" style="background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy)); color: white;">  
+        <div class="container text-center">  
+            <div data-aos="fade-up">  
+                <h3 style="color: var(--primary-cyan); margin-bottom: 2rem; font-size: 2.5rem;">  
+                    <i class="fas fa-star"></i> Unisciti a Noi sul Palcoscenico! <i class="fas fa-star"></i>  
+                </h3>  
+                <p style="font-size: 1.3rem; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">  
+                    Ogni evento è un'opportunità per i nostri allievi di esibirsi e condividere la passione per la danza.   
+                    <strong>Anche tu puoi far parte dei nostri spettacoli!</strong>  
+                </p>  
+                  
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 2rem; border-radius: 15px; margin: 2rem auto; max-width: 600px;">  
+                    <h5 style="color: #ffd700; margin-bottom: 1rem;">  
+                        <i class="fas fa-gift"></i> Cosa Offriamo:  
+                    </h5>  
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; text-align: left;">  
+                        <div>  
+                            <i class="fas fa-microphone" style="color: var(--primary-cyan);"></i>  
+                            <span style="margin-left: 0.5rem;">Esibizioni pubbliche</span>  
+                        </div>  
+                        <div>  
+                            <i class="fas fa-trophy" style="color: var(--primary-cyan);"></i>  
+                            <span style="margin-left: 0.5rem;">Competizioni</span>  
+                        </div>  
+                        <div>  
+                            <i class="fas fa-graduation-cap" style="color: var(--primary-cyan);"></i>  
+                            <span style="margin-left: 0.5rem;">Workshop esclusivi</span>  
+                        </div>  
+                        <div>  
+                            <i class="fas fa-users" style="color: var(--primary-cyan);"></i>  
+                            <span style="margin-left: 0.5rem;">Eventi sociali</span>  
+                        </div>  
+                    </div>  
+                </div>  
+                  
+                <div style="margin-top: 3rem;">  
+                    <a href="index-desktop.html#sedi" class="btn btn-primary-custom" style="background: linear-gradient(45deg, #ffd700, #ffeb3b); color: var(--primary-navy); margin-right: 1rem; margin-bottom: 1rem;">  
+                        <i class="fas fa-map-marker-alt"></i> Trova la Sede più Vicina  
+                    </a>  
+                    <a href="index-desktop.html#contatti" class="btn btn-primary-custom" style="margin-bottom: 1rem;">  
+                        <i class="fas fa-phone"></i> Contattaci Subito  
+                    </a>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- FOOTER -->  
+    <footer class="footer">  
+        <div class="container">  
+            <div class="row footer-content">  
+                <div class="col-md-4">  
+                    <h5>Ballando Sull'Onda</h5>  
+                    <p>Eventi e spettacoli di danza che emozionano e coinvolgono il pubblico in tutto il Veneto dal 2004.</p>  
+                    <div class="social-links">  
+                        <a href="#"><i class="fab fa-facebook"></i></a>  
+                        <a href="#"><i class="fab fa-instagram"></i></a>  
+                        <a href="#"><i class="fab fa-youtube"></i></a>  
+                        <a href="#"><i class="fab fa-tiktok"></i></a>  
+                    </div>  
+                </div>  
+                  
+                <div class="col-md-4">  
+                    <h5>I Nostri Eventi</h5>  
+                    <div class="footer-links">  
+                        <a href="#eventi">Sagre e Manifestazioni</a>  
+                        <a href="#eventi">Festival di Danza</a>  
+                        <a href="#eventi">Competizioni Agonistiche</a>  
+                        <a href="#eventi">Workshop e Masterclass</a>  
+                        <a href="#eventi">Spettacoli Teatrali</a>  
+                        <a href="#eventi">Eventi Privati</a>  
+                    </div>  
+                </div>  
+                  
+                <div class="col-md-4">  
+                    <h5>Contatti Eventi</h5>  
+                    <div class="footer-links">  
+                        <p><i class="fas fa-crown"></i> Direttori Tecnici</p>  
+                        <p><i class="fas fa-phone"></i> Simone: 347 9701700  Ilaria: 347 1423843</p>  
+                        <p><i class="fas fa-envelope"></i> simone.daniele@ballandosullonda.it</p>  
+                        <p><i class="fas fa-envelope"></i> ilaria.pedron@ballandosullonda.it</p>  
+                        <p><i class="fas fa-star"></i> 13 sedi disponibili</p>  
+                    </div>  
+                </div>  
+            </div>  
+              
+            <div class="text-center pt-3" style="border-top: 1px solid rgba(255,255,255,0.1);">  
+                <p>&copy; 2025 Ballando Sull'Onda - Eventi e Spettacoli. Tutti i diritti riservati. Direttori Tecnici Simone Daniele e Ilaria Pedron</p>  
+            </div>  
+        </div>  
+    </footer>  
+  
+    <!-- Scripts -->  
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>  
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>  
+      
+    <script>  
+        // Hide loading screen  
+        window.addEventListener('load', function() {  
+            setTimeout(function() {  
+                document.getElementById('loadingScreen').classList.add('hidden');  
+            }, 2000);  
+        });  
+  
+        // Initialize AOS  
+        AOS.init({  
+            duration: 1000,  
+            once: true,  
+            offset: 100  
+        });  
+  
+        // Navbar scroll effect  
+        window.addEventListener('scroll', function() {  
+            const navbar = document.getElementById('mainNavbar');  
+            if (window.scrollY > 50) {  
+                navbar.classList.add('scrolled');  
+            } else {  
+                navbar.classList.remove('scrolled');  
+            }  
+        });  
+  
+        // Smooth scrolling for anchor links  
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {  
+            anchor.addEventListener('click', function (e) {  
+                e.preventDefault();  
+                const target = document.querySelector(this.getAttribute('href'));  
+                if (target) {  
+                    const offsetTop = target.offsetTop - 80;  
+                    window.scrollTo({  
+                        top: offsetTop,  
+                        behavior: 'smooth'  
+                    });  
+                }  
+            });  
+        });  
+  
+        // Newsletter form  
+        document.querySelector('.newsletter-form button').addEventListener('click', function(e) {  
+            e.preventDefault();  
+            const email = document.querySelector('.newsletter-form input').value;  
+              
+            if (!email || !email.includes('@')) {  
+                alert('Per favore inserisci un indirizzo email valido');  
+                return;  
+            }  
+              
+            alert('Grazie per l\'iscrizione! Riceverai aggiornamenti sui nostri eventi.');  
+            document.querySelector('.newsletter-form input').value = '';  
+        });  
+  
+        // Mobile menu handling  
+        const navbarToggler = document.querySelector('.navbar-toggler');  
+        const navbarCollapse = document.querySelector('.navbar-collapse');  
+          
+        if (navbarToggler) {  
+            navbarToggler.addEventListener('click', function() {  
+                navbarCollapse.classList.toggle('show');  
+            });  
+        }  
+  
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {  
+            link.addEventListener('click', function() {  
+                if (navbarCollapse.classList.contains('show')) {  
+                    navbarCollapse.classList.remove('show');  
+                }  
+            });  
+        });  
+  
+        // Gallery item click effect  
+        document.querySelectorAll('.gallery-item').forEach(item => {  
+            item.addEventListener('click', function() {  
+                const overlay = this.querySelector('.gallery-overlay');  
+                const title = overlay.querySelector('h4').textContent;  
+                const subtitle = overlay.querySelector('p').textContent;  
+                  
+                alert(`${title}\n${subtitle}\n\nFoto in arrivo nella galleria completa!`);  
+            });  
+        });  
+    </script>  
+</body>  
+</html>  

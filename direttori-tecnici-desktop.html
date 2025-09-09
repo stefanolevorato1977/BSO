@@ -1,0 +1,724 @@
+<!DOCTYPE html>  
+<html lang="it">  
+<head>  
+
+ 
+
+
+            <meta charset="UTF-8">  
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+            <title>Direttori Tecnici - Ballando Sull'Onda</title>  
+            <link rel="icon" href="images/ballando-logo-circle.png" type="image/png">  
+            
+             
+
+    <!-- Fonts -->  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">  
+      
+    <!-- Bootstrap 5 -->  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">  
+      
+    <!-- Font Awesome -->  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">  
+      
+    <!-- AOS Animation -->  
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">  
+      
+    <style>  
+        :root {  
+            --primary-navy: #1a237e;  
+            --primary-cyan: #00bcd4;  
+            --secondary-navy: #283593;  
+            --light-cyan: #b2ebf2;  
+            --accent-silver: #eceff1;  
+            --text-dark: #2c3e50;  
+            --text-light: #ecf0f1;  
+        }  
+  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }  
+  
+        body {  
+            font-family: 'Poppins', sans-serif;  
+            line-height: 1.6;  
+            color: var(--text-dark);  
+            overflow-x: hidden;  
+        }  
+  
+        /* NAVBAR */  
+        .navbar {  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            padding: 0.5rem 0;  
+            box-shadow: 0 2px 20px rgba(26, 35, 126, 0.3);  
+        }  
+  
+        .navbar-brand {  
+            display: flex;  
+            align-items: center;  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 1.5rem;  
+            font-weight: 700;  
+            color: var(--text-light) !important;  
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);  
+        }  
+  
+        .navbar-brand img {  
+            height: 50px;  
+            width: auto;  
+            margin-right: 15px;  
+            filter: drop-shadow(3px 3px 8px rgba(0, 0, 0, 0.6));  
+        }  
+  
+        .navbar-nav .nav-link {  
+            color: var(--text-light) !important;  
+            font-weight: 500;  
+            margin: 0 0.5rem;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .navbar-nav .nav-link:hover {  
+            color: var(--primary-cyan) !important;  
+        }  
+  
+        /* HERO DIRETTORI */  
+        .hero-directors {  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            color: white;  
+            padding: 150px 0 100px;  
+            text-align: center;  
+            position: relative;  
+            overflow: hidden;  
+        }  
+  
+        .hero-directors::before {  
+            content: '';  
+            position: absolute;  
+            top: 0;  
+            left: 0;  
+            right: 0;  
+            bottom: 0;  
+            background: url('images/ballando-wave-bg.png') center/cover;  
+            opacity: 0.1;  
+            z-index: 1;  
+        }  
+  
+        .hero-directors .container {  
+            position: relative;  
+            z-index: 2;  
+        }  
+  
+        .hero-directors h1 {  
+            font-size: 3.5rem;  
+            font-weight: 700;  
+            margin-bottom: 1rem;  
+            color: var(--primary-cyan);  
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);  
+        }  
+  
+        .hero-directors .lead {  
+            font-size: 1.3rem;  
+            margin-bottom: 2rem;  
+            color: var(--light-cyan);  
+        }  
+  
+        /* SEZIONI DIRETTORI */  
+        .director-section {  
+            padding: 100px 0;  
+            position: relative;  
+        }  
+  
+        .director-section:nth-child(even) {  
+            background: linear-gradient(135deg, #f8f9fa, #e3f2fd);  
+        }  
+  
+        .director-profile {  
+            background: white;  
+            border-radius: 20px;  
+            padding: 3rem;  
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);  
+            border: 3px solid var(--primary-cyan);  
+            position: relative;  
+            overflow: hidden;  
+        }  
+  
+        .director-profile::before {  
+            content: '';  
+            position: absolute;  
+            top: -50%;  
+            right: -50%;  
+            width: 200%;  
+            height: 200%;  
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);  
+            transform: rotate(45deg);  
+            animation: shimmer 3s infinite;  
+        }  
+  
+        @keyframes shimmer {  
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }  
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }  
+        }  
+  
+
+
+ .director-photo {  
+    width: 400px;  
+    height: 400px;  
+    border-radius: 50%;  
+    border: 6px solid var(--primary-cyan);  
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);  
+    object-fit: cover;  
+    object-position: center top;  /* ← MOSTRA LA PARTE SUPERIORE (testa) */  
+    margin-bottom: 2rem;  
+}  
+  
+.director-placeholder {  
+    width: 400px;          /* Aumentato da 300px a 400px */  
+    height: 400px;         /* Aumentato da 300px a 400px */  
+    border-radius: 50%;  
+    background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));  
+    border: 6px solid #ffd700;  /* Bordo più spesso */  
+    display: flex;  
+    align-items: center;  
+    justify-content: center;  
+    color: var(--primary-navy);  
+    font-size: 8rem;       /* Icona più grande */  
+    margin-bottom: 2rem;  
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);  /* Ombra più marcata */  
+}
+        .director-title {  
+            color: var(--primary-navy);  
+            font-size: 2.5rem;  
+            font-weight: 700;  
+            margin-bottom: 0.5rem;  
+        }  
+  
+        .director-role {  
+            color: #ffd700;  
+            font-size: 1.3rem;  
+            font-weight: 600;  
+            margin-bottom: 2rem;  
+            text-transform: uppercase;  
+            letter-spacing: 2px;  
+        }  
+  
+        .achievements-card {  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            color: white;  
+            padding: 2rem;  
+            border-radius: 15px;  
+            margin: 2rem 0;  
+            border-left: 5px solid #ffd700;  
+        }  
+  
+        .achievements-card h4 {  
+            color: #ffd700;  
+            margin-bottom: 1.5rem;  
+            font-weight: 700;  
+        }  
+  
+        .achievement-item {  
+            background: rgba(255, 255, 255, 0.1);  
+            padding: 1rem;  
+            margin: 1rem 0;  
+            border-radius: 10px;  
+            border-left: 3px solid var(--primary-cyan);  
+            position: relative;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .achievement-item:hover {  
+            background: rgba(255, 255, 255, 0.2);  
+            transform: translateX(10px);  
+        }  
+  
+        .achievement-item::before {  
+            content: '🏆';  
+            position: absolute;  
+            left: -20px;  
+            top: 50%;  
+            transform: translateY(-50%);  
+            background: #ffd700;  
+            width: 30px;  
+            height: 30px;  
+            border-radius: 50%;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            font-size: 1rem;  
+        }  
+  
+        .contact-card {  
+            background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));  
+            color: var(--primary-navy);  
+            padding: 2rem;  
+            border-radius: 15px;  
+            margin: 2rem 0;  
+            text-align: center;  
+            box-shadow: 0 10px 30px rgba(0, 188, 212, 0.3);  
+        }  
+  
+        .contact-card h5 {  
+            font-weight: 700;  
+            margin-bottom: 1rem;  
+        }  
+  
+        .contact-card .contact-info {  
+            background: rgba(255, 255, 255, 0.9);  
+            padding: 1rem;  
+            border-radius: 10px;  
+            margin: 0.5rem 0;  
+            font-weight: 600;  
+        }  
+  
+        /* BACK BUTTON */  
+        .back-button {  
+            position: fixed;  
+            bottom: 30px;  
+            left: 30px;  
+            background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));  
+            color: var(--primary-navy);  
+            border: none;  
+            padding: 15px 20px;  
+            border-radius: 50px;  
+            font-size: 1.1rem;  
+            font-weight: 600;  
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);  
+            transition: all 0.3s ease;  
+            z-index: 1000;  
+            text-decoration: none;  
+            display: flex;  
+            align-items: center;  
+            gap: 0.5rem;  
+        }  
+  
+        .back-button:hover {  
+            transform: translateY(-5px);  
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);  
+            color: var(--primary-navy);  
+        }  
+  
+        /* RESPONSIVE */  
+        @media (max-width: 768px) {  
+            .hero-directors h1 {  
+                font-size: 2.5rem;  
+            }  
+              
+            .director-profile {  
+                padding: 2rem;  
+            }  
+              
+       @media (max-width: 768px) {  
+    .director-photo,  
+    .director-placeholder {  
+        width: 280px;         /* Aumentato da 200px a 280px */  
+        height: 280px;        /* Aumentato da 200px a 280px */  
+        font-size: 5rem;      /* Icona più grande su mobile */  
+        border-width: 4px;    /* Bordo proporzionato */  
+    }  
+}
+            .director-title {  
+                font-size: 2rem;  
+            }  
+              
+            .back-button {  
+                bottom: 20px;  
+                left: 20px;  
+                padding: 12px 15px;  
+                font-size: 1rem;  
+            }  
+        }  
+    </style>  
+</head>  
+<body>  
+    <!-- NAVBAR -->  
+    <nav class="navbar navbar-expand-lg fixed-top">  
+        <div class="container">  
+            <a class="navbar-brand" href="index-desktop.html">  
+                <img src="images/ballando-main-logo.png" alt="Ballando Sull'Onda">  
+                Ballando Sull'Onda  
+            </a>  
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">  
+                <span class="navbar-toggler-icon"></span>  
+            </button>  
+            <div class="collapse navbar-collapse" id="navbarNav">  
+                <ul class="navbar-nav ms-auto">  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index-desktop.html">  
+                            <i class="fas fa-home"></i> Torna alla Home  
+                        </a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="#simone">Simone Daniele</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="#ilaria">Ilaria Pedron</a>  
+                    </li>  
+                </ul>  
+            </div>  
+        </div>  
+    </nav>  
+  
+    <!-- HERO SECTION -->  
+    <section class="hero-directors">  
+        <div class="container">  
+            <h1 data-aos="fade-up">  
+                <i class="fas fa-crown" style="color: #ffd700;"></i>  
+                I Nostri Direttori Tecnici  
+            </h1>  
+            <p class="lead" data-aos="fade-up" data-aos-delay="200">  
+                L'eccellenza nella danza sportiva: esperienza, passione e risultati straordinari  
+            </p>  
+        </div>  
+    </section>  
+  
+  <!-- SIMONE DANIELE SECTION - VERSIONE COMPLETA -->  
+<section id="simone" class="director-section">  
+    <div class="container">  
+        <div class="row align-items-center">  
+            <div class="col-lg-5 text-center" data-aos="fade-right">  
+                <!-- Foto di Simone -->  
+                <img src="images/simone-daniele.jpg" alt="Simone Daniele" class="director-photo">  
+            </div>  
+            <div class="col-lg-7" data-aos="fade-left">  
+                <div class="director-profile">  
+                    <h2 class="director-title">SIMONE DANIELE</h2>  
+                    <p class="director-role">  
+                        <i class="fas fa-crown"></i> Direttore Tecnico  
+                    </p>  
+                      
+                    <p class="lead mb-4">  
+                        Una carriera straordinaria che dalle prime vittorie giovanili lo ha portato ai massimi livelli   
+                        internazionali, rappresentando prima la Siria e poi l'Italia nelle competizioni mondiali.  
+                    </p>  
+  
+                    <!-- INIZI E FORMAZIONE -->  
+                    <div class="achievements-card">  
+                        <h4><i class="fas fa-star-of-life"></i> Gli Inizi di un Campione</h4>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Talento Precoce (1995)</h6>  
+                            <p><strong>Simone inizia a ballare alla tenera età di nove anni</strong>, raggiungendo fin da subito i primi posti in competizioni a livello nazionale.</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Formazione d'Élite</h6>  
+                            <p>Carriera supportata dai <strong>direttori tecnici di alto livello Davide Cacciari ed Olga Garchina</strong>, maestri riconosciuti nel panorama internazionale.</p>  
+                        </div>  
+                    </div>  
+  
+                    <!-- CARRIERA INTERNAZIONALE -->  
+                    <div class="achievements-card">  
+                        <h4><i class="fas fa-globe"></i> Carriera Internazionale - Rappresentanza Siria</h4>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Partnership con Elisa Chanaà</h6>  
+                            <p><strong>Rappresentanza della Siria</strong> nella categoria amatori danze standard classe internazionale - un prestigio assoluto nel mondo della danza sportiva.</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>International Championship 2005</h6>  
+                            <p><strong>Quarti di finale in Inghilterra</strong> - tra i migliori 8 al mondo nella sua categoria</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Blackpool Dance Festival 2006</h6>  
+                            <p><strong>Finale Rising Stars</strong> - la competizione più prestigiosa al mondo per giovani talenti</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>UK Open 2007</h6>  
+                            <p><strong>Finale</strong> in una delle competizioni più competitive d'Europa</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Campionato Asiatico 2008 - Hong Kong</h6>  
+                            <p><strong>2° classificato</strong> - Medaglia d'argento in Asia</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Campionati Mondiali 2007-2008</h6>  
+                            <p><strong>Quarti di finale per due anni consecutivi</strong> - tra i migliori 8 coppie al mondo</p>  
+                        </div>  
+                    </div>  
+  
+                    <!-- CARRIERA CON MANUELA -->  
+                    <div class="achievements-card">  
+                        <h4><i class="fas fa-flag"></i> Rappresentanza Italia - Partnership con Manuela Stellato</h4>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2008 - Nuova Partnership</h6>  
+                            <p><strong>Manuela Stellato</strong> entra a far parte della sua vita professionale. Insieme rappresentano l'Italia nella categoria amatori AS.</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Universal Championships - Londra</h6>  
+                            <p><strong>Finale</strong> in una delle competizioni più prestigiose del Regno Unito</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Merano Grand Prix</h6>  
+                            <p><strong>Risultati eccellenti</strong> nella prestigiosa gara italiana di livello internazionale</p>  
+                        </div>  
+                    </div>  
+  
+                    <!-- FORMAZIONE CONTINUA -->  
+                    <div class="achievements-card">  
+                        <h4><i class="fas fa-graduation-cap"></i> Formazione Professionale Continua</h4>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Accademia Team Diablo Bologna</h6>  
+                            <p><strong>Aggiornamenti settimanali</strong> presso una delle accademie più prestigiose d'Italia. La vita di un campione richiede formazione costante.</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Materie Complementari Complete</h6>  
+                            <p><strong>Aerobica, Anatomia, Fisica, Inglese, Yoga</strong> - formazione a 360° per l'eccellenza tecnica e fisica</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>Simulazioni di Gara</h6>  
+                            <p><strong>Training intensivo</strong> con simulazioni realistiche per mantenere il livello competitivo d'élite</p>  
+                        </div>  
+                    </div>  
+  
+                    <!-- TIMELINE CARRIERA -->  
+                    <div style="background: linear-gradient(45deg, rgba(26, 35, 126, 0.1), rgba(255, 215, 0, 0.1)); padding: 2rem; border-radius: 15px; margin-top: 2rem; border: 2px solid #ffd700;">  
+                        <h5 style="color: var(--primary-navy); margin-bottom: 1.5rem;">  
+                            <i class="fas fa-timeline"></i> Timeline della Carriera  
+                        </h5>  
+                        <div class="row">  
+                            <div class="col-md-6">  
+                                <ul style="list-style: none; padding: 0;">  
+                                    <li style="margin-bottom: 0.5rem;"><strong>1995:</strong> Inizi a 9 anni</li>  
+                                    <li style="margin-bottom: 0.5rem;"><strong>2003-2008:</strong> Rappresentanza Siria</li>  
+                                    <li style="margin-bottom: 0.5rem;"><strong>2005:</strong> Quarti Inghilterra</li>  
+                                    <li style="margin-bottom: 0.5rem;"><strong>2006:</strong> Finale Blackpool</li>  
+                                </ul>  
+                            </div>  
+                            <div class="col-md-6">  
+                                <ul style="list-style: none; padding: 0;">  
+                                    <li style="margin-bottom: 0.5rem;"><strong>2007:</strong> Finale UK Open</li>  
+                                    <li style="margin-bottom: 0.5rem;"><strong>2008:</strong> 2° Hong Kong + Italia</li>  
+                                    <li style="margin-bottom: 0.5rem;"><strong>2008-oggi:</strong> Formazione continua</li>  
+                                    <li style="margin-bottom: 0.5rem;"><strong>Oggi:</strong> Direttore Tecnico</li>  
+                                </ul>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+</section> 
+  
+   <!-- ILARIA PEDRON SECTION - VERSIONE COMPLETA -->  
+<section id="ilaria" class="director-section">  
+    <div class="container">  
+        <div class="row align-items-center">  
+            <div class="col-lg-7 order-lg-1 order-2" data-aos="fade-right">  
+                <div class="director-profile">  
+                    <h2 class="director-title">ILARIA PEDRON</h2>  
+                    <p class="director-role">  
+                        <i class="fas fa-crown"></i> Direttore Tecnico & Formatrice MIDAS  
+                    </p>  
+                      
+                    <p class="lead mb-4">  
+                        Dal 2003 una carriera straordinaria che l'ha portata dai successi agonistici   
+                        alla formazione professionale, diventando una delle figure più autorevoli   
+                        nel panorama della danza sportiva italiana.  
+                    </p>  
+  
+                    <!-- INIZI E PRIMI SUCCESSI -->  
+                    <div class="achievements-card">  
+                        <h4><i class="fas fa-rocket"></i> Inizi Folgoranti (2003-2008)</h4>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2003 - Inizio Carriera</h6>  
+                            <p><strong>Intrapresa la carriera</strong> da ballerina di Danza Sportiva, conseguendo fin da subito risultati eccellenti</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2006-2008 - Dominio Regionale</h6>  
+                            <p><strong>Campionessa Regionale per tre anni consecutivi</strong> nelle Danze Standard e numerose finali ai Campionati Italiani</p>  
+                        </div>  
+                    </div>  
+  
+                    <!-- ERA D'ORO 2012-2017 -->  
+                    <div class="achievements-card">  
+                        <h4><i class="fas fa-trophy"></i> L'Era d'Oro (2012-2017)</h4>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2012 - Prima Corona Italiana</h6>  
+                            <p><strong>Campionessa Italiana Liscio e Ballo da Sala</strong> categoria 19/34 classe A1</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2013 - Passaggio al Professionismo</h6>  
+                            <p><strong>Diploma Maestra MIDAS</strong> nelle discipline: 16 Balli, Danze Nazionali, Danze Standard 1° grado</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2014 - Ampliamento Competenze</h6>  
+                            <p><strong>Diploma MIDAS</strong> nelle discipline: Danze Latine 1° e 2° grado, Danze Standard 2° grado</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2015 - Anno della Svolta</h6>  
+                            <p><strong>Diploma di Giudice di Gara</strong> Danze Nazionali e Standard classe B</p>  
+                            <p><strong>Partnership con Cristian Gatti:</strong> dopo soli 20 giorni insieme vincono il titolo di <strong>Campioni Italiani Ballo da Sala Master 18/34</strong></p>  
+                            <p><strong>Coppa Italia</strong> Liscio Unificato e Ballo da Sala + medaglie d'oro in tutte le competizioni</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2016 - Triplice Trionfo</h6>  
+                            <p><strong>Riconferma Campioni Italiani Ballo da Sala</strong></p>  
+                            <p><strong>Nuove vittorie:</strong> Liscio Unificato e Combinata Nazionale</p>  
+                            <p><strong>Coppa Italia Danze Nazionali</strong></p>  
+                            <p><strong>Diploma Giudice Danze Standard classe A</strong></p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2017 - Apoteosi</h6>  
+                            <p><strong>Tre medaglie d'oro</strong> ai Campionati Italiani con Cristian Gatti</p>  
+                        </div>  
+                    </div>  
+  
+                    <!-- CARRIERA FORMATIVA -->  
+                    <div class="achievements-card">  
+                        <h4><i class="fas fa-chalkboard-teacher"></i> Carriera Formativa MIDAS</h4>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2018 - Riconoscimento Formazione Trainer</h6>  
+                            <p><strong>Riconoscimento MIDAS</strong> per la Formazione dei Trainer</p>  
+                            <p><strong>Diploma "WE LOVE DANCE"</strong> - disciplina innovativa</p>  
+                        </div>  
+                          
+                        <div class="achievement-item">  
+                            <h6>2019 - Conferma Eccellenza</h6>  
+                            <p><strong>Secondo riconoscimento MIDAS</strong> per la Formazione dei Trainer - conferma della sua autorevolezza nel settore</p>  
+                        </div>  
+                    </div>  
+  
+                    <!-- COMPETENZE PROFESSIONALI -->  
+                    <div class="achievements-card">  
+                        <h4><i class="fas fa-certificate"></i> Competenze Professionali Complete</h4>  
+                          
+                        <div class="row">  
+                            <div class="col-md-6">  
+                                <div class="achievement-item">  
+                                    <h6>Diplomi Insegnamento</h6>  
+                                    <ul style="margin-bottom: 0;">  
+                                        <li>16 Balli</li>  
+                                        <li>Danze Nazionali</li>  
+                                        <li>Danze Standard 1°-2° grado</li>  
+                                        <li>Danze Latine 1°-2° grado</li>  
+                                        <li>"WE LOVE DANCE"</li>  
+                                    </ul>  
+                                </div>  
+                            </div>  
+                            <div class="col-md-6">  
+                                <div class="achievement-item">  
+                                    <h6>Qualifiche Giuridiche</h6>  
+                                    <ul style="margin-bottom: 0;">  
+                                        <li>Giudice Danze Nazionali</li>  
+                                        <li>Giudice Danze Standard Classe A</li>  
+                                        <li>Giudice Danze Standard Classe B</li>  
+                                        <li>Formatrice Trainer MIDAS</li>  
+                                    </ul>  
+                                </div>  
+                            </div>  
+                        </div>  
+                    </div>  
+  
+                    
+  
+                    <!-- PALMARES RIEPILOGATIVO -->  
+                    <div style="background: linear-gradient(45deg, rgba(255, 215, 0, 0.1), rgba(26, 35, 126, 0.1)); padding: 2rem; border-radius: 15px; margin-top: 2rem; border: 2px solid #ffd700;">  
+                        <h5 style="color: var(--primary-navy); margin-bottom: 1rem;">  
+                            <i class="fas fa-medal"></i> Palmares Riassuntivo  
+                        </h5>  
+                        <div class="row">  
+                            <div class="col-md-4 text-center">  
+                                <div style="background: white; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">  
+                                    <h3 style="color: #ffd700; margin-bottom: 0.5rem;">8+</h3>  
+                                    <p class="mb-0"><strong>Titoli Italiani</strong></p>  
+                                </div>  
+                            </div>  
+                            <div class="col-md-4 text-center">  
+                                <div style="background: white; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">  
+                                    <h3 style="color: #ffd700; margin-bottom: 0.5rem;">15+</h3>  
+                                    <p class="mb-0"><strong>Diplomi/Qualifiche</strong></p>  
+                                </div>  
+                            </div>  
+                            <div class="col-md-4 text-center">  
+                                <div style="background: white; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">  
+                                    <h3 style="color: #ffd700; margin-bottom: 0.5rem;">16</h3>  
+                                    <p class="mb-0"><strong>Anni di Carriera</strong></p>  
+                                </div>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+            <div class="col-lg-5 order-lg-2 order-1 text-center" data-aos="fade-left">  
+                <!-- Foto di Ilaria -->  
+                <img src="images/ilaria-pedron.jpg" alt="Ilaria Pedron" class="director-photo">  
+            </div>  
+        </div>  
+    </div>  
+</section>
+  
+    <!-- BACK TO HOME BUTTON -->  
+    <a href="index-desktop.html" class="back-button">  
+        <i class="fas fa-arrow-left"></i>  
+        Torna alla Home  
+    </a>  
+  
+    <!-- Scripts -->  
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>  
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>  
+      
+    <script>  
+        // Initialize AOS  
+        AOS.init({  
+            duration: 1000,  
+            once: true,  
+            offset: 100  
+        });  
+  
+        // Smooth scrolling for anchor links  
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {  
+            anchor.addEventListener('click', function (e) {  
+                e.preventDefault();  
+                const target = document.querySelector(this.getAttribute('href'));  
+                if (target) {  
+                    const offsetTop = target.offsetTop - 80;  
+                    window.scrollTo({  
+                        top: offsetTop,  
+                        behavior: 'smooth'  
+                    });  
+                }  
+            });  
+        });  
+  
+        // Auto-scroll to section if hash is present in URL  
+        window.addEventListener('load', function() {  
+            if (window.location.hash) {  
+                const target = document.querySelector(window.location.hash);  
+                if (target) {  
+                    setTimeout(() => {  
+                        const offsetTop = target.offsetTop - 80;  
+                        window.scrollTo({  
+                            top: offsetTop,  
+                            behavior: 'smooth'  
+                        });  
+                    }, 500);  
+                }  
+            }  
+        });  
+    </script>  
+</body>  
+</html>  

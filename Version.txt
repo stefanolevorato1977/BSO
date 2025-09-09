@@ -1,0 +1,3 @@
+Version 2.0 Stefano Levorato 
+09/09/2025 Mobile css detector java included. , Index.html --> auto redirect 
+

@@ -1,0 +1,1705 @@
+<!DOCTYPE html>  
+<html lang="it">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Ballando Sull'Onda - Scuola di Danza Mobile</title>  
+    <link rel="preconnect" href="https://fonts.googleapis.com">  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">  
+      
+    <style>  
+        /* ===== RESET E BASE ===== */  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }  
+  
+        html {  
+            scroll-behavior: smooth;  
+            scroll-padding-top: 80px;  
+        }  
+  
+        body {  
+            font-family: 'Poppins', sans-serif;  
+            line-height: 1.6;  
+            color: #333;  
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);  
+            overflow-x: hidden;  
+        }  
+  
+        /* ===== VARIABILI COLORE LOGO BLU E BIANCO ===== */  
+        :root {  
+            --primary-color: #1e3a8a; /* Blu principale del logo */  
+            --primary-light: #3b82f6; /* Blu chiaro */  
+            --primary-dark: #1e40af; /* Blu scuro */  
+            --secondary-color: #0f172a; /* Blu scurissimo/navy */  
+            --accent-color: #06b6d4; /* Azzurro/cyan */  
+            --text-dark: #0f172a;  
+            --text-light: #475569;  
+            --bg-light: #f8fafc; /* Bianco/grigio chiarissimo */  
+            --bg-blue: #eff6ff; /* Sfondo azzurrino tenue */  
+            --white: #ffffff;  
+            --shadow: 0 2px 15px rgba(30, 58, 138, 0.1);  
+            --shadow-hover: 0 8px 25px rgba(30, 58, 138, 0.2);  
+        }  
+  
+        /* ===== HEADER MOBILE ===== */  
+        .mobile-header {  
+            position: fixed;  
+            top: 0;  
+            left: 0;  
+            right: 0;  
+            background: var(--white);  
+            box-shadow: var(--shadow);  
+            z-index: 1000;  
+        }  
+  
+        .header-top {  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+            padding: 15px 20px;  
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));  
+        }  
+  
+        .logo h1 {  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 1.8rem;  
+            color: var(--white);  
+            font-weight: 700;  
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);  
+        }  
+  
+        .menu-toggle {  
+            background: none;  
+            border: none;  
+            font-size: 1.8rem;  
+            color: var(--white);  
+            cursor: pointer;  
+            padding: 5px;  
+            border-radius: 4px;  
+            transition: background-color 0.3s ease;  
+        }  
+  
+        .menu-toggle:hover {  
+            background-color: rgba(255,255,255,0.2);  
+        }  
+  
+        /* ===== NAVIGAZIONE MOBILE ===== */  
+        .mobile-nav {  
+            position: fixed;  
+            top: 70px;  
+            left: -100%;  
+            width: 280px;  
+            height: calc(100vh - 70px);  
+            background: var(--white);  
+            box-shadow: var(--shadow-hover);  
+            transition: left 0.3s ease;  
+            overflow-y: auto;  
+            z-index: 999;  
+        }  
+  
+        .mobile-nav.active {  
+            left: 0;  
+        }  
+  
+        .mobile-nav a {  
+            display: block;  
+            padding: 18px 25px;  
+            color: var(--text-dark);  
+            text-decoration: none;  
+            font-weight: 500;  
+            border-bottom: 1px solid #eee;  
+            transition: all 0.3s ease;  
+            font-size: 1.1rem;  
+        }  
+  
+        .mobile-nav a:hover,  
+        .mobile-nav a:active {  
+            background-color: var(--bg-blue);  
+            color: var(--primary-color);  
+            padding-left: 35px;  
+        }  
+  
+        .desktop-switch {  
+            margin: 20px;  
+            padding: 15px 0;  
+            border-top: 2px solid var(--primary-color);  
+        }  
+  
+        .desktop-switch button {  
+            width: 100%;  
+            padding: 12px;  
+            background: var(--primary-color);  
+            color: var(--white);  
+            border: none;  
+            border-radius: 8px;  
+            font-size: 1rem;  
+            font-weight: 600;  
+            cursor: pointer;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .desktop-switch button:hover {  
+            background: var(--secondary-color);  
+            transform: translateY(-2px);  
+        }  
+  
+        /* ===== SEZIONI GENERALI ===== */  
+        .section-mobile {  
+            padding: 60px 0 40px;  
+        }  
+  
+        .container {  
+            max-width: 100%;  
+            margin: 0 auto;  
+            padding: 0 20px;  
+        }  
+  
+        h2 {  
+            font-size: 2rem;  
+            color: var(--secondary-color);  
+            text-align: center;  
+            margin-bottom: 30px;  
+            font-weight: 700;  
+        }  
+  
+        h3 {  
+            font-size: 1.4rem;  
+            color: var(--secondary-color);  
+            margin-bottom: 15px;  
+            font-weight: 600;  
+        }  
+  
+        .section-intro {  
+            text-align: center;  
+            color: var(--text-light);  
+            font-size: 1.1rem;  
+            margin-bottom: 40px;  
+        }  
+  
+        /* ===== HERO SECTION MOBILE ===== */  
+        .hero-mobile {  
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 50%, var(--accent-color) 100%);  
+            color: var(--white);  
+            text-align: center;  
+            padding: 120px 20px 60px;  
+            margin-top: 70px;  
+        }  
+  
+        .hero-content h1 {  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 2.5rem;  
+            font-weight: 700;  
+            margin-bottom: 20px;  
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);  
+            line-height: 1.2;  
+        }  
+  
+        .hero-content p {  
+            font-size: 1.1rem;  
+            margin-bottom: 35px;  
+            opacity: 0.95;  
+            line-height: 1.5;  
+        }  
+  
+        .hero-buttons {  
+            display: flex;  
+            flex-direction: column;  
+            gap: 15px;  
+            margin-bottom: 50px;  
+        }  
+  
+        .btn-primary,  
+        .btn-secondary {  
+            display: inline-block;  
+            padding: 15px 30px;  
+            border-radius: 50px;  
+            text-decoration: none;  
+            font-weight: 600;  
+            font-size: 1.1rem;  
+            transition: all 0.3s ease;  
+            border: 2px solid transparent;  
+        }  
+  
+        .btn-primary {  
+            background: var(--white);  
+            color: var(--primary-color);  
+            border-color: var(--white);  
+        }  
+  
+        .btn-primary:hover {  
+            background: transparent;  
+            color: var(--white);  
+            border-color: var(--white);  
+            transform: translateY(-2px);  
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);  
+        }  
+  
+        .btn-secondary {  
+            background: transparent;  
+            color: var(--white);  
+            border-color: var(--white);  
+        }  
+  
+        .btn-secondary:hover {  
+            background: var(--white);  
+            color: var(--primary-color);  
+            transform: translateY(-2px);  
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);  
+        }  
+  
+        .btn-outline {  
+            background: transparent;  
+            border: 2px solid var(--primary-color);  
+            color: var(--primary-color);  
+            padding: 12px 25px;  
+            border-radius: 50px;  
+            text-decoration: none;  
+            font-weight: 600;  
+            transition: all 0.3s ease;  
+            display: inline-block;  
+        }  
+  
+        .btn-outline:hover {  
+            background: var(--primary-color);  
+            color: var(--white);  
+            transform: translateY(-2px);  
+        }  
+  
+        /* ===== STATISTICHE HERO ===== */  
+        .hero-stats {  
+            display: grid;  
+            grid-template-columns: repeat(3, 1fr);  
+            gap: 20px;  
+            margin-top: 40px;  
+        }  
+  
+        .stat {  
+            text-align: center;  
+        }  
+  
+        .stat-number {  
+            display: block;  
+            font-size: 2rem;  
+            font-weight: 700;  
+            margin-bottom: 5px;  
+        }  
+  
+        .stat-label {  
+            font-size: 0.9rem;  
+            opacity: 0.9;  
+        }  
+  
+        /* ===== SEZIONE CHI SIAMO ===== */  
+        .about-content {  
+            text-align: center;  
+        }  
+  
+        .about-content p {  
+            font-size: 1.1rem;  
+            color: var(--text-light);  
+            margin-bottom: 40px;  
+            line-height: 1.7;  
+        }  
+  
+        .features-grid {  
+            display: grid;  
+            gap: 25px;  
+            margin-bottom: 40px;  
+        }  
+  
+        .feature {  
+            text-align: center;  
+            padding: 25px 20px;  
+            background: var(--white);  
+            border-radius: 15px;  
+            transition: all 0.3s ease;  
+            box-shadow: var(--shadow);  
+            border-left: 4px solid var(--primary-color);  
+        }  
+  
+        .feature:hover {  
+            transform: translateY(-5px);  
+            box-shadow: var(--shadow-hover);  
+        }  
+  
+        .feature-icon {  
+            font-size: 3rem;  
+            display: block;  
+            margin-bottom: 15px;  
+        }  
+  
+        .feature h3 {  
+            color: var(--secondary-color);  
+            font-size: 1.3rem;  
+            margin-bottom: 10px;  
+        }  
+  
+        .feature p {  
+            color: var(--text-light);  
+            font-size: 1rem;  
+        }  
+  
+        /* ===== CTA BOX ===== */  
+        .cta-box {  
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));  
+            color: var(--white);  
+            padding: 30px 25px;  
+            border-radius: 20px;  
+            text-align: center;  
+            margin-top: 40px;  
+        }  
+  
+        .cta-box h3 {  
+            color: var(--white);  
+            font-size: 1.5rem;  
+            margin-bottom: 15px;  
+        }  
+  
+        .cta-box p {  
+            margin-bottom: 25px;  
+            opacity: 0.95;  
+            font-size: 1.1rem;  
+        }  
+  
+        /* ===== SEZIONE SEDI ===== */  
+        .sedi-section,  
+        .team-section {  
+            background: linear-gradient(135deg, var(--bg-blue) 0%, var(--bg-light) 100%);  
+        }  
+  
+        .sede-card {  
+            background: var(--white);  
+            border-radius: 15px;  
+            padding: 25px;  
+            margin-bottom: 20px;  
+            box-shadow: var(--shadow);  
+            transition: all 0.3s ease;  
+        }  
+  
+        .sede-card:hover {  
+            transform: translateY(-3px);  
+            box-shadow: var(--shadow-hover);  
+        }  
+  
+        .sede-card.featured {  
+            border: 3px solid var(--primary-color);  
+            background: linear-gradient(135deg, var(--bg-blue), var(--white));  
+        }  
+  
+        .sede-header {  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: flex-start;  
+            margin-bottom: 15px;  
+        }  
+  
+        .sede-header h3 {  
+            color: var(--secondary-color);  
+            font-size: 1.3rem;  
+            line-height: 1.3;  
+            margin-bottom: 0;  
+            flex: 1;  
+        }  
+  
+        .sede-badge {  
+            background: var(--primary-color);  
+            color: var(--white);  
+            padding: 4px 12px;  
+            border-radius: 20px;  
+            font-size: 0.8rem;  
+            font-weight: 600;  
+            margin-left: 10px;  
+            flex-shrink: 0;  
+        }  
+  
+        .sede-info {  
+            margin-bottom: 20px;  
+        }  
+  
+        .sede-info p {  
+            margin-bottom: 8px;  
+            color: var(--text-dark);  
+            font-size: 1rem;  
+        }  
+  
+        .maps-link {  
+            display: inline-block;  
+            color: var(--primary-color);  
+            text-decoration: none;  
+            font-weight: 500;  
+            font-size: 0.95rem;  
+            padding: 5px 0;  
+            border-bottom: 1px solid transparent;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .maps-link:hover {  
+            border-bottom-color: var(--primary-color);  
+        }  
+  
+        /* ===== ORARI ===== */  
+        .orari-container h4 {  
+            color: var(--secondary-color);  
+            margin-bottom: 15px;  
+            font-size: 1.2rem;  
+        }  
+  
+        .orari-grid {  
+            display: grid;  
+            gap: 15px;  
+        }  
+  
+        .giorno {  
+            background: var(--bg-blue);  
+            padding: 15px;  
+            border-radius: 10px;  
+        }  
+  
+        .giorno strong {  
+            color: var(--secondary-color);  
+            display: block;  
+            margin-bottom: 8px;  
+            font-size: 1.1rem;  
+        }  
+  
+        .giorno ul {  
+            list-style: none;  
+            margin: 0;  
+            padding: 0;  
+        }  
+  
+        .giorno li {  
+            padding: 3px 0;  
+            color: var(--text-light);  
+            font-size: 0.95rem;  
+        }  
+  
+        .orari-compact {  
+            background: var(--bg-blue);  
+            padding: 12px 15px;  
+            border-radius: 10px;  
+            font-size: 0.95rem;  
+            color: var(--text-dark);  
+        }  
+  
+        /* ===== CONTROLLI SEDI ===== */  
+        .more-sedi {  
+            text-align: center;  
+            margin: 30px 0;  
+        }  
+  
+        .hidden {  
+            display: none !important;  
+        }  
+  
+        /* ===== SEZIONE CORSI ===== */  
+        .corsi-grid {  
+            display: grid;  
+            gap: 20px;  
+            margin-bottom: 40px;  
+        }  
+  
+        .corso-card {  
+            background: var(--white);  
+            border-radius: 15px;  
+            padding: 25px;  
+            box-shadow: var(--shadow);  
+            transition: all 0.3s ease;  
+            border-left: 5px solid var(--primary-color);  
+        }  
+  
+        .corso-card:hover {  
+            transform: translateY(-3px);  
+            box-shadow: var(--shadow-hover);  
+        }  
+  
+        .corso-title {  
+            font-size: 1.3rem;  
+            color: var(--secondary-color);  
+            margin-bottom: 10px;  
+        }  
+  
+        .corso-livelli {  
+            display: flex;  
+            gap: 10px;  
+            margin-bottom: 15px;  
+            flex-wrap: wrap;  
+        }  
+  
+        .livello-badge {  
+            background: var(--primary-color);  
+            color: var(--white);  
+            padding: 4px 12px;  
+            border-radius: 20px;  
+            font-size: 0.8rem;  
+            font-weight: 500;  
+        }  
+  
+        /* ===== SEZIONE TEAM ===== */  
+        .direttori-grid {  
+            display: grid;  
+            gap: 25px;  
+            margin-bottom: 50px;  
+        }  
+  
+        .direttore-card {  
+            background: var(--white);  
+            border-radius: 20px;  
+            padding: 30px;  
+            box-shadow: var(--shadow);  
+            text-align: center;  
+            border: 3px solid var(--primary-color);  
+        }  
+  
+        .direttore-name {  
+            font-size: 1.5rem;  
+            color: var(--secondary-color);  
+            margin-bottom: 10px;  
+            font-weight: 700;  
+        }  
+  
+        .direttore-title {  
+            color: var(--primary-color);  
+            font-weight: 600;  
+            margin-bottom: 20px;  
+            font-size: 1.1rem;  
+        }  
+  
+        .palmares {  
+            background: var(--bg-blue);  
+            padding: 20px;  
+            border-radius: 10px;  
+            margin-bottom: 20px;  
+        }  
+  
+        .palmares-item {  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+            margin-bottom: 10px;  
+        }  
+  
+        .contact-info {  
+            background: var(--primary-color);  
+            color: var(--white);  
+            padding: 15px;  
+            border-radius: 10px;  
+            margin-top: 20px;  
+        }  
+  
+        .contact-info a {  
+            color: var(--white);  
+            text-decoration: none;  
+            font-weight: 600;  
+        }  
+  
+        .trainers-grid {  
+            display: grid;  
+            gap: 15px;  
+            margin-top: 30px;  
+        }  
+  
+        .trainer-card {  
+            background: var(--white);  
+            border-radius: 10px;  
+            padding: 20px;  
+            box-shadow: var(--shadow);  
+        }  
+  
+        .trainer-name {  
+            font-weight: 600;  
+            color: var(--secondary-color);  
+            margin-bottom: 5px;  
+        }  
+  
+        .trainer-sede {  
+            color: var(--text-light);  
+            font-size: 0.9rem;  
+        }  
+  
+        /* ===== QUICK ACTIONS ===== */  
+        .quick-actions {  
+            position: fixed;  
+            bottom: 0;  
+            left: 0;  
+            right: 0;  
+            background: var(--white);  
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);  
+            padding: 15px 20px;  
+            z-index: 900;  
+        }  
+  
+        .actions-grid {  
+            display: grid;  
+            grid-template-columns: repeat(4, 1fr);  
+            gap: 10px;  
+            max-width: 400px;  
+            margin: 0 auto;  
+        }  
+  
+        .action-btn {  
+            display: flex;  
+            flex-direction: column;  
+            align-items: center;  
+            padding: 12px 8px;  
+            text-decoration: none;  
+            color: var(--text-dark);  
+            border-radius: 10px;  
+            transition: all 0.3s ease;  
+            background: var(--bg-blue);  
+        }  
+  
+        .action-btn:hover,  
+        .action-btn:active {  
+            background: var(--primary-color);  
+            color: var(--white);  
+            transform: translateY(-2px);  
+        }  
+  
+        .action-icon {  
+            font-size: 1.4rem;  
+            margin-bottom: 4px;  
+        }  
+  
+        .action-text {  
+            font-size: 0.8rem;  
+            font-weight: 500;  
+            text-align: center;  
+            line-height: 1.2;  
+        }  
+  
+        /* ===== CONTENUTO PRINCIPALE ===== */  
+        main {  
+            margin-bottom: 80px;  
+        }  
+  
+        /* ===== FOOTER ===== */  
+        .footer-mobile {  
+            background: var(--secondary-color);  
+            color: var(--white);  
+            padding: 40px 0 100px;  
+            text-align: center;  
+        }  
+  
+        .footer-content {  
+            margin-bottom: 30px;  
+        }  
+  
+        .footer-logo {  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 2rem;  
+            margin-bottom: 15px;  
+            color: var(--accent-color);  
+        }  
+  
+        .footer-desc {  
+            margin-bottom: 25px;  
+            opacity: 0.9;  
+        }  
+  
+        .footer-links {  
+            display: grid;  
+            grid-template-columns: repeat(2, 1fr);  
+            gap: 15px;  
+            margin-bottom: 30px;  
+        }  
+  
+        .footer-links a {  
+            color: var(--white);  
+            text-decoration: none;  
+            padding: 10px;  
+            border-radius: 5px;  
+            transition: all 0.3s ease;  
+        }  
+  
+        .footer-links a:hover {  
+            background: var(--primary-color);  
+        }  
+  
+        .footer-info {  
+            background: rgba(30, 58, 138, 0.1);  
+            padding: 20px;  
+            border-radius: 10px;  
+            margin-bottom: 20px;  
+        }  
+  
+        .copyright {  
+            opacity: 0.7;  
+            font-size: 0.9rem;  
+        }  
+  
+        /* ===== OVERLAY MENU ===== */  
+        .mobile-nav.active::before {  
+            content: '';  
+            position: fixed;  
+            top: 70px;  
+            left: 280px;  
+            right: 0;  
+            bottom: 0;  
+            background: rgba(0,0,0,0.5);  
+            z-index: -1;  
+        }  
+  
+        /* ===== MEDIA QUERIES ===== */  
+        @media screen and (max-width: 480px) {  
+            .hero-content h1 {  
+                font-size: 2rem;  
+            }  
+              
+            .hero-stats {  
+                grid-template-columns: 1fr;  
+                gap: 15px;  
+            }  
+              
+            .stat {  
+                display: flex;  
+                justify-content: center;  
+                align-items: center;  
+                gap: 10px;  
+            }  
+              
+            .stat-number {  
+                font-size: 1.5rem;  
+                margin-bottom: 0;  
+            }  
+              
+            .actions-grid {  
+                grid-template-columns: repeat(2, 1fr);  
+                gap: 15px;  
+            }  
+              
+            .action-btn {  
+                flex-direction: row;  
+                justify-content: flex-start;  
+                padding: 15px;  
+            }  
+              
+            .action-icon {  
+                margin-bottom: 0;  
+                margin-right: 10px;  
+            }  
+              
+            .action-text {  
+                font-size: 0.9rem;  
+            }  
+        }  
+  
+        @media screen and (max-width: 360px) {  
+            .container {  
+                padding: 0 15px;  
+            }  
+              
+            .hero-mobile {  
+                padding: 100px 15px 50px;  
+            }  
+              
+            .logo h1 {  
+                font-size: 1.6rem;  
+            }  
+              
+            .sede-header {  
+                flex-direction: column;  
+            }  
+              
+            .sede-badge {  
+                margin-left: 0;  
+                margin-top: 10px;  
+                align-self: flex-start;  
+            }  
+        }  
+  
+        /* ===== ANIMAZIONI ===== */  
+        @keyframes fadeInUp {  
+            from {  
+                opacity: 0;  
+                transform: translateY(30px);  
+            }  
+            to {  
+                opacity: 1;  
+                transform: translateY(0);  
+            }  
+        }  
+  
+        .sede-card,  
+        .feature,  
+        .corso-card,  
+        .trainer-card {  
+            animation: fadeInUp 0.6s ease forwards;  
+        }  
+
+
+/* ===== EFFETTO PREVIEW IMMAGINI SEDI MOBILE ===== */  
+.sede-card-mobile {  
+    position: relative;  
+    cursor: pointer;  
+    transition: all 0.3s ease;  
+}  
+  
+.sede-card-mobile:active {  
+    transform: scale(0.98);  
+}  
+  
+/* Preview immagine fullscreen */  
+.sede-image-mobile {  
+    position: fixed;  
+    top: 0;  
+    left: 0;  
+    width: 100%;  
+    height: 100%;  
+    background: rgba(15, 23, 42, 0.95);  
+    z-index: 9999;  
+    display: flex;  
+    align-items: center;  
+    justify-content: center;  
+    opacity: 0;  
+    visibility: hidden;  
+    transition: all 0.4s ease;  
+    backdrop-filter: blur(10px);  
+}  
+  
+.sede-image-mobile.show {  
+    opacity: 1;  
+    visibility: visible;  
+}  
+  
+.sede-image-mobile img {  
+    max-width: 90%;  
+    max-height: 70%;  
+    border-radius: 15px;  
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);  
+    transform: scale(0.8);  
+    transition: all 0.4s ease;  
+}  
+  
+.sede-image-mobile.show img {  
+    transform: scale(1);  
+}  
+  
+/* Overlay informazioni */  
+.sede-image-overlay {  
+    position: absolute;  
+    bottom: 5%;  
+    left: 5%;  
+    right: 5%;  
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));  
+    color: var(--white);  
+    padding: 1.5rem;  
+    border-radius: 12px;  
+    text-align: center;  
+    transform: translateY(20px);  
+    transition: all 0.4s ease 0.2s;  
+}  
+  
+.sede-image-mobile.show .sede-image-overlay {  
+    transform: translateY(0);  
+}  
+  
+.close-image {  
+    position: absolute;  
+    top: 20px;  
+    right: 20px;  
+    background: var(--white);  
+    color: var(--primary-color);  
+    border: none;  
+    width: 50px;  
+    height: 50px;  
+    border-radius: 50%;  
+    display: flex;  
+    align-items: center;  
+    justify-content: center;  
+    font-size: 1.5rem;  
+    font-weight: bold;  
+    cursor: pointer;  
+    transition: all 0.3s ease;  
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);  
+    z-index: 10000;  
+}  
+  
+.close-image:hover {  
+    background: var(--bg-light);  
+    transform: scale(1.1);  
+}  
+  
+/* Indicatore tap */  
+.tap-indicator {  
+    position: absolute;  
+    bottom: 15px;  
+    right: 15px;  
+    background: var(--accent-color);  
+    color: var(--white);  
+    padding: 0.5rem 1rem;  
+    border-radius: 20px;  
+    font-size: 0.8rem;  
+    font-weight: 500;  
+    animation: pulse-tap 2s infinite;  
+    z-index: 10;  
+}  
+  
+@keyframes pulse-tap {  
+    0%, 100% {   
+        background: var(--accent-color);  
+        transform: scale(1);  
+    }  
+    50% {   
+        background: var(--primary-light);  
+        transform: scale(1.05);  
+    }  
+}  
+    </style>  
+
+
+
+
+
+
+
+
+    <!-- Switch to Desktop -->  
+    <script>  
+        function switchToDesktop() {  
+            window.location.href = '../index.html?desktop=true';  
+        }  
+    </script>  
+</head>  
+<body>  
+    <!-- Header Mobile -->  
+    <header class="mobile-header">  
+        <div class="header-top">  
+            <div class="logo">  
+                <h1>Ballando Sull'Onda</h1>  
+            </div>  
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>  
+        </div>  
+          
+        <!-- Menu Mobile -->  
+        <nav class="mobile-nav" id="mobileNav">  
+            <a href="#home">🏠 Home</a>  
+            <a href="#about">👥 Chi Siamo</a>  
+            <a href="#sedi">📍 Sedi</a>  
+            <a href="#corsi">💃 Corsi</a>  
+            <a href="direttori-tecnici.html">⭐ Direttori Tecnici</a>  
+            <a href="#team">👨‍🏫 Team</a>  
+            <a href="settore-agonistico.html">🏆 Agonistico</a>  
+            <a href="eventi-spettacoli.html">🎭 Eventi</a>  
+            <a href="#contatti">📞 Contatti</a>  
+            <div class="desktop-switch">  
+                <button onclick="switchToDesktop()">🖥️ Versione Desktop</button>  
+            </div>  
+        </nav>  
+    </header>  
+  
+    <main>  
+        <!-- Hero Section Mobile -->  
+        <section id="home" class="hero-mobile">  
+            <div class="hero-content">  
+                <h1>La tua passione per la danza inizia qui</h1>  
+                <p>Scopri il mondo della danza con i migliori istruttori del Veneto. Eleganza, passione e tecnica in ogni passo dal 2004.</p>  
+                <div class="hero-buttons">  
+                    <a href="#sedi" class="btn-primary">📍 Trova la Sede più Vicina</a>  
+                    <a href="#corsi" class="btn-secondary">💃 Scopri i Corsi</a>  
+                </div>  
+            </div>  
+            <div class="hero-stats">  
+                <div class="stat">  
+                    <span class="stat-number">13</span>  
+                    <span class="stat-label">Sedi nel Veneto</span>  
+                </div>  
+                <div class="stat">  
+                    <span class="stat-number">500+</span>  
+                    <span class="stat-label">Allievi Attivi</span>  
+                </div>  
+                <div class="stat">  
+                    <span class="stat-number">2024/25</span>  
+                    <span class="stat-label">Stagione</span>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- Chi Siamo Mobile -->  
+        <section id="about" class="section-mobile">  
+            <div class="container">  
+                <h2>Chi Siamo</h2>  
+                <div class="about-content">  
+                    <p><strong>Ballando Sull'Onda</strong> - La tua scuola di danza di fiducia nel Veneto. Passione, professionalità e divertimento in ogni lezione dal 2004.</p>  
+                      
+                    <div class="features-grid">  
+                        <div class="feature">  
+                            <span class="feature-icon">🎯</span>  
+                            <h3>Esperienza</h3>  
+                            <p>Oltre 20 anni di passione per la danza</p>  
+                        </div>  
+                        <div class="feature">  
+                            <span class="feature-icon">🏆</span>  
+                            <h3>Qualità</h3>  
+                            <p>Istruttori certificati e premiati</p>  
+                        </div>  
+                        <div class="feature">  
+                            <span class="feature-icon">❤️</span>  
+                            <h3>Passione</h3>  
+                            <p>Eleganza, tecnica e divertimento</p>  
+                        </div>  
+                    </div>  
+                      
+                    <div class="cta-box">  
+                        <h3>🎁 Lezione di Prova Gratuita!</h3>  
+                        <p>Vieni a provare gratuitamente una lezione senza alcun impegno!</p>  
+                        <a href="#contatti" class="btn-primary">Prenota Ora</a>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- Sedi Mobile -->  
+        <section id="sedi" class="section-mobile sedi-section">  
+            <div class="container">  
+                <h2>📍 Le Nostre 13 Sedi nel Veneto</h2>  
+                <p class="section-intro">Trova la sede più vicina a te</p>  
+                  
+                <!-- Sede Principale -->  
+                <div class="sede-card sede-card-mobile featured"></div>
+                <!-- <div class="sede-card featured"> -->  
+                    <div class="sede-header">  
+                        <h3>🏛️ Sede Principale - Saonara (PD)</h3>  
+                        <span class="sede-badge">Principale</span>  
+                    </div>  
+                    <div class="sede-info">  
+                        <p><strong>📍 Indirizzo:</strong> Via Friuli, 4 - Saonara (PD)</p>  
+                        <a href="https://www.google.com/maps/search/?api=1&query=Via+Friuli+4+Saonara+PD" class="maps-link">🗺️ Vedi su Google Maps</a>  
+                    </div>  
+                    <div class="orari-container">  
+                        <h4>🕐 Orari Corsi:</h4>  
+                        <div class="orari-grid">  
+                            <div class="giorno">  
+                                <strong>Lunedì:</strong>  
+                                <ul>  
+                                    <li>19:30-20:30 (Avanzato)</li>  
+                                    <li>20:30-21:30 (Base)</li>  
+                                    <li>21:30-22:30 (Avanzato)</li>  
+                                </ul>  
+                            </div>  
+                            <div class="giorno">  
+                                <strong>Giovedì:</strong>  
+                                <ul>  
+                                    <li>20:00-21:00 (Avanzato)</li>  
+                                    <li>21:00-22:00 (Avanzato)</li>  
+                                    <li>22:00-23:00 (Avanzato)</li>  
+                                </ul>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Altre Sedi Principali -->  
+                <div class="sedi-list">  
+                    <div class="sede-card">  
+                        <div class="sede-header">  
+                            <h3>Castelminio di Resana (TV)</h3>  
+                        </div>  
+                        <div class="sede-info">  
+                            <p><strong>📍</strong> Via Montello, 5</p>  
+                            <p><strong>📅 Presentazione:</strong> Mercoledì 25 settembre ore 21:00</p>  
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Montello+5+Castelminio+di+Resana+TV" class="maps-link">🗺️ Google Maps</a>  
+                        </div>  
+                        <div class="orari-compact">  
+                            <strong>🕐 Orari:</strong> Lun: 20:00-22:00 | Mer: 20:00-23:00  
+                        </div>  
+                    </div>  
+  
+                    <div class="sede-card">  
+                        <div class="sede-header">  
+                            <h3>Terranegra (PD)</h3>  
+                        </div>  
+                        <div class="sede-info">  
+                            <p><strong>📍</strong> Via Boccaccio, 80</p>  
+                            <p><strong>📅 Presentazione:</strong> Giovedì 26 settembre ore 21:00</p>  
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Boccaccio+80+Terranegra+PD" class="maps-link">🗺️ Google Maps</a>  
+                        </div>  
+                        <div class="orari-compact">  
+                            <strong>🕐 Orari:</strong> Gio: 20:30-22:30  
+                        </div>  
+                    </div>  
+  
+                    <div class="sede-card">  
+                        <div class="sede-header">  
+                            <h3>San Donà di Piave (VE)</h3>  
+                        </div>  
+                        <div class="sede-info">  
+                            <p><strong>📍</strong> Viale della Libertà 28 (Liceo E. Montale)</p>  
+                            <p><strong>📅 Presentazione:</strong> Martedì 1 ottobre ore 21:00</p>  
+                            <a href="https://www.google.com/maps/search/?api=1&query=Viale+della+Libertà+28+Liceo+Montale+San+Donà+di+Piave+VE" class="maps-link">🗺️ Google Maps</a>  
+                        </div>  
+                        <div class="orari-compact">  
+                            <strong>🕐 Orari:</strong> Mar: 20:00-22:00 | Gio: 20:00-22:00 | Ven: 20:00-21:00  
+                        </div>  
+                    </div>  
+  
+                    <div class="sede-card">  
+                        <div class="sede-header">  
+                            <h3>Fossò (VE)</h3>  
+                        </div>  
+                        <div class="sede-info">  
+                            <p><strong>📍</strong> Scuole Elementari - Viale Caduti di Via Fani</p>  
+                            <p><strong>📅 Presentazione:</strong> Lunedì 30 settembre ore 21:00</p>  
+                            <a href="https://www.google.com/maps/search/?api=1&query=Viale+Caduti+di+Via+Fani+Scuole+Elementari+Fossò+VE" class="maps-link">🗺️ Google Maps</a>  
+                        </div>  
+                        <div class="orari-compact">  
+                            <strong>🕐 Orari:</strong> Lun: 20:30-22:30  
+                        </div>  
+                    </div>  
+  
+                    <div class="sede-card">  
+                        <div class="sede-header">  
+                            <h3>Torre (PD)</h3>  
+                        </div>  
+                        <div class="sede-info">  
+                            <p><strong>📍</strong> Via Madonna del Rosario (sopra Coop)</p>  
+                            <p><strong>📅 Presentazione:</strong> Martedì 24 settembre ore 21:00</p>  
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Madonna+del+Rosario+Torre+PD" class="maps-link">🗺️ Google Maps</a>  
+                        </div>  
+                        <div class="orari-compact">  
+                            <strong>🕐 Orari:</strong> Mar: 20:30-22:30  
+                        </div>  
+                    </div>  
+  
+                    <!-- Pulsante per vedere tutte le sedi -->  
+                    <div class="more-sedi">  
+                        <button class="btn-outline" onclick="toggleAllSedi()">  
+                            <span id="toggleText">Vedi le 8 sedi rimanenti</span>  
+                        </button>  
+                    </div>  
+  
+                    <!-- Sedi aggiuntive (nascoste inizialmente) -->  
+                    <div id="allSedi" class="hidden">  
+                        <div class="sede-card">  
+                            <div class="sede-header">  
+                                <h3>Meduna di Livenza (TV)</h3>  
+                            </div>  
+                            <div class="sede-info">  
+                                <p><strong>📍</strong> Via Vittorio Emanuele 2 (Municipio)</p>  
+                                <p><strong>📅 Presentazione:</strong> Giovedì 26 settembre ore 21:00</p>  
+                                <a href="https://www.google.com/maps/search/?api=1&query=Via+Vittorio+Emanuele+2+Municipio+Meduna+di+Livenza+TV" class="maps-link">🗺️ Google Maps</a>  
+                            </div>  
+                            <div class="orari-compact">  
+                                <strong>🕐 Orari:</strong> Gio: 20:15-22:15  
+                            </div>  
+                        </div>  
+  
+                        <div class="sede-card">  
+                            <div class="sede-header">  
+                                <h3>Vazzola (TV)</h3>  
+                            </div>  
+                            <div class="sede-info">  
+                                <p><strong>📍</strong> Presso salone della Pro Loco, Via Roma</p>  
+                                <p><strong>📅 Presentazione:</strong> Lunedì 23 settembre ore 21:00</p>  
+                                <a href="https://www.google.com/maps/search/?api=1&query=Via+Roma+Pro+Loco+Vazzola+TV" class="maps-link">🗺️ Google Maps</a>  
+                            </div>  
+                            <div class="orari-compact">  
+                                <strong>🕐 Orari:</strong> Lun: 20:00-23:00 | Mer: 20:00-22:00  
+                            </div>  
+                        </div>  
+  
+                        <div class="sede-card">  
+                            <div class="sede-header">  
+                                <h3>Oderzo (TV)</h3>  
+                            </div>  
+                            <div class="sede-info">  
+                                <p><strong>📍</strong> Via Donizetti (Foro Boario Nuovo)</p>  
+                                <p><strong>📅 Presentazione:</strong> Venerdì 27 settembre ore 21:00</p>  
+                                <a href="https://www.google.com/maps/search/?api=1&query=Via+Donizetti+Foro+Boario+Nuovo+Oderzo+TV" class="maps-link">🗺️ Google Maps</a>  
+                            </div>  
+                            <div class="orari-compact">  
+                                <strong>🕐 Orari:</strong> Mer: 20:30-21:30 (Balli di Gruppo)  
+                            </div>  
+                        </div>  
+  
+                        <div class="sede-card">  
+                            <div class="sede-header">  
+                                <h3>Piove di Sacco (PD)</h3>  
+                            </div>  
+                            <div class="sede-info">  
+                                <p><strong>📍</strong> Piazzale Incoronata, 1 (Patronato)</p>  
+                                <p><strong>📅 Presentazione:</strong> Mercoledì 25 settembre ore 21:00</p>  
+                                <a href="https://www.google.com/maps/search/?api=1&query=Piazzale+Incoronata+1+Patronato+Piove+di+Sacco+PD" class="maps-link">🗺️ Google Maps</a>  
+                            </div>  
+                            <div class="orari-compact">  
+                                <strong>🕐 Orari:</strong> Mer: 20:30-22:30  
+                            </div>  
+                        </div>  
+  
+                        <div class="sede-card">  
+                            <div class="sede-header">  
+                                <h3>Terraglione (PD)</h3>  
+                            </div>  
+                            <div class="sede-info">  
+                                <p><strong>📍</strong> Via Terraglione, 26 (Patronato)</p>  
+                                <p><strong>📅 Presentazione:</strong> Giovedì 3 ottobre ore 21:00</p>  
+                                <a href="https://www.google.com/maps/search/?api=1&query=Via+Terraglione+26+Patronato+Terraglione+PD" class="maps-link">🗺️ Google Maps</a>  
+                            </div>  
+                            <div class="orari-compact">  
+                                <strong>🕐 Orari:</strong> Gio: 20:30-21:30 (Base)  
+                            </div>  
+                        </div>  
+  
+                        <div class="sede-card">  
+                            <div class="sede-header">  
+                                <h3>Magera di Oderzo (TV)</h3>  
+                            </div>  
+                            <div class="sede-info">  
+                                <p><strong>📍</strong> Via Sgardoleri, 7</p>  
+                                <p><strong>📅 Presentazione:</strong> Mercoledì 25 settembre ore 21:00</p>  
+                                <a href="https://www.google.com/maps/search/?api=1&query=Via+Sgardoleri+7+Magera+Oderzo+TV" class="maps-link">🗺️ Google Maps</a>  
+                            </div>  
+                            <div class="orari-compact">  
+                                <strong>🕐 Orari:</strong> Mar: 20:00-22:00 | Mer: 20:00-21:00 | Gio: 20:00-22:00  
+                            </div>  
+                        </div>  
+  
+                        <div class="sede-card">  
+                            <div class="sede-header">  
+                                <h3>Piavon (TV)</h3>  
+                            </div>  
+                            <div class="sede-info">  
+                                <p><strong>📍</strong> Scuola Primaria Nazario Sauro</p>  
+                                <p><strong>📅 Stagione:</strong> 2023/24</p>  
+                                <a href="https://www.google.com/maps/search/?api=1&query=Scuola+Primaria+Nazario+Sauro+Piavon+TV" class="maps-link">🗺️ Google Maps</a>  
+                            </div>  
+                        </div>  
+  
+                        <div class="sede-card">  
+                            <div class="sede-header">  
+                                <h3>Altre Sedi del Network</h3>  
+                            </div>  
+                            <div class="sede-info">  
+                                <p>Scopri tutte le nostre sedi nel Veneto contattandoci direttamente per informazioni sui prossimi corsi e aperture.</p>  
+                            </div>  
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- Corsi Mobile -->  
+        <section id="corsi" class="section-mobile">  
+            <div class="container">  
+                <h2>💃 I Nostri Corsi di Danza</h2>  
+                <p class="section-intro">Scegli il livello perfetto per te</p>  
+                  
+                <div class="corsi-grid">  
+                    <div class="corso-card">  
+                        <div class="corso-title">🌟 Corsi Base</div>  
+                        <div class="corso-livelli">  
+                            <span class="livello-badge">Principianti</span>  
+                            <span class="livello-badge">Ballo Sociale</span>  
+                        </div>  
+                        <p>Perfetti per chi inizia. Impara i passi fondamentali in un ambiente accogliente e divertente. Corso ideale per principianti assoluti.</p>  
+                    </div>  
+  
+                    <div class="corso-card">  
+                        <div class="corso-title">⭐ Corsi Avanzati</div>  
+                        <div class="corso-livelli">  
+                            <span class="livello-badge">Intermedio</span>  
+                            <span class="livello-badge">Avanzato</span>  
+                        </div>  
+                        <p>Per chi vuole perfezionare la tecnica e affrontare coreografie più complesse. Sviluppo di stile e precisione.</p>  
+                    </div>  
+  
+                    <div class="corso-card">  
+                        <div class="corso-title">🎉 Balli di Gruppo</div>  
+                        <div class="corso-livelli">  
+                            <span class="livello-badge">Tutti i livelli</span>  
+                            <span class="livello-badge">Divertimento</span>  
+                        </div>  
+                        <p>Divertimento assicurato con i balli di gruppo più famosi e coinvolgenti. Socializzazione e allegria garantite!</p>  
+                    </div>  
+  
+                    <div class="corso-card">  
+                        <div class="corso-title">🏆 Settore Agonistico</div>  
+                        <div class="corso-livelli">  
+                            <span class="livello-badge">Competizione</span>  
+                            <span class="livello-badge">Elite</span>  
+                        </div>  
+                        <p>Per chi vuole cimentarsi nelle gare. Preparazione alle competizioni regionali e nazionali con i nostri campioni.</p>  
+                    </div>  
+                </div>  
+  
+                <div class="cta-box">  
+                    <h3>🎁 Prima Lezione Gratuita!</h3>  
+                    <p>Prova gratuitamente una lezione in qualsiasi sede, senza alcun impegno. Vieni a scoprire la nostra metodologia!</p>  
+                    <a href="#contatti" class="btn-primary">Prenota Subito</a>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- Team Mobile -->  
+        <section id="team" class="section-mobile team-section">  
+            <div class="container">  
+                <h2>👥 Il Nostro Team</h2>  
+                  
+                <!-- Direttori Tecnici -->  
+                <div class="direttori-grid">  
+                    <div class="direttore-card">  
+                        <div class="direttore-name">Simone Daniele</div>  
+                        <div class="direttore-title">DIRETTORE TECNICO</div>  
+                          
+                        <div class="palmares">  
+                            <div class="palmares-item">  
+                                <span>🏆 Titoli Italiani</span>  
+                                <strong>8+</strong>  
+                            </div>  
+                            <div class="palmares-item">  
+                                <span>📜 Diplomi/Qualifiche</span>  
+                                <strong>15+</strong>  
+                            </div>  
+                            <div class="palmares-item">  
+                                <span>⏱️ Anni di Carriera</span>  
+                                <strong>16</strong>  
+                            </div>  
+                        </div>  
+                          
+                        <div class="contact-info">  
+                            <p><strong>📞 Tel:</strong> <a href="tel:3479701700">347 9701700</a></p>  
+                            <p><strong>✉️ Email:</strong> <a href="mailto:simone.daniele@ballandosullonda.it">simone.daniele@ballandosullonda.it</a></p>  
+                        </div>  
+                    </div>  
+  
+                    <div class="direttore-card">  
+                        <div class="direttore-name">Ilaria Pedron</div>  
+                        <div class="direttore-title">DIRETTORE TECNICO</div>  
+                          
+                        <div class="palmares">  
+                            <div class="palmares-item">  
+                                <span>🏆 Titoli Italiani</span>  
+                                <strong>8+</strong>  
+                            </div>  
+                            <div class="palmares-item">  
+                                <span>📜 Diplomi/Qualifiche</span>  
+                                <strong>15+</strong>  
+                            </div>  
+                            <div class="palmares-item">  
+                                <span>⏱️ Anni di Carriera</span>  
+                                <strong>16</strong>  
+                            </div>  
+                            <div class="palmares-item">  
+                                <span>🎓 Formatrice Trainer</span>  
+                                <strong>MIDAS</strong>  
+                            </div>  
+                        </div>  
+                          
+                        <div class="contact-info">  
+                            <p><strong>📞 Tel:</strong> <a href="tel:3471423843">347 1423843</a></p>  
+                            <p><strong>✉️ Email:</strong> <a href="mailto:ilaria.pedron@ballandosullonda.it">ilaria.pedron@ballandosullonda.it</a></p>  
+                        </div>  
+                    </div>  
+                </div>  
+  
+                <!-- Trainer Qualificati -->  
+                <h3>👨‍🏫 I Nostri Trainer Qualificati</h3>  
+                <div class="trainers-grid">  
+                    <div class="trainer-card">  
+                        <div class="trainer-name">Alberto Pittarello e Daniela Schiavon</div>  
+                        <div class="trainer-sede">Trainer Qualificati - Terranegra (PD)</div>  
+                    </div>  
+                      
+                    <div class="trainer-card">  
+                        <div class="trainer-name">Alessio Pelliciardi</div>  
+                        <div class="trainer-sede">Trainer Qualificato - Meduna di Livenza (TV)</div>  
+                    </div>  
+                      
+                    <div class="trainer-card">  
+                        <div class="trainer-name">Francesco Pizzolato e Loretta Masiero</div>  
+                        <div class="trainer-sede">Trainer Qualificati - Castelminio di Resana (TV)</div>  
+                    </div>  
+                      
+                    <div class="trainer-card">  
+                        <div class="trainer-name">Patrick Cadò</div>  
+                        <div class="trainer-sede">Trainer Qualificato - Falze' di Piave (TV), Pieve di Soligo (TV)</div>  
+                    </div>  
+                      
+                    <div class="trainer-card">  
+                        <div class="trainer-name">Fabrizio Trevisan e Chiara Vettore</div>  
+                        <div class="trainer-sede">Trainer Qualificati - Torre (PD), Piove di Sacco (PD), Terraglione (PD)</div>  
+                    </div>  
+                      
+                    <div class="trainer-card">  
+                        <div class="trainer-name">Giulia Roncato</div>  
+                        <div class="trainer-sede">Trainer Qualificato - Vazzola (TV), San Donà di P. (VE)</div>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <!-- Contatti Mobile -->  
+        <section id="contatti" class="section-mobile">  
+            <div class="container">  
+                <h2>📞 Contatti</h2>  
+                <p class="section-intro">Scrivici o chiamaci per informazioni e prenotazioni</p>  
+                  
+                <div class="cta-box">  
+                    <h3>✨ Inizia la Tua Avventura nella Danza!</h3>  
+                    <p>Contatta i nostri direttori tecnici per prenotare la tua lezione di prova gratuita. Siamo qui per guidarti nel mondo della danza!</p>  
+                      
+                    <div style="display: grid; gap: 15px; margin-top: 25px;">  
+                        <a href="tel:3479701700" class="btn-primary">📞 Chiama Simone: 347 9701700</a>  
+                        <a href="tel:3471423843" class="btn-primary">📞 Chiama Ilaria: 347 1423843</a>  
+                        <a href="mailto:simone.daniele@ballandosullonda.it" class="btn-secondary">✉️ Scrivi una Email</a>  
+                    </div>  
+                </div>  
+            </div>  
+        </section>  
+    </main>  
+  
+    <!-- Quick Actions Mobile -->  
+    <section class="quick-actions">  
+        <div class="container">  
+            <div class="actions-grid">  
+                <a href="tel:3479701700" class="action-btn">  
+                    <span class="action-icon">📞</span>  
+                    <span class="action-text">Chiama Simone</span>  
+                </a>  
+                <a href="tel:3471423843" class="action-btn">  
+                    <span class="action-icon">📞</span>  
+                    <span class="action-text">Chiama Ilaria</span>  
+                </a>  
+                <a href="mailto:simone.daniele@ballandosullonda.it" class="action-btn">  
+                    <span class="action-icon">✉️</span>  
+                    <span class="action-text">Email</span>  
+                </a>  
+                <a href="#sedi" class="action-btn">  
+                    <span class="action-icon">📍</span>  
+                    <span class="action-text">Trova Sede</span>  
+                </a>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- Footer Mobile -->  
+    <footer class="footer-mobile">  
+        <div class="container">  
+            <div class="footer-content">  
+                <div class="footer-logo">Ballando Sull'Onda</div>  
+                <div class="footer-desc">La tua scuola di danza di fiducia nel Veneto. Passione, professionalità e divertimento in ogni lezione dal 2004.</div>  
+                  
+                <div class="footer-links">  
+                    <a href="#about">Chi Siamo</a>  
+                    <a href="#sedi">Le Nostre Sedi</a>  
+                    <a href="#corsi">Corsi di Danza</a>  
+                    <a href="#team">Il Nostro Team</a>  
+                    <a href="settore-agonistico.html">Settore Agonistico</a>  
+                    <a href="eventi-spettacoli.html">Eventi e Spettacoli</a>  
+                </div>  
+                  
+                <div class="footer-info">  
+                    <p><strong>📊 Informazioni</strong></p>  
+                    <p>• 13 sedi in Veneto</p>  
+                    <p>• 500+ allievi attivi</p>  
+                    <p>• Stagione 2024/25</p>  
+                    <p>• Lezione di prova gratuita</p>  
+                </div>  
+            </div>  
+              
+            <div class="copyright">  
+                © 2025 Ballando Sull'Onda. Tutti i diritti riservati.  
+            </div>  
+        </div>  
+    </footer>  
+  
+    <!-- JavaScript Mobile -->  
+    <script>  
+        function toggleMenu() {  
+            const nav = document.getElementById('mobileNav');  
+            nav.classList.toggle('active');  
+        }  
+  
+        function toggleAllSedi() {  
+            const allSedi = document.getElementById('allSedi');  
+            const toggleText = document.getElementById('toggleText');  
+              
+            if (allSedi.classList.contains('hidden')) {  
+                allSedi.classList.remove('hidden');  
+                toggleText.textContent = 'Nascondi sedi aggiuntive';  
+            } else {  
+                allSedi.classList.add('hidden');  
+                toggleText.textContent = 'Vedi le 8 sedi rimanenti';  
+            }  
+        }  
+  
+        // Chiudi menu quando si clicca su un link  
+        document.querySelectorAll('.mobile-nav a').forEach(link => {  
+            link.addEventListener('click', () => {  
+                document.getElementById('mobileNav').classList.remove('active');  
+            });  
+        });  
+  
+        // Chiudi menu quando si clicca fuori  
+        document.addEventListener('click', (e) => {  
+            const nav = document.getElementById('mobileNav');  
+            const menuToggle = document.querySelector('.menu-toggle');  
+              
+            if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {  
+                nav.classList.remove('active');  
+            }  
+        });  
+
+ // ===== SISTEMA PREVIEW IMMAGINI SEDI MOBILE =====  
+document.addEventListener('DOMContentLoaded', function() {  
+      
+    // Dati delle sedi con path immagini  
+    const sediData = [  
+        {  
+            nome: 'Sede Principale - Saonara',  
+            indirizzo: 'Via Friuli, 4 - Saonara (PD)',  
+            immagine: '../images/sedi/saonara.jpg'  
+        },  
+        {  
+            nome: 'Sede di Castelminio di Resana',  
+            indirizzo: 'Via Montello, 5 - Castelminio di Resana (TV)',  
+            immagine: '../images/sedi/castelminio-resana.jpg'  
+        },  
+        {  
+            nome: 'Sede di Terranegra',  
+            indirizzo: 'Via Boccaccio, 80 - Terranegra (PD)',  
+            immagine: '../images/sedi/terranegra.jpg'  
+        },  
+        {  
+            nome: 'Sede di San Donà di Piave',  
+            indirizzo: 'Liceo E. Montale - San Donà di Piave (VE)',  
+            immagine: '../images/sedi/san-dona-piave.jpg'  
+        },  
+        {  
+            nome: 'Sede di Fossò',  
+            indirizzo: 'Scuole Elementari - Fossò (VE)',  
+            immagine: '../images/sedi/fosso.jpg'  
+        },  
+        {  
+            nome: 'Sede di Torre',  
+            indirizzo: 'Via Madonna del Rosario - Torre (PD)',  
+            immagine: '../images/sedi/torre.jpg'  
+        },  
+        {  
+            nome: 'Sede di Meduna di Livenza',  
+            indirizzo: 'Sala del Municipio - Meduna di Livenza (TV)',  
+            immagine: '../images/sedi/meduna-livenza.jpg'  
+        },  
+        {  
+            nome: 'Sede di Vazzola',  
+            indirizzo: 'Pro Loco Via Roma - Vazzola (TV)',  
+            immagine: '../images/sedi/vazzola.jpg'  
+        },  
+        {  
+            nome: 'Sede di Oderzo',  
+            indirizzo: 'Foro Boario Nuovo - Oderzo (TV)',  
+            immagine: '../images/sedi/oderzo.jpg'  
+        },  
+        {  
+            nome: 'Sede di Piove di Sacco',  
+            indirizzo: 'Patronato - Piove di Sacco (PD)',  
+            immagine: '../images/sedi/piove-di-sacco.jpg'  
+        },  
+        {  
+            nome: 'Sede di Terraglione',  
+            indirizzo: 'Via Terraglione, 26 - Terraglione (PD)',  
+            immagine: '../images/sedi/terraglione.jpg'  
+        },  
+        {  
+            nome: 'Sede di Magera di Oderzo',  
+            indirizzo: 'Via Sgardoleri, 7 - Magera (TV)',  
+            immagine: '../images/sedi/magera.jpg'  
+        },  
+        {  
+            nome: 'Sede di Piavon',  
+            indirizzo: 'Scuola Nazario Sauro - Piavon (TV)',  
+            immagine: '../images/sedi/piavon.jpg'  
+        }  
+    ];  
+      
+    // Aggiungi classe e indicatori alle card sedi  
+    const sedeCards = document.querySelectorAll('.sede-card');  
+    sedeCards.forEach((card, index) => {  
+        if (index < sediData.length) {  
+            card.classList.add('sede-card-mobile');  
+              
+            // Aggiungi indicatore tap  
+            const indicator = document.createElement('div');  
+            indicator.className = 'tap-indicator';  
+            indicator.innerHTML = '📸 Tap per vedere';  
+            card.appendChild(indicator);  
+              
+            // Gestisci click/tap  
+            card.addEventListener('click', function() {  
+                showImagePreview(sediData[index]);  
+            });  
+        }  
+    });  
+      
+    // Funzione mostra preview immagine  
+    window.showImagePreview = function(sedeInfo) {  
+        const overlay = document.createElement('div');  
+        overlay.className = 'sede-image-mobile';  
+        overlay.innerHTML = `  
+            <img src="${sedeInfo.immagine}" alt="${sedeInfo.nome}">  
+            <div class="sede-image-overlay">  
+                <h4>${sedeInfo.nome}</h4>  
+                <p>${sedeInfo.indirizzo}</p>  
+            </div>  
+            <button class="close-image" onclick="closeImagePreview(this)">×</button>  
+        `;  
+          
+        document.body.appendChild(overlay);  
+        document.body.style.overflow = 'hidden';  
+          
+        // Mostra con animazione  
+        setTimeout(() => {  
+            overlay.classList.add('show');  
+        }, 50);  
+    };  
+      
+    // Funzione chiudi preview  
+    window.closeImagePreview = function(btn) {  
+        const overlay = btn.closest('.sede-image-mobile');  
+        overlay.classList.remove('show');  
+        document.body.style.overflow = '';  
+          
+        setTimeout(() => {  
+            overlay.remove();  
+        }, 400);  
+    };  
+      
+    // Chiudi con tap sull'overlay  
+    document.addEventListener('click', function(e) {  
+        if (e.target.classList.contains('sede-image-mobile')) {  
+            closeImagePreview(e.target.querySelector('.close-image'));  
+        }  
+    });  
+      
+    // Supporto swipe per chiudere  
+    let startY = 0;  
+    document.addEventListener('touchstart', function(e) {  
+        if (e.target.closest('.sede-image-mobile')) {  
+            startY = e.touches[0].clientY;  
+        }  
+    });  
+      
+    document.addEventListener('touchend', function(e) {  
+        if (e.target.closest('.sede-image-mobile')) {  
+            const endY = e.changedTouches[0].clientY;  
+            const diff = startY - endY;  
+              
+            // Swipe up o down per chiudere  
+            if (Math.abs(diff) > 100) {  
+                const closeBtn = e.target.closest('.sede-image-mobile').querySelector('.close-image');  
+                closeImagePreview(closeBtn);  
+            }  
+        }  
+    });  
+});  
+
+
+
+
+    </script>  
+</body>  
+</html>  

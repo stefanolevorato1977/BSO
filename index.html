@@ -1,0 +1,188 @@
+<!DOCTYPE html>  
+<html lang="it">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Ballando Sull'Onda - Scuola di Danza</title>  
+      
+    <!-- SCRIPT REDIRECT IMMEDIATO -->  
+    <script>  
+(function() {  
+    const urlParams = new URLSearchParams(window.location.search);  
+    const forceDesktop = urlParams.get('desktop') === 'true';  
+    const forceMobile = urlParams.get('mobile') === 'true';  
+      
+    if (forceDesktop) {  
+        window.location.href = './index-desktop.html';  
+        return;  
+    }  
+      
+    if (forceMobile) {  
+        window.location.href = './mobile/index.html';  // ← Aggiungi ./  
+        return;  
+    }  
+      
+    function isMobileDevice() {  
+        const userAgent = navigator.userAgent.toLowerCase();  
+        const mobileKeywords = ['android', 'webos', 'iphone', 'ipad', 'ipod', 'blackberry', 'windows phone', 'mobile'];  
+        const isMobileUA = mobileKeywords.some(keyword => userAgent.includes(keyword));  
+        const isSmallScreen = window.innerWidth <= 768 || window.screen.width <= 768;  
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;  
+          
+        return isMobileUA || (isSmallScreen && isTouchDevice);  
+    }  
+      
+    if (isMobileDevice()) {  
+        window.location.href = './mobile/index.html';  // ← Aggiungi ./  
+    } else {  
+        window.location.href = './index-desktop.html';  // ← Aggiungi ./  
+    }  
+})();  
+</script>  
+      
+    <!-- CSS con PALETTE BLU/NAVY/BIANCO COORDINATA -->  
+    <style>  
+        :root {  
+            --primary-color: #1e3a8a; /* Blu principale del logo */  
+            --primary-light: #3b82f6; /* Blu chiaro */  
+            --primary-dark: #1e40af; /* Blu scuro */  
+            --secondary-color: #0f172a; /* Blu scurissimo/navy */  
+            --accent-color: #06b6d4; /* Azzurro/cyan */  
+            --text-dark: #0f172a;  
+            --text-light: #475569;  
+            --bg-light: #f8fafc; /* Bianco/grigio chiarissimo */  
+            --bg-blue: #eff6ff; /* Sfondo azzurrino tenue */  
+            --white: #ffffff;  
+        }  
+          
+        body {  
+            font-family: 'Poppins', Arial, sans-serif;  
+            text-align: center;  
+            padding: 50px 20px;  
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 50%, var(--accent-color) 100%);  
+            color: var(--white);  
+            margin: 0;  
+            min-height: 100vh;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+        }  
+          
+        .welcome-container {  
+            max-width: 600px;  
+            margin: 0 auto;  
+        }  
+          
+        h1 {  
+            font-family: 'Dancing Script', Georgia, serif;  
+            font-size: 2.8rem;  
+            margin-bottom: 20px;  
+            font-weight: 700;  
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);  
+        }  
+          
+        p {  
+            font-size: 1.2rem;  
+            margin-bottom: 30px;  
+            line-height: 1.6;  
+            opacity: 0.95;  
+        }  
+          
+        .manual-links {  
+            display: flex;  
+            gap: 20px;  
+            justify-content: center;  
+            flex-wrap: wrap;  
+            margin-top: 30px;  
+        }  
+          
+        .btn {  
+            display: inline-block;  
+            padding: 15px 30px;  
+            background: var(--white);  
+            color: var(--primary-color);  
+            text-decoration: none;  
+            border-radius: 50px;  
+            font-weight: 600;  
+            transition: all 0.3s ease;  
+            border: 2px solid var(--white);  
+        }  
+          
+        .btn:hover {  
+            background: var(--bg-light);  
+            transform: translateY(-2px);  
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);  
+        }  
+          
+        .loading {  
+            font-size: 1rem;  
+            opacity: 0.9;  
+            margin-top: 30px;  
+        }  
+          
+        .spinner {  
+            display: inline-block;  
+            width: 20px;  
+            height: 20px;  
+            border: 3px solid rgba(255,255,255,0.3);  
+            border-radius: 50%;  
+            border-top-color: var(--white);  
+            animation: spin 1s ease-in-out infinite;  
+        }  
+          
+        @keyframes spin {  
+            to { transform: rotate(360deg); }  
+        }  
+          
+        .fallback-note {  
+            font-size: 0.9rem;  
+            margin-top: 30px;  
+            opacity: 0.8;  
+            color: var(--bg-light);  
+        }  
+          
+        @media screen and (max-width: 480px) {  
+            h1 {  
+                font-size: 2.2rem;  
+            }  
+              
+            .manual-links {  
+                flex-direction: column;  
+                gap: 15px;  
+            }  
+              
+            .btn {  
+                padding: 12px 25px;  
+            }  
+        }  
+    </style>  
+      
+    <!-- Google Fonts per coerenza con le altre pagine -->  
+    <link rel="preconnect" href="https://fonts.googleapis.com">  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">  
+</head>  
+<body>  
+    <div class="welcome-container">  
+        <h1>Ballando Sull'Onda</h1>  
+        <p>La tua scuola di danza di fiducia nel Veneto.<br>  
+        Passione, professionalità e divertimento dal 2004.</p>  
+          
+        <div class="loading">  
+            <div class="spinner"></div>  
+            <br>Reindirizzamento automatico in corso...  
+        </div>  
+          
+        <!-- Links manuali per fallback -->  
+        <div class="manual-links">  
+            <a href="index-desktop.html" class="btn">🖥️ Versione Desktop</a>  
+            <a href="./mobile/index.html" class="btn">📱 Versione Mobile</a>  
+        </div>  
+          
+        <p class="fallback-note">  
+            Se il reindirizzamento non avviene automaticamente,<br>  
+            scegli manualmente la versione preferita.  
+        </p>  
+    </div>  
+</body>  
+</html>  

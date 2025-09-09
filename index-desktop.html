@@ -1,0 +1,2366 @@
+<!DOCTYPE html>      
+<html lang="it">      
+<head>
+    
+
+
+
+
+    <meta charset="UTF-8">      
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">      
+    <title>Ballando Sull'Onda - Scuola di Ballo</title>      
+    <link rel="icon" href="images/ballando-logo-circle.png" type="image/png">      
+          
+    <!-- SEO Meta Tags -->      
+    <meta name="description" content="Ballando Sull'Onda - Scuola di danza nel Veneto. Corsi di ballo sociale, danze nazionali e settore agonistico con istruttori qualificati.">      
+    <meta name="keywords" content="scuola ballo, danza veneto, corso ballo sociale, mazurka, valzer, tango, agonistico">      
+    <meta name="author" content="Ballando Sull'Onda">      
+     
+
+
+
+    <!-- Fonts -->      
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">      
+          
+    <!-- Bootstrap 5 -->      
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">      
+          
+    <!-- Font Awesome -->      
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">      
+          
+    <!-- AOS Animation -->      
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">      
+          
+    <style>      
+        :root {      
+            --primary-navy: #1a237e;      
+            --primary-cyan: #00bcd4;      
+            --secondary-navy: #283593;      
+            --light-cyan: #b2ebf2;      
+            --accent-silver: #eceff1;      
+            --text-dark: #2c3e50;      
+            --text-light: #ecf0f1;      
+        }      
+      
+        * {      
+            margin: 0;      
+            padding: 0;      
+            box-sizing: border-box;      
+        }      
+      
+        body {      
+            font-family: 'Poppins', sans-serif;      
+            line-height: 1.6;      
+            color: var(--text-dark);      
+            overflow-x: hidden;      
+        }      
+      
+        /* NAVBAR - VERSIONE OTTIMIZZATA */  
+        .navbar {  
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));  
+            padding: 0.5rem 0;  
+            transition: all 0.3s ease;  
+            box-shadow: 0 2px 20px rgba(26, 35, 126, 0.3);  
+        }  
+  
+        .navbar.scrolled {  
+            background: rgba(26, 35, 126, 0.95);  
+            backdrop-filter: blur(10px);  
+            padding: 0.3rem 0;  
+        }  
+  
+        .navbar-brand {  
+            display: flex;  
+            align-items: center;  
+            font-family: 'Dancing Script', cursive;  
+            font-size: 1.4rem; /* Leggermente ridotto */  
+            font-weight: 700;  
+            color: var(--text-light) !important;  
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);  
+            margin-right: 1rem; /* Ridotto lo spazio dopo il brand */  
+        }  
+  
+        .navbar-brand img {  
+            height: 55px; /* Leggermente ridotto */  
+            width: auto;  
+            margin-right: 12px; /* Ridotto */  
+            filter: drop-shadow(3px 3px 8px rgba(0, 0, 0, 0.6));  
+            transition: all 0.3s ease;  
+        }  
+  
+        .navbar.scrolled .navbar-brand img {  
+            height: 40px;  
+        }  
+  
+        .navbar-collapse {  
+            flex-grow: 1;  
+        }  
+  
+        .navbar-nav {  
+            width: 100%;  
+            justify-content: space-between; /* Distribuisce i link uniformemente */  
+        }  
+  
+        .navbar-nav .nav-link {  
+            color: var(--text-light) !important;  
+            font-weight: 500;  
+            margin: 0;  
+            padding: 0.5rem 0.3rem; /* Padding ridotto */  
+            position: relative;  
+            transition: all 0.3s ease;  
+            font-size: 0.85rem; /* Font più piccolo */  
+            white-space: nowrap; /* Impedisce al testo di andare su due righe */  
+            text-align: center;  
+        }  
+  
+        .navbar-nav .nav-link::after {  
+            content: '';  
+            position: absolute;  
+            bottom: -5px;  
+            left: 0;  
+            width: 0;  
+            height: 2px;  
+            background: var(--primary-cyan);  
+            transition: width 0.3s ease;  
+        }  
+  
+        .navbar-nav .nav-link:hover::after {  
+            width: 100%;  
+        }  
+  
+        .navbar-nav .nav-link:hover {  
+            color: var(--primary-cyan) !important;  
+            transform: translateY(-2px);  
+        }  
+  
+        .navbar-nav .nav-link i.fas.fa-crown {  
+            color: #ffd700;  
+            margin-right: 0.3rem; /* Ridotto */  
+        }  
+  
+        .navbar-nav .nav-link i.fas.fa-trophy {  
+            color: #ffd700;  
+            margin-right: 0.3rem; /* Ridotto */  
+        }  
+  
+        /* Breakpoint personalizzato per collapse */  
+        @media (max-width: 1300px) {  
+            .navbar-nav {  
+                text-align: center;  
+                justify-content: center;  
+            }  
+              
+            .navbar-nav .nav-link {  
+                padding: 0.5rem 0;  
+                margin: 0;  
+                font-size: 1rem;  
+            }  
+        }  
+      
+        /* ANIMAZIONE SHIMMER PER L'EFFETTO AGONISTICO */      
+        @keyframes shimmer {      
+            0% {      
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);      
+            }      
+            100% {      
+                transform: translateX(100%) translateY(100%) rotate(45deg);      
+            }      
+        }      
+    
+        /* ===== EFFETTO HOVER IMMAGINI SEDI - VERSIONE FLUIDA ===== */    
+    
+        /* Container principale per ogni sede */    
+        .sede-card-with-preview {    
+            position: relative;    
+            height: 100%;    
+            overflow: hidden;    
+            border-radius: 15px;    
+        }    
+    
+        /* Card della sede (sempre visibile) */    
+        .sede-card {    
+            position: relative;    
+            z-index: 2;    
+            background: linear-gradient(135deg, white, #f8f9fa);    
+            border: 1px solid rgba(0, 188, 212, 0.1);    
+            border-radius: 15px;    
+            padding: 1.5rem;    
+            margin-bottom: 2rem;    
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);    
+            transition: all 0.5s ease;    
+            height: 100%;    
+        }    
+    
+        /* Preview immagine (NASCOSTA di default) */    
+        .sede-image-preview {    
+            position: absolute;    
+            top: 0;    
+            left: 0;    
+            right: 0;    
+            bottom: 0;    
+            z-index: 1;    
+            opacity: 0;    
+            transform: scale(1.1);    
+            transition: all 0.6s ease;    
+            border-radius: 15px;    
+            overflow: hidden;    
+            pointer-events: none;    
+        }    
+    
+        /* Immagine all'interno del preview */    
+        .sede-image-preview img {    
+            width: 100%;    
+            height: 100%;    
+            object-fit: cover;    
+            border-radius: 15px;    
+            transition: all 0.3s ease;    
+        }    
+    
+        /* Overlay scuro sull'immagine */    
+        .image-overlay {    
+            position: absolute;    
+            bottom: 0;    
+            left: 0;    
+            right: 0;    
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));    
+            color: white;    
+            padding: 2rem 1.5rem 1.5rem;    
+            text-align: center;    
+            transform: translateY(10px);    
+            transition: all 0.4s ease;    
+        }    
+    
+        .image-overlay h5 {    
+            color: var(--primary-cyan);    
+            font-weight: 600;    
+            margin-bottom: 0.5rem;    
+        }    
+    
+        .image-overlay p {    
+            margin: 0;    
+            font-size: 0.9rem;    
+            color: rgba(255, 255, 255, 0.9);    
+        }    
+    
+        /* VERSIONE SOFT - Transizione più graduale */    
+        .sede-card-with-preview:hover .sede-image-preview {    
+            opacity: 0.95;    
+            transform: scale(1);    
+            pointer-events: auto;    
+        }    
+    
+        .sede-card-with-preview:hover .sede-card {    
+            opacity: 0.15; /* Mantiene un po' di visibilità */    
+            transform: translateY(-5px) scale(0.98);    
+        }    
+    
+        .sede-card-with-preview:hover .image-overlay {    
+            transform: translateY(0);    
+        }    
+    
+        /* Aggiunge un bordo luminoso all'hover */    
+        .sede-card-with-preview:hover {    
+            box-shadow: 0 0 30px rgba(0, 188, 212, 0.5);    
+        }    
+    
+        /* Indicatore hover sempre visibile */    
+        .preview-indicator {    
+            position: absolute;    
+            bottom: 1rem;    
+            right: 1rem;    
+            background: rgba(0, 188, 212, 0.9);    
+            color: white;    
+            padding: 0.5rem 1rem;    
+            border-radius: 20px;    
+            font-size: 0.8rem;    
+            font-weight: 500;    
+            z-index: 3;    
+            transition: all 0.4s ease;    
+            animation: pulse-indicator 2s infinite;    
+        }    
+    
+        @keyframes pulse-indicator {    
+            0%, 100% {     
+                background: rgba(0, 188, 212, 0.9);    
+                transform: scale(1);    
+            }    
+            50% {     
+                background: rgba(0, 188, 212, 1);    
+                transform: scale(1.05);    
+            }    
+        }    
+    
+        .sede-card-with-preview:hover .preview-indicator {    
+            opacity: 0;    
+            transform: translateY(10px);    
+        }    
+    
+        /* Badge sede principale */    
+        .badge-principale {    
+            position: absolute;    
+            top: -10px;    
+            right: -10px;    
+            background: linear-gradient(45deg, #ffd700, #ffeb3b);    
+            color: var(--primary-navy);    
+            padding: 0.5rem 1rem;    
+            border-radius: 20px;    
+            font-size: 0.8rem;    
+            font-weight: 700;    
+            z-index: 4;    
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);    
+            border: 2px solid white;    
+        }    
+    
+        .sede-principale {    
+            border: 2px solid var(--primary-cyan) !important;    
+            background: linear-gradient(135deg, #fff, #f0f8ff) !important;    
+        }    
+    
+        /* BOTTONE GOOGLE MAPS */    
+        .maps-container {    
+            margin: 1rem 0;    
+            text-align: center;    
+        }    
+    
+        .btn-maps {    
+            display: inline-block;    
+            background: linear-gradient(135deg, #4285f4, #34a853);    
+            color: white !important;    
+            text-decoration: none;    
+            padding: 0.8rem 1.5rem;    
+            border-radius: 25px;    
+            font-size: 0.9rem;    
+            font-weight: 500;    
+            transition: all 0.3s ease;    
+            border: none;    
+            box-shadow: 0 3px 10px rgba(66, 133, 244, 0.3);    
+            position: relative;    
+            overflow: hidden;    
+        }    
+    
+        .btn-maps:hover {    
+            background: linear-gradient(135deg, #3367d6, #2d8a47);    
+            transform: translateY(-2px);    
+            box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);    
+            color: white !important;    
+            text-decoration: none;    
+        }    
+    
+        .btn-maps i {    
+            margin-right: 0.5rem;    
+            font-size: 1rem;    
+        }    
+    
+        /* GESTIONE ORARI MULTIPLI */      
+        .orari-header {      
+            font-weight: 600;      
+            color: var(--primary-navy);      
+            margin: 0.8rem 0 0.3rem 0;      
+            font-size: 0.9rem;      
+            display: block;      
+        }      
+      
+        .orari-list {      
+            margin-top: 1rem;      
+            max-height: 200px;      
+            overflow-y: auto;      
+        }      
+      
+        .orari-tag {      
+            display: inline-block;      
+            background: linear-gradient(45deg, var(--light-cyan), #e0f7fa);      
+            color: var(--primary-navy);      
+            padding: 0.3rem 0.8rem;      
+            border-radius: 15px;      
+            font-size: 0.8rem;      
+            margin: 0.2rem;      
+            border: 1px solid var(--primary-cyan);      
+        }      
+    
+        /* RESPONSIVE per le sedi con molti orari */      
+        @media (max-width: 768px) {      
+            .sede-card-with-preview:hover .sede-card {    
+                opacity: 0.2; /* Su mobile mostra leggermente più la card */    
+            }    
+                
+            .preview-indicator {    
+                font-size: 0.7rem;    
+                padding: 0.4rem 0.8rem;    
+                bottom: 0.5rem;    
+                right: 0.5rem;    
+            }    
+                
+            .image-overlay {    
+                padding: 1.5rem 1rem 1rem;    
+            }    
+                
+            .image-overlay h5 {    
+                font-size: 1rem;    
+            }    
+    
+            .orari-list {      
+                max-height: 150px;      
+            }      
+                  
+            .orari-tag {      
+                font-size: 0.75rem;      
+                padding: 0.2rem 0.6rem;      
+            }    
+    
+            .btn-maps {    
+                padding: 0.6rem 1.2rem;    
+                font-size: 0.8rem;    
+                width: 90%;    
+            }    
+        }    
+    
+        /* EFFETTO PER DISPOSITIVI TOUCH */    
+        @media (hover: none) and (pointer: coarse) {    
+            .sede-card-with-preview {    
+                cursor: pointer;    
+            }    
+                
+            /* Su touch devices, mostra immagine al tap */    
+            .sede-card-with-preview.touched .sede-image-preview {    
+                opacity: 0.95;    
+                transform: scale(1);    
+            }    
+                
+            .sede-card-with-preview.touched .sede-card {    
+                opacity: 0.1;    
+            }    
+    
+            .sede-card-with-preview.touched .image-overlay {    
+                transform: translateY(0);    
+            }    
+        }    
+    
+        /* RESPONSIVE PER LA SEZIONE AGONISTICO */      
+        @media (max-width: 768px) {      
+            .agonistic-link-container {      
+                padding: 3rem 2rem !important;      
+            }      
+                  
+            .agonistic-link-container h3 {      
+                font-size: 2rem !important;      
+            }      
+                  
+            .agonistic-link-container p {      
+                font-size: 1.2rem !important;      
+            }      
+                  
+            .hover-indicator {      
+                flex-direction: column !important;      
+                text-align: center !important;      
+                gap: 0.5rem !important;      
+            }      
+        }      
+      
+        /* STILI PER I LINK DEI DIRETTORI TECNICI */      
+        .director-link {      
+            cursor: pointer;      
+            position: relative;      
+            overflow: hidden;      
+            transition: all 0.3s ease;      
+        }      
+      
+        .director-link:hover {      
+            transform: translateY(-15px) scale(1.02);      
+            box-shadow: 0 25px 50px rgba(255, 215, 0, 0.3);      
+        }      
+      
+        .director-overlay {      
+            position: absolute;      
+            top: 0;      
+            left: 0;      
+            right: 0;      
+            bottom: 0;      
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.9), rgba(0, 188, 212, 0.9));      
+            display: flex;      
+            align-items: center;      
+            justify-content: center;      
+            opacity: 0;      
+            transition: all 0.3s ease;      
+            border-radius: 15px;      
+        }      
+      
+        .director-link:hover .director-overlay {      
+            opacity: 1;      
+        }      
+      
+        .overlay-content {      
+            text-align: center;      
+            color: var(--primary-navy);      
+        }      
+      
+        .overlay-content i {      
+            font-size: 3rem;      
+            margin-bottom: 1rem;      
+            display: block;      
+        }      
+      
+        .overlay-content p {      
+            font-weight: 700;      
+            font-size: 1.2rem;      
+            margin: 0;      
+        }      
+      
+        /* HERO SECTION */      
+        .hero {      
+            height: 100vh;      
+            background: linear-gradient(rgba(26, 35, 126, 0.8), rgba(0, 188, 212, 0.8)),       
+                        url('images/ballando-wave-bg.png') center/cover no-repeat;      
+            background-attachment: fixed;      
+            display: flex;      
+            align-items: center;      
+            position: relative;      
+            overflow: hidden;      
+        }      
+      
+        .hero-content {      
+            position: relative;      
+            z-index: 2;      
+            text-align: center;      
+            color: var(--text-light);      
+        }      
+      
+        .hero-logo {      
+            max-width: 600px;      
+            width: 90%;      
+            margin: 0 auto 2rem;      
+            animation: logoEntrance 2s ease-out;      
+            filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.6));      
+        }      
+      
+        @keyframes logoEntrance {      
+            0% {      
+                opacity: 0;      
+                transform: translateY(-50px) scale(0.8);      
+            }      
+            100% {      
+                opacity: 1;      
+                transform: translateY(0) scale(1);      
+            }      
+        }      
+      
+        .hero .subtitle {      
+            font-size: 1.8rem;      
+            margin-bottom: 1.5rem;      
+            color: var(--light-cyan);      
+            animation: fadeInUp 1s ease-out 0.5s both;      
+            font-weight: 300;      
+        }      
+      
+        .hero .lead {      
+            font-size: 1.2rem;      
+            margin-bottom: 2rem;      
+            animation: fadeInUp 1s ease-out 0.8s both;      
+            max-width: 600px;      
+            margin-left: auto;      
+            margin-right: auto;      
+        }      
+      
+        .hero-buttons {      
+            display: flex;      
+            justify-content: center;      
+            flex-wrap: wrap;      
+            gap: 1rem;      
+            margin-top: 2rem;      
+        }      
+      
+        .btn-primary-custom {      
+            background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));      
+            border: none;      
+            padding: 1rem 2rem;      
+            font-size: 1.1rem;      
+            font-weight: 600;      
+            border-radius: 50px;      
+            transition: all 0.3s ease;      
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);      
+            color: var(--primary-navy);      
+            text-decoration: none;      
+            display: inline-flex;      
+            align-items: center;      
+            gap: 0.5rem;      
+            animation: fadeInUp 1s ease-out 1.1s both;      
+        }      
+      
+        .btn-primary-custom:hover {      
+            background: linear-gradient(45deg, var(--light-cyan), white);      
+            transform: translateY(-3px);      
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.5);      
+            color: var(--primary-navy);      
+        }      
+      
+        .btn-secondary-custom {      
+            background: linear-gradient(45deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));      
+            border: 2px solid var(--primary-cyan);      
+            color: var(--primary-navy);      
+            padding: 1rem 2rem;      
+            font-size: 1.1rem;      
+            font-weight: 600;      
+            border-radius: 50px;      
+            transition: all 0.3s ease;      
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);      
+            text-decoration: none;      
+            display: inline-flex;      
+            align-items: center;      
+            gap: 0.5rem;      
+            backdrop-filter: blur(10px);      
+            animation: fadeInUp 1s ease-out 1.3s both;      
+        }      
+      
+        .btn-secondary-custom:hover {      
+            background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));      
+            border-color: var(--primary-navy);      
+            color: white;      
+            transform: translateY(-3px);      
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.3);      
+        }      
+      
+        @keyframes fadeInUp {      
+            from {      
+                opacity: 0;      
+                transform: translateY(30px);      
+            }      
+            to {      
+                opacity: 1;      
+                transform: translateY(0);      
+            }      
+        }      
+      
+        /* SEZIONI */      
+        .section {      
+            padding: 80px 0;      
+            position: relative;      
+        }      
+      
+        .section-title {      
+            text-align: center;      
+            margin-bottom: 3rem;      
+            position: relative;      
+        }      
+      
+        .section-title h2 {      
+            font-size: 2.5rem;      
+            font-weight: 700;      
+            color: var(--primary-navy);      
+            margin-bottom: 1rem;      
+        }      
+      
+        .section-title::after {      
+            content: '';      
+            position: absolute;      
+            bottom: -10px;      
+            left: 50%;      
+            transform: translateX(-50%);      
+            width: 80px;      
+            height: 4px;      
+            background: linear-gradient(90deg, var(--primary-cyan), var(--light-cyan));      
+            border-radius: 2px;      
+        }      
+      
+        /* ABOUT SECTION */      
+        .about-section {      
+            background: linear-gradient(135deg, #f8f9fa, #e3f2fd);      
+            padding: 100px 0;      
+            position: relative;      
+        }      
+      
+        /* CARDS */      
+        .card-custom {      
+            background: white;      
+            border-radius: 15px;      
+            padding: 2rem;      
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);      
+            transition: all 0.3s ease;      
+            border: none;      
+            height: 100%;      
+            position: relative;      
+            overflow: hidden;      
+        }      
+      
+        .card-custom:hover {      
+            transform: translateY(-10px);      
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);      
+        }      
+      
+        .card-icon {      
+            width: 80px;      
+            height: 80px;      
+            background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));      
+            border-radius: 50%;      
+            display: flex;      
+            align-items: center;      
+            justify-content: center;      
+            margin: 0 auto 1.5rem;      
+            color: var(--primary-navy);      
+            font-size: 2rem;      
+        }      
+      
+        .sede-title {      
+            color: var(--primary-navy);      
+            font-size: 1.5rem;      
+            font-weight: 600;      
+            margin-bottom: 1rem;      
+        }      
+      
+        .sede-address {      
+            color: var(--primary-cyan);      
+            font-weight: 500;      
+            margin-bottom: 0.5rem;      
+        }      
+      
+        /* TEAM SECTION */      
+        .team-card {      
+            text-align: center;      
+            padding: 2rem;      
+            background: white;      
+            border-radius: 15px;      
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);      
+            transition: all 0.3s ease;      
+            position: relative;      
+            overflow: hidden;      
+            margin-bottom: 2rem;      
+            height: 100%;      
+        }      
+      
+        .team-card:hover {      
+            transform: translateY(-10px);      
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);      
+        }      
+      
+        .team-img {      
+            width: 150px;      
+            height: 150px;      
+            border-radius: 50%;      
+            margin: 0 auto 1.5rem;      
+            background: linear-gradient(45deg, var(--primary-cyan), var(--light-cyan));      
+            display: flex;      
+            align-items: center;      
+            justify-content: center;      
+            color: var(--primary-navy);      
+            font-size: 3rem;      
+            overflow: hidden;      
+            position: relative;      
+            border: 3px solid var(--primary-cyan);      
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);      
+        }      
+      
+        /* Stile per le immagini reali dei trainer */      
+        .team-img img {      
+            width: 100%;      
+            height: 100%;      
+            object-fit: cover;      
+            border-radius: 50%;      
+            transition: all 0.3s ease;      
+        }      
+      
+        .team-img img:hover {      
+            transform: scale(1.05);      
+        }      
+      
+        /* Fallback per trainer senza foto */      
+        .team-img i {      
+            display: none;      
+        }      
+      
+        .team-img:not(:has(img)) i {      
+            display: block;      
+        }      
+      
+        /* DIRETTORE TECNICO CARD */      
+        .director-card {      
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));      
+            color: white;      
+            border: 3px solid var(--primary-cyan);      
+            position: relative;      
+            overflow: hidden;      
+        }      
+      
+        .director-card .team-img {      
+            background: linear-gradient(45deg, #ffd700, #ffeb3b);      
+            color: var(--primary-navy);      
+            border: 3px solid var(--primary-cyan);      
+        }      
+      
+        .director-card h5 {      
+            color: var(--primary-cyan);      
+            font-size: 1.5rem;      
+            font-weight: 700;      
+        }      
+      
+        .director-achievements {      
+            font-size: 0.9rem;      
+            margin-top: 1rem;      
+            padding: 1rem;      
+            background: rgba(255, 255, 255, 0.1);      
+            border-radius: 10px;      
+            border-left: 4px solid var(--primary-cyan);      
+            text-align: left;      
+        }      
+      
+        .director-achievements ul {      
+            list-style: none;      
+            padding: 0;      
+            margin: 0;      
+        }      
+      
+        .director-achievements li {      
+            margin-bottom: 0.5rem;      
+            position: relative;      
+            padding-left: 20px;      
+        }      
+      
+        .director-achievements li::before {      
+            content: '★';      
+            position: absolute;      
+            left: 0;      
+            color: #ffd700;      
+            font-weight: bold;      
+        }      
+      
+        /* LOADING SCREEN */      
+        .loading-wave {      
+            position: fixed;      
+            top: 0;      
+            left: 0;      
+            width: 100%;      
+            height: 100%;      
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+            /* background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy)); */      
+            display: flex;      
+            align-items: center;      
+            justify-content: center;      
+            z-index: 9999;      
+            opacity: 1;      
+            transition: opacity 0.5s ease;      
+        }      
+      
+        .loading-wave.hidden {      
+            opacity: 0;      
+            pointer-events: none;      
+        }      
+      
+        .loading-wave img {      
+            max-width: 300px;      
+            width: 80%;      
+            animation: loadingPulse 2s ease-in-out infinite;      
+        }      
+      
+        @keyframes loadingPulse {      
+            0%, 100% {       
+                transform: scale(1);      
+                opacity: 0.8;      
+            }      
+            50% {       
+                transform: scale(1.08);      
+                opacity: 1;      
+            }      
+        }      
+      
+        /* FOOTER */      
+        .footer {      
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));      
+            color: var(--text-light);      
+            padding: 3rem 0 1rem;      
+        }      
+      
+        .footer-content {      
+            margin-bottom: 2rem;      
+        }      
+      
+        .footer h5 {      
+            color: var(--primary-cyan);      
+            margin-bottom: 1rem;      
+            font-weight: 600;      
+        }      
+      
+        .footer-links a {      
+            color: var(--text-light);      
+            text-decoration: none;      
+            display: block;      
+            margin-bottom: 0.5rem;      
+            transition: color 0.3s ease;      
+        }      
+      
+        .footer-links a:hover {      
+            color: var(--primary-cyan);      
+        }      
+      
+        .social-links a {      
+            color: var(--text-light);      
+            font-size: 1.5rem;      
+            margin-right: 1rem;      
+            transition: all 0.3s ease;      
+        }      
+      
+        .social-links a:hover {      
+            color: var(--primary-cyan);      
+            transform: translateY(-3px);      
+        }      
+      
+        /* RESPONSIVE */      
+        @media (max-width: 768px) {      
+            .hero-logo {      
+                max-width: 350px;      
+                margin-bottom: 1.5rem;      
+            }      
+                  
+            .hero .subtitle {      
+                font-size: 1.4rem;      
+            }      
+                  
+            .section-title h2 {      
+                font-size: 2rem;      
+            }      
+                  
+            .navbar-brand {      
+                font-size: 1.3rem;      
+            }      
+                  
+            .navbar-brand img {      
+                height: 45px;      
+            }      
+      
+            .hero-buttons {      
+                flex-direction: column;      
+                align-items: center;      
+            }      
+                  
+            .btn-primary-custom,      
+            .btn-secondary-custom {      
+                width: 100%;      
+                max-width: 300px;      
+                justify-content: center;      
+            }      
+        }      
+    </style>      
+</head>      
+<body>      
+    <!-- LOADING SCREEN -->      
+    <div class="loading-wave" id="loadingScreen">      
+        <img src="images/ballando-main-logo.png" alt="Ballando Sull'Onda - Caricamento in corso">      
+    </div>      
+      
+    <!-- NAVBAR -->      
+    <nav class="navbar navbar-expand-xl fixed-top" id="mainNavbar">      
+        <div class="container">      
+            <a class="navbar-brand" href="#home">      
+                <img src="images/ballando-main-logo.png" alt="Ballando Sull'Onda Logo">      
+                Ballando Sull'Onda      
+            </a>      
+            <button class="navbar-toggler d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">      
+                <span class="navbar-toggler-icon"></span>      
+            </button>      
+            <div class="collapse navbar-collapse" id="navbarNav">      
+                <ul class="navbar-nav ms-auto">      
+                    <li class="nav-item">      
+                        <a class="nav-link" href="#home">Home</a>      
+                    </li>      
+                    <li class="nav-item">      
+                        <a class="nav-link" href="#about">Chi Siamo</a>      
+                    </li>      
+                    <li class="nav-item">      
+                        <a class="nav-link" href="#sedi">Sedi</a>      
+                    </li>      
+                    <li class="nav-item">      
+                        <a class="nav-link" href="#corsi">Corsi</a>      
+                    </li>      
+                    <li class="nav-item">      
+                        <a class="nav-link" href="direttori-tecnici-desktop.html">      
+                            <i class="fas fa-crown"></i> Direttori Tecnici      
+                        </a>      
+                    </li>      
+                    <li class="nav-item">      
+                        <a class="nav-link" href="#team">Team</a>      
+                    </li>      
+                    <li class="nav-item">      
+                        <a class="nav-link" href="settore-agonistico-desktop.html">      
+                            <i class="fas fa-trophy"></i> Agonistico      
+                        </a>      
+                    </li>      
+                    <li class="nav-item">      
+                        <a class="nav-link" href="eventi-spettacoli-desktop.html">Eventi e Spettacoli </a>      
+                    </li>      
+                    <li class="nav-item">      
+                        <a class="nav-link" href="#contatti">Contatti</a>      
+                    </li>      
+                </ul>      
+            </div>      
+        </div>      
+    </nav>      
+      
+    <!-- HERO SECTION -->      
+    <section id="home" class="hero">      
+        <div class="container">      
+            <div class="hero-content">      
+                <img src="images/ballando-main-logo.png" alt="Ballando Sull'Onda - Logo Principale" class="hero-logo">      
+                <p class="subtitle">La tua passione per la danza inizia qui</p>      
+                <p class="lead">Scopri il mondo della danza con i migliori istruttori del Veneto. Eleganza, passione e tecnica in ogni passo.</p>      
+                      
+                <div class="hero-buttons">      
+                    <a href="#sedi" class="btn btn-primary-custom">      
+                        <i class="fas fa-map-marker-alt"></i> Trova la Sede più Vicina      
+                    </a>      
+                    <a href="#corsi" class="btn btn-secondary-custom">      
+                        <i class="fas fa-calendar-plus"></i> Scopri i Corsi      
+                    </a>      
+                </div>      
+            </div>      
+        </div>      
+    </section>      
+      
+    <!-- ABOUT SECTION -->      
+    <section id="about" class="about-section">      
+        <div class="container">      
+            <div class="row align-items-center">      
+                <div class="col-md-6" data-aos="fade-right">      
+                    <h2 class="display-4 mb-4" style="color: var(--primary-navy);">Chi Siamo</h2>      
+                    <p class="lead">Ballando Sull'Onda è molto più di una scuola di ballo: è un luogo dove la passione per la danza prende vita.</p>      
+                    <p>Con anni di esperienza nel settore e istruttori qualificati, offriamo corsi per tutti i livelli e tutte le età. Dal ballo sociale alle competizioni agonistiche, accompagniamo ogni allievo nel suo percorso di crescita artistica e personale.</p>      
+                    <div class="row mt-4">      
+                        <div class="col-sm-4 text-center">      
+                            <h3 class="text-primary">13</h3>      
+                            <p>Sedi attive</p>      
+                        </div>      
+                        <div class="col-sm-4 text-center">      
+                            <h3 class="text-primary">500+</h3>      
+                            <p>Allievi attivi</p>      
+                        </div>      
+                        <div class="col-sm-4 text-center">      
+                            <h3 class="text-primary">20+</h3>      
+                            <p>Anni esperienza</p>      
+                        </div>      
+                    </div>      
+                </div>      
+                <div class="col-md-6" data-aos="fade-left">      
+                    <div class="text-center">      
+                        <img src="images/ballando-main-logo.png" alt="Ballando Sull'Onda - Chi Siamo" class="img-fluid" style="max-width: 400px;">      
+                    </div>      
+                </div>      
+            </div>      
+        </div>      
+    </section>      
+      
+ <section id="sedi" class="section">      
+    <div class="container">      
+        <div class="section-title" data-aos="fade-up">      
+            <h2>Le Nostre Sedi</h2>      
+            <p class="lead">13 sedi attive in tutto il Veneto - Trova quella più vicina a te!</p>      
+        </div>      
+              
+        <div class="row">      
+            <!-- 1. SAONARA (PD) - SEDE PRINCIPALE -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/saonara.jpg">      
+                    <div class="sede-card sede-principale">      
+                        <div class="badge-principale">      
+                            <i class="fas fa-crown"></i> SEDE PRINCIPALE      
+                        </div>      
+                        <h4 class="sede-title">Saonara (PD)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Via Friuli, 4</p>      
+                        <p><strong>Presentazione:</strong> Venerdì 27 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Friuli+4+Saonara+PD"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Lunedì:</div>      
+                            <span class="orari-tag">19:30-20:30 (Avanzato)</span>      
+                            <span class="orari-tag">20:30-21:30 (Base)</span>      
+                            <span class="orari-tag">21:30-22:30 (Avanzato)</span>      
+                            <div class="orari-header">📅 Corsi Giovedì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Avanzato)</span>      
+                            <span class="orari-tag">21:00-22:00 (Avanzato)</span>      
+                            <span class="orari-tag">22:00-23:00 (Avanzato)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/saonara.jpg" alt="Sede Principale di Saonara" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5><i class="fas fa-crown"></i> Sede Principale - Saonara</h5>      
+                            <p>Via Friuli, 4 - Saonara (PD)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 2. VAZZOLA (TV) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/vazzola.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Vazzola (TV)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Presso salone della Pro Loco, Via Roma</p>      
+                        <p><strong>Presentazione:</strong> Lunedì 23 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Roma+Pro+Loco+Vazzola+TV"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Lunedì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Balli di Gruppo)</span>      
+                            <span class="orari-tag">21:00-22:00 (Base)</span>      
+                            <span class="orari-tag">22:00-23:00 (Avanzato)</span>      
+                            <div class="orari-header">📅 Corsi Mercoledì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Avanzato)</span>      
+                            <span class="orari-tag">21:00-22:00 (Avanzato)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/vazzola.jpg" alt="Sede di Vazzola" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Vazzola</h5>      
+                            <p>Pro Loco Via Roma - Vazzola (TV)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 3. SAN DONÀ DI PIAVE (VE) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/san-dona-piave.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">San Donà di Piave (VE)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Viale della Libertà 28 (Liceo E. Montale)</p>      
+                        <p><strong>Presentazione:</strong> Martedì 1 ottobre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Viale+della+Libertà+28+Liceo+Montale+San+Donà+di+Piave+VE"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Martedì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Avanzato)</span>      
+                            <span class="orari-tag">21:00-22:00 (Avanzato)</span>      
+                            <div class="orari-header">📅 Corsi Giovedì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Balli di Gruppo)</span>      
+                            <span class="orari-tag">21:00-22:00 (Avanzato)</span>      
+                            <div class="orari-header">📅 Corsi Venerdì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Base)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/san-dona-piave.jpg" alt="Sede di San Donà di Piave" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di San Donà di Piave</h5>      
+                            <p>Liceo E. Montale - San Donà di Piave (VE)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 4. MAGERA DI ODERZO (TV) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/magera.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Magera di Oderzo (TV)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Via Sgardoleri, 7</p>      
+                        <p><strong>Presentazione:</strong> Mercoledì 25 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Sgardoleri+7+Magera+Oderzo+TV"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Martedì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Avanzato)</span>      
+                            <span class="orari-tag">21:00-22:00 (Avanzato)</span>      
+                            <div class="orari-header">📅 Corsi Mercoledì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Base)</span>      
+                            <div class="orari-header">📅 Corsi Giovedì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Avanzato)</span>      
+                            <span class="orari-tag">21:00-22:00 (Avanzato)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/magera.jpg" alt="Sede di Magera" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Magera di Oderzo</h5>      
+                            <p>Via Sgardoleri, 7 - Magera (TV)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 5. CASTELMINIO DI RESANA (TV) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/castelminio-resana.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Castelminio di Resana (TV)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Via Montello, 5</p>      
+                        <p><strong>Presentazione:</strong> Mercoledì 25 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Montello+5+Castelminio+di+Resana+TV"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Lunedì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Avanzato)</span>      
+                            <span class="orari-tag">21:00-22:00 (Avanzato)</span>      
+                            <div class="orari-header">📅 Corsi Mercoledì:</div>      
+                            <span class="orari-tag">20:00-21:00 (Base)</span>      
+                            <span class="orari-tag">21:00-22:00 (Avanzato)</span>      
+                            <span class="orari-tag">22:00-23:00 (Avanzato)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/castelminio-resana.jpg" alt="Sede di Castelminio" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Castelminio di Resana</h5>      
+                            <p>Via Montello, 5 - Castelminio di Resana (TV)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 6. TERRANEGRA (PD) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/terranegra.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Terranegra (PD)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Via Boccaccio, 80</p>      
+                        <p><strong>Presentazione:</strong> Giovedì 26 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Boccaccio+80+Terranegra+PD"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Giovedì:</div>      
+                            <span class="orari-tag">20:30-21:30 (Avanzato)</span>      
+                            <span class="orari-tag">21:30-22:30 (Base)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/terranegra.jpg" alt="Sede di Terranegra" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Terranegra</h5>      
+                            <p>Via Boccaccio, 80 - Terranegra (PD)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 7. ODERZO (TV) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="700">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/oderzo.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Oderzo (TV)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Via Donizetti (Foro Boario Nuovo)</p>      
+                        <p><strong>Presentazione:</strong> Venerdì 27 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Donizetti+Foro+Boario+Nuovo+Oderzo+TV"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Mercoledì:</div>      
+                            <span class="orari-tag">20:30-21:30 (Balli di Gruppo)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/oderzo.jpg" alt="Sede di Oderzo" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Oderzo</h5>      
+                            <p>Foro Boario Nuovo - Oderzo (TV)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 8. TORRE (PD) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="800">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/torre.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Torre (PD)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Via Madonna del Rosario (sopra Coop)</p>      
+                        <p><strong>Presentazione:</strong> Martedì 24 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Madonna+del+Rosario+Torre+PD"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Martedì:</div>      
+                            <span class="orari-tag">20:30-21:30 (Base)</span>      
+                            <span class="orari-tag">21:30-22:30 (Avanzato)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/torre.jpg" alt="Sede di Torre" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Torre</h5>      
+                            <p>Via Madonna del Rosario - Torre (PD)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 9. FOSSÒ (VE) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="900">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/fosso.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Fossò (VE)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Viale Caduti di Via Fani (Scuole Elementari)</p>      
+                        <p><strong>Presentazione:</strong> Lunedì 30 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Viale+Caduti+di+Via+Fani+Scuole+Elementari+Fossò+VE"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Lunedì:</div>      
+                            <span class="orari-tag">20:30-21:30 (Avanzato)</span>      
+                            <span class="orari-tag">21:30-22:30 (Base)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/fosso.jpg" alt="Sede di Fossò" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Fossò</h5>      
+                            <p>Scuole Elementari - Fossò (VE)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 10. MEDUNA DI LIVENZA (TV) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1000">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/meduna-livenza.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Meduna di Livenza (TV)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Via Vittorio Emanuele 2 (Municipio)</p>      
+                        <p><strong>Presentazione:</strong> Giovedì 26 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Vittorio+Emanuele+2+Municipio+Meduna+di+Livenza+TV"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Giovedì:</div>      
+                            <span class="orari-tag">20:15-21:15 (Base)</span>      
+                            <span class="orari-tag">21:15-22:15 (Avanzato)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/meduna-livenza.jpg" alt="Sede di Meduna di Livenza" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Meduna di Livenza</h5>      
+                            <p>Sala del Municipio - Meduna di Livenza (TV)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 11. PIOVE DI SACCO (PD) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1100">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/piove-di-sacco.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Piove di Sacco (PD)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Piazzale Incoronata, 1 (Patronato)</p>      
+                        <p><strong>Presentazione:</strong> Mercoledì 25 settembre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Piazzale+Incoronata+1+Patronato+Piove+di+Sacco+PD"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Mercoledì:</div>      
+                            <span class="orari-tag">20:30-21:30 (Base)</span>      
+                            <span class="orari-tag">21:30-22:30 (Base)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/piove-di-sacco.jpg" alt="Sede di Piove di Sacco" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Piove di Sacco</h5>      
+                            <p>Patronato - Piove di Sacco (PD)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 12. TERRAGLIONE (PD) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1200">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/terraglione.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Terraglione (PD)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Via Terraglione, 26 (Patronato)</p>      
+                        <p><strong>Presentazione:</strong> Giovedì 3 ottobre ore 21:00</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Via+Terraglione+26+Patronato+Terraglione+PD"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Giovedì:</div>      
+                            <span class="orari-tag">20:30-21:30 (Base)</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/terraglione.jpg" alt="Sede di Terraglione" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Terraglione</h5>      
+                            <p>Via Terraglione, 26 - Terraglione (PD)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- 13. PIAVON (TV) -->      
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1300">      
+                <div class="sede-card-with-preview" data-sede-image="images/sedi/piavon.jpg">      
+                    <div class="sede-card">      
+                        <h4 class="sede-title">Piavon (TV)</h4>      
+                        <p class="sede-address"><i class="fas fa-map-marker-alt"></i> Scuola Primaria Nazario Sauro</p>      
+                        <p><strong>Stagione:</strong> 2023/24</p>      
+                            
+                        <!-- BOTTONE GOOGLE MAPS -->    
+                        <div class="maps-container">    
+                            <a href="https://www.google.com/maps/search/?api=1&query=Scuola+Primaria+Nazario+Sauro+Piavon+TV"     
+                               target="_blank" class="btn-maps">    
+                                <i class="fas fa-map-marked-alt"></i> Vedi su Google Maps    
+                            </a>    
+                        </div>    
+                            
+                        <div class="orari-list">      
+                            <div class="orari-header">📅 Corsi Martedì:</div>      
+                            <span class="orari-tag">Base e Avanzato</span>      
+                        </div>      
+                        <div class="preview-indicator">      
+                            <i class="fas fa-camera"></i> Hover per vedere la sede      
+                        </div>      
+                    </div>      
+                    <div class="sede-image-preview">      
+                        <img src="images/sedi/piavon.jpg" alt="Sede di Piavon" loading="lazy">      
+                        <div class="image-overlay">      
+                            <h5>Sede di Piavon</h5>      
+                            <p>Scuola Nazario Sauro - Piavon (TV)</p>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+        </div>      
+      
+        <!-- CALL TO ACTION FINALE -->      
+        <div class="row mt-5">      
+            <div class="col-12 text-center">      
+                <div style="background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy)); color: white; padding: 3rem; border-radius: 20px; border: 3px solid var(--primary-cyan);">      
+                    <h3 style="color: var(--primary-cyan); margin-bottom: 2rem;">      
+                        <i class="fas fa-star"></i> 13 Sedi Attive - Lezione di Prova Gratuita <i class="fas fa-star"></i>      
+                    </h3>      
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">      
+                        Con 13 sedi distribuite in tutto il Veneto, ce n'è sicuramente una vicino a te!<br>      
+                        <strong>Prima lezione sempre GRATUITA e senza impegno</strong>      
+                    </p>      
+                    <div class="row">      
+                        <div class="col-md-6 mb-3">      
+                            <div class="info-box" style="background: rgba(0,188,212,0.1); padding: 1.5rem; border-radius: 10px;">      
+                                <h5 style="color: var(--primary-cyan);">🎭 Corsi Disponibili</h5>      
+                                <p>Base • Avanzato • Balli di Gruppo</p>      
+                            </div>      
+                        </div>      
+                        <div class="col-md-6 mb-3">      
+                            <div class="info-box" style="background: rgba(0,188,212,0.1); padding: 1.5rem; border-radius: 10px;">      
+                                <h5 style="color: var(--primary-cyan);">📍 Province Coperte</h5>      
+                                <p>Padova • Treviso • Venezia</p>      
+                            </div>      
+                        </div>      
+                    </div>      
+                    <a href="#contatti" class="btn btn-primary-custom" style="font-size: 1.2rem; padding: 1rem 2.5rem;">      
+                        <i class="fas fa-calendar-plus"></i> Prenota la Tua Prova Gratuita      
+                    </a>      
+                </div>      
+            </div>      
+        </div>      
+    </div>      
+</section>        
+      
+    <!-- CORSI SECTION -->      
+    <section id="corsi" class="section" style="background: linear-gradient(135deg, #f8f9fa, #e3f2fd);">      
+        <div class="container">      
+            <div class="section-title" data-aos="fade-up">      
+                <h2>I Nostri Corsi</h2>      
+                <p class="lead">Scopri tutti i nostri corsi di danza per ogni livello</p>      
+            </div>      
+                  
+            <div class="row">      
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">      
+                    <div class="card-custom">      
+                        <div class="card-icon">      
+                            <i class="fas fa-heart"></i>      
+                        </div>      
+                        <h4>Danze Nazionali</h4>      
+                        <p><strong>Mazurka, Valzer Viennese, Polka</strong> - Le danze della tradizione italiana che raccontano la nostra storia culturale</p>      
+                        <ul class="list-unstyled mt-3">      
+                            <li><i class="fas fa-check text-primary"></i> Mazurka tradizionale</li>      
+                            <li><i class="fas fa-check text-primary"></i> Valzer Viennese</li>      
+                            <li><i class="fas fa-check text-primary"></i> Polka</li>      
+                        </ul>      
+                    </div>      
+                </div>      
+                      
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">      
+                    <div class="card-custom">      
+                        <div class="card-icon">      
+                            <i class="fas fa-star"></i>      
+                        </div>      
+                        <h4>Ballo da Sala</h4>      
+                        <p><strong>Valzer Lento, Tango, Fox Trot</strong> - L'eleganza e la raffinatezza dei balli da sala classici</p>      
+                        <ul class="list-unstyled mt-3">      
+                            <li><i class="fas fa-check text-primary"></i> Valzer Lento</li>      
+                            <li><i class="fas fa-check text-primary"></i> Tango</li>      
+                            <li><i class="fas fa-check text-primary"></i> Fox Trot</li>      
+                        </ul>      
+                    </div>      
+                </div>      
+                      
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">      
+                    <div class="card-custom">      
+                        <div class="card-icon">      
+                            <i class="fas fa-users"></i>      
+                        </div>      
+                        <h4>Balli di Gruppo</h4>      
+                        <p><strong>Hully Gully, Mambo, Sirtaki, Tarantella</strong> - Divertimento e socializzazione in allegria</p>      
+                        <ul class="list-unstyled mt-3">      
+                            <li><i class="fas fa-check text-primary"></i> Hully Gully</li>      
+                            <li><i class="fas fa-check text-primary"></i> Mambo</li>      
+                            <li><i class="fas fa-check text-primary"></i> Sirtaki</li>      
+                            <li><i class="fas fa-check text-primary"></i> Tarantella</li>      
+                        </ul>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <div class="row mt-5">      
+                <div class="col-md-12 text-center">      
+                    <h3 class="mb-4">Livelli per Tutti</h3>      
+                    <div class="row">      
+                        <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">      
+                            <div class="card-custom">      
+                                <div class="card-icon">      
+                                    <i class="fas fa-seedling"></i>      
+                                </div>      
+                                <h5>Corso Base</h5>      
+                                <p>Per chi inizia da zero o vuole consolidare le basi</p>      
+                            </div>      
+                        </div>      
+                        <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">      
+                            <div class="card-custom">      
+                                <div class="card-icon">      
+                                    <i class="fas fa-chart-line"></i>      
+                                </div>      
+                                <h5>Corso Avanzato</h5>      
+                                <p>Per chi ha già esperienza e vuole perfezionare la tecnica</p>      
+                            </div>      
+                        </div>      
+                        <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">      
+                            <div class="card-custom">      
+                                <div class="card-icon">      
+                                    <i class="fas fa-trophy"></i>      
+                                </div>      
+                                <h5>Settore Agonistico</h5>      
+                                <p>Per chi vuole competere a livello agonistico</p>      
+                            </div>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+        </div>      
+    </section>      
+      
+    <!-- TEAM SECTION -->      
+    <section id="team" class="section">      
+        <div class="container">      
+            <div class="section-title" data-aos="fade-up">      
+                <h2>Il Nostro Team</h2>      
+                <p class="lead">Istruttori qualificati e appassionati</p>      
+            </div>      
+                  
+            <!-- TITOLO DIRETTORI TECNICI -->      
+            <div class="row mb-4">      
+                <div class="col-12 text-center">      
+                    <h3 style="color: var(--primary-navy); font-weight: 700; margin-bottom: 2rem;">      
+                        <i class="fas fa-crown" style="color: #ffd700;"></i>       
+                        DIRETTORI TECNICI       
+                        <i class="fas fa-crown" style="color: #ffd700;"></i>      
+                    </h3>      
+                    <p class="text-muted">      
+                        <i class="fas fa-info-circle"></i>       
+                        Passa il mouse sui container per scoprire di più sui nostri Direttori Tecnici      
+                    </p>      
+                </div>      
+            </div>      
+                  
+            <!-- DIRETTORI TECNICI CON LINK -->      
+            <div class="row mb-5">      
+                <!-- SIMONE DANIELE -->      
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="100">      
+                    <div class="team-card director-card director-link" onclick="window.open('direttori-tecnici.html#simone', '_blank')">      
+                        <div class="team-img">      
+                            <i class="fas fa-crown"></i>      
+                        </div>      
+                        <h5>SIMONE DANIELE</h5>      
+                        <p style="color: #ffd700; font-weight: 700; font-size: 1.1rem;">DIRETTORE TECNICO</p>      
+                        <p>Guida tecnica e artistica della scuola</p>      
+                        <div class="director-achievements">      
+                            <h6 style="color: #ffd700; margin-bottom: 1rem;">🎓 Formazione Professionale:</h6>      
+                            <ul>      
+                                <li>Programma Accademia Team Diablo Bologna</li>      
+                                <li>Aggiornamenti settimanali specialistici</li>      
+                                <li>Aerobica, Anatomia, Fisica, Inglese</li>      
+                                <li>Yoga e simulazioni di gara</li>      
+                                <li>Leader nel settore della danza sportiva</li>      
+                            </ul>      
+                        </div> 
+                         <div style="background: rgba(255,215,0,0.2); padding: 1rem; border-radius: 10px; border: 2px solid #ffd700; margin-top: 1rem;">      
+                            <h6 style="color: #ffd700; margin-bottom: 0.5rem;">📞 Contatti Diretti:</h6>      
+                            <p style="margin-bottom: 0.3rem;"><i class="fas fa-phone" style="color: #ffd700;"></i> <strong>347 9701700</strong></p>      
+                            <p style="margin-bottom: 0;"><i class="fas fa-envelope" style="color: #ffd700;"></i> <strong>daniele.simone@ballandosullonda.it</strong></p>      
+                        </div>      
+                        <div class="director-overlay">      
+                            <div class="overlay-content">      
+                                <i class="fas fa-external-link-alt"></i>      
+                                <p>Clicca per il profilo completo</p>      
+                            </div>      
+                        </div>      
+                    </div>      
+                </div>      
+                      
+                <!-- ILARIA PEDRON -->      
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="200">      
+                    <div class="team-card director-card director-link" onclick="window.open('direttori-tecnici.html#ilaria', '_blank')">      
+                        <div class="team-img">      
+                            <i class="fas fa-crown"></i>      
+                        </div>      
+                        <h5>ILARIA PEDRON</h5>      
+                        <p style="color: #ffd700; font-weight: 700; font-size: 1.1rem;">DIRETTORE TECNICO</p>      
+                        <p>Campionessa plurititolata e formatrice d'eccellenza</p>      
+                        <div class="director-achievements">      
+                            <h6 style="color: #ffd700; margin-bottom: 1rem;">🏆 Palmares Eccezionale:</h6>      
+                            <ul>      
+                                <li>Carriera iniziata nel 2003 con risultati immediati</li>      
+                                <li>Vicecampionessa Italiana Liscio Unificato 2004</li>      
+                                <li>Campionessa Regionale 2006, 2007, 2008</li>      
+                                <li>Campionessa Italiana 2012 (19/34 cl.A1)</li>      
+                                <li>Vincitrice Coppa Italia 2015</li>      
+                                <li>Tre medaglie d'oro 2017</li>      
+                            </ul>      
+                        </div>      
+                        <div style="background: rgba(255,215,0,0.2); padding: 1rem; border-radius: 10px; border: 2px solid #ffd700; margin-top: 1rem;">      
+                            <h6 style="color: #ffd700; margin-bottom: 0.5rem;">📞 Contatti Diretti:</h6>      
+                            <p style="margin-bottom: 0.3rem;"><i class="fas fa-phone" style="color: #ffd700;"></i> <strong>347 1423843</strong></p>      
+                            <p style="margin-bottom: 0;"><i class="fas fa-envelope" style="color: #ffd700;"></i> <strong>ilaria.pedron@ballandosullonda.it</strong></p>      
+                        </div>      
+                        <div class="director-overlay">      
+                            <div class="overlay-content">      
+                                <i class="fas fa-external-link-alt"></i>      
+                                <p>Clicca per il profilo completo</p>      
+                            </div>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- SEPARATORE -->      
+            <div class="row mb-4">      
+                <div class="col-12">      
+                    <hr style="border: 3px solid var(--primary-cyan); margin: 3rem 0; border-radius: 2px;">      
+                </div>      
+            </div>      
+      
+            <!-- TRAINERS -->      
+            <div class="row mb-4">      
+                <div class="col-12 text-center">      
+                    <h4 style="color: var(--primary-navy);">I Nostri Trainer Qualificati</h4>      
+                </div>      
+            </div>      
+      
+            <!-- PRIMA RIGA - 3 ELEMENTI -->      
+            <div class="row">      
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">      
+                    <div class="team-card">      
+                        <div class="team-img">      
+                            <img src="images/trainers/alberto-daniela.jpg" alt="Alberto Pittarello e Daniela Schiavon" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-users fa-3x\'></i>';">      
+                        </div>      
+                        <h5>Alberto Pittarello e Daniela Schiavon</h5>      
+                        <p class="text-primary">Trainer Qualificati</p>      
+                        <p><small>Terranegra (PD)</small></p>      
+                    </div>      
+                </div>      
+      
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">      
+                    <div class="team-card">      
+                        <div class="team-img">      
+                            <img src="images/trainers/alessio-pelliciardi.jpg" alt="Alessio Pelliciardi" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-user fa-3x\'></i>';">      
+                        </div>      
+                        <h5>Alessio Pelliciardi</h5>      
+                        <p class="text-primary">Trainer Qualificato</p>      
+                        <p><small>Meduna di Livenza (TV) </small></p>      
+                    </div>      
+                </div>      
+      
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="500">      
+                    <div class="team-card">      
+                        <div class="team-img">      
+                            <img src="images/trainers/francesco-loretta.jpg" alt="Francesco Pizzolato e Loretta Masiero" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-users fa-3x\'></i>';">      
+                        </div>      
+                        <h5>Francesco Pizzolato e Loretta Masiero</h5>      
+                        <p class="text-primary">Trainer Qualificati</p>      
+                        <p><small>Castelminio di Resana(TV)</small></p>      
+                    </div>      
+                </div>      
+            </div>      
+      
+            <!-- SECONDA RIGA - 3 ELEMENTI -->      
+            <div class="row">      
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="600">      
+                    <div class="team-card">      
+                        <div class="team-img">      
+                            <img src="images/trainers/patrick-cado.jpg" alt="Patrick Cadò" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-user fa-3x\'></i>';">      
+                        </div>      
+                        <h5>Patrick Cadò</h5>      
+                        <p class="text-primary">Trainer Qualificato</p>      
+                        <p><small>Falze' di Piave (TV), Pieve di Soligo (TV) </small></p>      
+                    </div>      
+                </div>      
+      
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="700">      
+                    <div class="team-card">      
+                        <div class="team-img">      
+                            <img src="images/trainers/fabrizio-chiara.jpg" alt="Fabrizio Trevisan e Chiara Vettore" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-users fa-3x\'></i>';">      
+                        </div>      
+                        <h5>Fabrizio Trevisan e Chiara Vettore</h5>      
+                        <p class="text-primary">Trainer Qualificati</p>      
+                        <p><small>Torre (PD), Piove di Sacco (PD), Terraglione (PD)</small></p>      
+                    </div>      
+                </div>      
+      
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="800">      
+                    <div class="team-card">      
+                        <div class="team-img">      
+                            <img src="images/trainers/giulia-roncato.jpg" alt="Giulia Roncato" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-user fa-3x\'></i>';">      
+                        </div>      
+                        <h5>Giulia Roncato</h5>      
+                        <p class="text-primary">Trainer Qualificato</p>      
+                        <p><small>Vazzola (TV), San Donà di P. (VE)</small></p>      
+                    </div>      
+                </div>      
+            </div>      
+        </div>      
+    </section>      
+      
+<!-- BALLO SOCIALE SECTION -->    
+<section id="ballo-sociale" class="section" style="background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy)); color: white; position: relative; overflow: hidden;">    
+    <!-- Background decorativo minimalista -->    
+    <div style="position: absolute; top: -20%; right: -10%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(0, 188, 212, 0.1), transparent); border-radius: 50%; z-index: 1;"></div>    
+    <div style="position: absolute; bottom: -20%; left: -10%; width: 150px; height: 150px; background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent); border-radius: 50%; z-index: 1;"></div>    
+        
+    <div class="container" style="position: relative; z-index: 2;">    
+        <div class="section-title text-center" data-aos="fade-up">    
+            <h2 style="color: var(--light-cyan); margin-bottom: 2rem; font-weight: 700;">    
+                <i class="fas fa-users" style="color: #ffd700; margin-right: 0.5rem;"></i>    
+                Ballo Sociale    
+            </h2>    
+        </div>    
+    
+        <div class="row align-items-center">    
+            <!-- COLONNA TESTO -->    
+            <div class="col-lg-6 mb-4" data-aos="fade-right">    
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 2.5rem; border-radius: 15px; backdrop-filter: blur(10px);">    
+                        
+                    <!-- Definizione -->    
+                    <p style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 2rem; color: rgba(255, 255, 255, 0.95);">    
+                        Il <strong style="color: var(--primary-cyan);">ballo sociale</strong> viene definito come l'attività che ricopre soprattutto <strong>l'aspetto ludico</strong>, praticabile da tutti e a qualsiasi età.    
+                    </p>    
+                        
+                    <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 2.5rem; color: rgba(255, 255, 255, 0.9);">    
+                        La cosa più importante è che <strong>non servono doti di talento particolari</strong>, si può praticare sia da soli che in coppia ed è una <strong style="color: var(--light-cyan);">ginnastica completa</strong> che non sottopone il fisico a stress notevoli.    
+                    </p>    
+    
+                    <!-- Obiettivi -->    
+                    <div style="background: rgba(0, 188, 212, 0.2); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--primary-cyan);">    
+                        <h4 style="color: var(--light-cyan); margin-bottom: 1.5rem; font-weight: 600;">    
+                            <i class="fas fa-bullseye" style="color: #ffd700; margin-right: 0.5rem;"></i>    
+                            Obiettivi    
+                        </h4>    
+                            
+                        <ul style="list-style: none; padding: 0; margin: 0;">    
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">    
+                                <i class="fas fa-smile" style="color: #ffd700; margin-right: 1rem; font-size: 1.1rem;"></i>    
+                                <span style="font-size: 1.1rem;">Divertimento</span>    
+                            </li>    
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">    
+                                <i class="fas fa-handshake" style="color: #ffd700; margin-right: 1rem; font-size: 1.1rem;"></i>    
+                                <span style="font-size: 1.1rem;">Socializzazione</span>    
+                            </li>    
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">    
+                                <i class="fas fa-user-check" style="color: #ffd700; margin-right: 1rem; font-size: 1.1rem;"></i>    
+                                <span style="font-size: 1.1rem;">Miglioramento della postura</span>    
+                            </li>    
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">    
+                                <i class="fas fa-walking" style="color: #ffd700; margin-right: 1rem; font-size: 1.1rem;"></i>    
+                                <span style="font-size: 1.1rem;">Miglioramento dell'andatura</span>    
+                            </li>    
+                            <li style="margin-bottom: 0; display: flex; align-items: center;">    
+                                <i class="fas fa-music" style="color: #ffd700; margin-right: 1rem; font-size: 1.1rem;"></i>    
+                                <span style="font-size: 1.1rem;">Miglioramento delle capacità di ritmo e di coordinazione</span>    
+                            </li>    
+                        </ul>    
+                    </div>    
+                </div>    
+            </div>    
+    
+            <!-- COLONNA FOTO -->    
+            <div class="col-lg-6 mb-4" data-aos="fade-left">    
+                <div class="row">    
+                    <!-- Prima foto -->    
+                    <div class="col-12 mb-3" data-aos="zoom-in" data-aos-delay="200">    
+                        <div style="position: relative; overflow: hidden; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">    
+                            <img src="images/ballo-sociale/ballo-sociale-1.jpg"     
+                                 alt="Ballo Sociale - Lezioni di gruppo"     
+                                 style="width: 100%; height: 250px; object-fit: cover;"    
+                                 onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem'; this.style.background='rgba(255,255,255,0.1)';">    
+                                
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">    
+                                <p style="margin: 0; font-weight: 600; color: var(--primary-cyan);">Divertimento per tutti</p>    
+                            </div>    
+                        </div>    
+                    </div>    
+    
+                    <!-- Seconda foto -->    
+                    <div class="col-12" data-aos="zoom-in" data-aos-delay="400">    
+                        <div style="position: relative; overflow: hidden; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">    
+                            <img src="images/ballo-sociale/ballo-sociale-2.jpg"     
+                                 alt="Ballo Sociale - Coppie che ballano"     
+                                 style="width: 100%; height: 250px; object-fit: cover;"    
+                                 onerror="this.src='images/ballando-main-logo.png'; this.style.objectFit='contain'; this.style.padding='2rem'; this.style.background='rgba(255,255,255,0.1)';">    
+                                
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">    
+                                <p style="margin: 0; font-weight: 600; color: var(--primary-cyan);">Soli o in coppia</p>    
+                            </div>    
+                        </div>    
+                    </div>    
+                </div>    
+            </div>    
+        </div>    
+    
+        <!-- SEZIONE CLASSIFICAZIONE BALLI -->    
+        <div class="row mt-5">    
+            <div class="col-12" data-aos="fade-up" data-aos-delay="600">    
+                <div style="background: rgba(255, 255, 255, 0.08); padding: 3rem 2rem; border-radius: 15px; text-align: center;">    
+                    <h3 style="color: var(--light-cyan); margin-bottom: 3rem; font-weight: 600;">    
+                        <i class="fas fa-list-alt" style="color: #ffd700; margin-right: 0.5rem;"></i>    
+                        La classificazione dei balli per disciplina    
+                    </h3>    
+                        
+                    <div class="row">    
+                        <!-- LISCIO UNIFICATO -->    
+                        <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="700">    
+                            <div style="background: rgba(0, 188, 212, 0.15); padding: 2rem 1.5rem; border-radius: 12px; height: 100%; border: 1px solid var(--primary-cyan);">    
+                                <h4 style="color: var(--primary-cyan); margin-bottom: 1.5rem; font-weight: 600;">    
+                                    LISCIO UNIFICATO    
+                                </h4>    
+                                <ul style="list-style: none; padding: 0; margin: 0; color: rgba(255, 255, 255, 0.9);">    
+                                    <li style="margin-bottom: 0.8rem; font-size: 1.1rem;">Mazurka</li>    
+                                    <li style="margin-bottom: 0.8rem; font-size: 1.1rem;">Valzer Viennese</li>    
+                                    <li style="margin-bottom: 0; font-size: 1.1rem;">Polka</li>    
+                                </ul>    
+                            </div>    
+                        </div>    
+                            
+                        <!-- BALLO DA SALA -->    
+                        <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="800">    
+                            <div style="background: rgba(255, 215, 0, 0.15); padding: 2rem 1.5rem; border-radius: 12px; height: 100%; border: 1px solid #ffd700;">    
+                                <h4 style="color: #ffd700; margin-bottom: 1.5rem; font-weight: 600;">    
+                                    BALLO DA SALA    
+                                </h4>    
+                                <ul style="list-style: none; padding: 0; margin: 0; color: rgba(255, 255, 255, 0.9);">    
+                                    <li style="margin-bottom: 0.8rem; font-size: 1.1rem;">Valzer Lento</li>    
+                                    <li style="margin-bottom: 0.8rem; font-size: 1.1rem;">Tango</li>    
+                                    <li style="margin-bottom: 0; font-size: 1.1rem;">Fox Trot</li>    
+                                </ul>    
+                            </div>    
+                        </div>    
+                            
+                        <!-- BALLI DI GRUPPO -->    
+                        <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="900">    
+                            <div style="background: rgba(0, 188, 212, 0.15); padding: 2rem 1.5rem; border-radius: 12px; height: 100%; border: 1px solid var(--primary-cyan);">    
+                                <h4 style="color: var(--primary-cyan); margin-bottom: 1.5rem; font-weight: 600;">    
+                                    BALLI DI GRUPPO    
+                                </h4>    
+                                <ul style="list-style: none; padding: 0; margin: 0; color: rgba(255, 255, 255, 0.9);">    
+                                    <li style="margin-bottom: 0.6rem; font-size: 1rem;">Hully Gully</li>    
+                                    <li style="margin-bottom: 0.6rem; font-size: 1rem;">Mambo</li>    
+                                    <li style="margin-bottom: 0.6rem; font-size: 1rem;">Sirtaki</li>    
+                                    <li style="margin-bottom: 0.6rem; font-size: 1rem;">Tarantella</li>    
+                                    <li style="margin-bottom: 0; font-style: italic; color: var(--light-cyan);">e tanti altri...</li>    
+                                </ul>    
+                            </div>    
+                        </div>    
+                    </div>    
+    
+                    <!-- Call to Action -->    
+                    <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.2);">    
+                        <p style="font-size: 1.1rem; color: var(--light-cyan); margin-bottom: 1.5rem;">    
+                            <i class="fas fa-gift" style="color: #ffd700; margin-right: 0.5rem;"></i>    
+                            <strong>Prima lezione gratuita per tutti</strong>    
+                        </p>    
+                        <a href="#sedi" class="btn btn-primary-custom" style="background: linear-gradient(45deg, #ffd700, #ffeb3b); color: var(--primary-navy); border: none; font-weight: 600; padding: 1rem 2rem;">    
+                            <i class="fas fa-calendar-plus"></i> Prenota la Tua Prova    
+                        </a>    
+                    </div>    
+                </div>    
+            </div>    
+        </div>    
+    </div>    
+</section>    
+      
+    <!-- SEZIONE AGONISTICO -->      
+    <section id="agonistico" class="section" style="background: linear-gradient(135deg, #f8f9fa, #e3f2fd);">      
+        <div class="container">      
+            <div class="section-title" data-aos="fade-up">      
+                <h2 style="color: var(--primary-navy);">      
+                    <i class="fas fa-trophy" style="color: #ffd700;"></i>       
+                    Settore Agonistico      
+                </h2>      
+                <p class="lead">I nostri atleti che competono ai massimi livelli nazionali e internazionali</p>      
+            </div>      
+                  
+            <!-- CONTAINER CON LINK ALLA PAGINA DEDICATA -->      
+            <div class="row mb-4">      
+                <div class="col-12 text-center">      
+                    <div class="agonistic-link-container" onclick="window.open('settore-agonistico.html', '_blank')" style="      
+                        background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));      
+                        color: white;      
+                        padding: 4rem 3rem;      
+                        border-radius: 20px;      
+                        cursor: pointer;      
+                        transition: all 0.3s ease;      
+                        position: relative;      
+                        overflow: hidden;      
+                        border: 3px solid #ffd700;      
+                        margin-bottom: 2rem;      
+                    " onmouseover="this.style.transform='translateY(-10px) scale(1.02)'; this.style.boxShadow='0 25px 50px rgba(255, 215, 0, 0.3)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 10px 30px rgba(0, 0, 0, 0.2)'">      
+                              
+                        <div style="position: relative; z-index: 2;">      
+                            <h3 style="color: #ffd700; margin-bottom: 2rem; font-weight: 700; font-size: 2.5rem;">      
+                                🏆 EXCELLENCE IN COMPETITION 🏆      
+                            </h3>      
+                            <p style="font-size: 1.4rem; margin-bottom: 2rem; color: var(--light-cyan); line-height: 1.6;">      
+                                I nostri atleti agonisti rappresentano l'eccellenza di Ballando Sull'Onda.<br>      
+                                <strong>12 coppie competitive</strong> nelle classi AS, A, A2, B1 e B2<br>      
+                                che partecipano a competizioni nazionali e internazionali.      
+                            </p>      
+                                  
+                            <!-- STATISTICHE RAPIDE -->      
+                            <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap;">      
+                                <div style="text-align: center;">      
+                                    <div style="font-size: 2rem; color: #ffd700; font-weight: 700;">12</div>      
+                                    <div style="color: var(--light-cyan);">Coppie Competitive</div>      
+                                </div>      
+                                <div style="text-align: center;">      
+                                    <div style="font-size: 2rem; color: #ffd700; font-weight: 700;">5</div>      
+                                    <div style="color: var(--light-cyan);">Classi Agonistiche</div>      
+                                </div>      
+                                <div style="text-align: center;">      
+                                    <div style="font-size: 2rem; color: #ffd700; font-weight: 700;">15+</div>      
+                                    <div style="color: var(--light-cyan);">Anni di Esperienza</div>      
+                                </div>      
+                            </div>      
+                                  
+                            <div class="hover-indicator" style="      
+                                display: inline-flex;      
+                                align-items: center;      
+                                gap: 1rem;      
+                                background: rgba(255, 215, 0, 0.2);      
+                                padding: 1.2rem 2.5rem;      
+                                border-radius: 50px;      
+                                border: 2px solid #ffd700;      
+                            ">      
+                                <i class="fas fa-external-link-alt" style="font-size: 1.5rem;"></i>      
+                                <span style="font-weight: 600; font-size: 1.2rem;">Clicca per scoprire tutte le coppie agonistiche</span>      
+                            </div>      
+                        </div>      
+                              
+                        <!-- Background animation -->      
+                        <div style="      
+                            position: absolute;      
+                            top: -50%;      
+                            right: -50%;      
+                            width: 200%;      
+                            height: 200%;      
+                            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);      
+                            transform: rotate(45deg);      
+                            animation: shimmer 3s infinite;      
+                        "></div>      
+                    </div>      
+                          
+                    <!-- CALL TO ACTION AGGIUNTIVO -->      
+                    <div style="      
+                        background: white;      
+                        padding: 2rem;      
+                        border-radius: 15px;      
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);      
+                        border: 2px solid var(--primary-cyan);      
+                        margin-top: 2rem;      
+                    ">      
+                        <h5 style="color: var(--primary-navy); margin-bottom: 1rem;">      
+                            <i class="fas fa-info-circle"></i> Informazioni Agonistiche      
+                        </h5>      
+                        <p style="color: #666; margin-bottom: 1rem;">      
+                            Per informazioni sui corsi agonistici e valutazioni tecniche, contatta direttamente i nostri Direttori Tecnici.      
+                        </p>      
+                        <div style="background: rgba(0, 188, 212, 0.1); padding: 1rem; border-radius: 10px;">      
+                            <strong><i class="fas fa-phone"></i> Simone Daniele  347 9701700 e Ilaria Pedron 347 1423843 </strong><br>      
+                            <strong><i class="fas fa-envelope"></i> simone.daniele@ballandosullonda.it  ilaria.pedron@ballandosullonda.it </strong>   
+                               
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+        </div>      
+    </section>      
+      
+    <!-- CONTATTI SECTION -->      
+    <section id="contatti" class="section">      
+        <div class="container">      
+            <div class="section-title" data-aos="fade-up">      
+                <h2>Contattaci</h2>      
+                <p class="lead">Siamo qui per aiutarti a iniziare il tuo viaggio nella danza</p>      
+            </div>      
+                  
+            <div class="row">      
+                <div class="col-md-8" data-aos="fade-right">      
+                    <div class="card-custom">      
+                        <h4 class="mb-4">Invia un Messaggio</h4>      
+                        <form id="contactForm">      
+                            <div class="row">      
+                                <div class="col-md-6">      
+                                    <div class="mb-3">      
+                                        <label for="nome" class="form-label">Nome *</label>      
+                                        <input type="text" class="form-control" id="nome" required>      
+                                    </div>      
+                                </div>      
+                                <div class="col-md-6">      
+                                    <div class="mb-3">      
+                                        <label for="email" class="form-label">Email *</label>      
+                                        <input type="email" class="form-control" id="email" required>      
+                                    </div>      
+                                </div>      
+                            </div>      
+                            <div class="mb-3">      
+                                <label for="telefono" class="form-label">Telefono</label>      
+                                <input type="tel" class="form-control" id="telefono">      
+                            </div>      
+                            <div class="mb-3">      
+                                <label for="sede" class="form-label">Sede di Interesse</label>      
+                                <select class="form-control" id="sede">      
+                                    <option>Seleziona una sede...</option>      
+                                    <option>Saonara (PD)</option>      
+                                    <option>Vazzola (TV)</option>      
+                                    <option>Oderzo (TV)</option>      
+                                    <option>Piove di Sacco (PD)</option>      
+                                    <option>Terranegra (PD)</option>      
+                                    <option>Terraglione (PD)</option>      
+                                    <option>Altre sedi</option>      
+                                </select>      
+                            </div>      
+                            <div class="mb-3">      
+                                <label for="corso" class="form-label">Tipo di Corso</label>      
+                                <select class="form-control" id="corso">      
+                                    <option>Seleziona un corso...</option>      
+                                    <option>Ballo Sociale - Base</option>      
+                                    <option>Ballo Sociale - Avanzato</option>      
+                                    <option>Balli di Gruppo</option>      
+                                    <option>Settore Agonistico</option>      
+                                    <option>Informazioni generali</option>      
+                                </select>      
+                            </div>      
+                            <div class="mb-3">      
+                                <label for="messaggio" class="form-label">Messaggio</label>      
+                                <textarea class="form-control" id="messaggio" rows="4" placeholder="Scrivi qui il tuo messaggio..."></textarea>      
+                            </div>      
+                            <button type="submit" class="btn btn-primary-custom">      
+                                <i class="fas fa-paper-plane"></i> Invia Messaggio      
+                            </button>      
+                        </form>      
+                    </div>      
+                </div>      
+                      
+                <div class="col-md-4" data-aos="fade-left">      
+                    <div class="card-custom">      
+                        <h5><i class="fas fa-crown text-warning"></i> I Nostri Direttori Tecnici</h5>      
+                       <div class="mb-3 p-3" style="background: linear-gradient(135deg, #f8f9fa, #e3f2fd); border-radius: 10px; border-left: 4px solid var(--primary-cyan);">      
+                            <p><strong>Simone Daniele</strong><br>Direttore Tecnico</p>      
+                            <p><i class="fas fa-phone text-primary"></i> <strong>347 9701700</strong></p>      
+                            <p><i class="fas fa-envelope text-primary"></i> <strong>simone.daniele@ballandosullonda.it</strong></p>      
+                        </div>       
+                        <div class="mb-3 p-3" style="background: linear-gradient(135deg, #f8f9fa, #e3f2fd); border-radius: 10px; border-left: 4px solid var(--primary-cyan);">      
+                            <p><strong>Ilaria Pedron</strong><br>Direttore Tecnico</p>      
+                            <p><i class="fas fa-phone text-primary"></i> <strong>347 1423843</strong></p>      
+                            <p><i class="fas fa-envelope text-primary"></i> <strong>ilaria.pedron@ballandosullonda.it</strong></p>      
+                        </div>      
+                              
+                        <h5><i class="fas fa-map-marker-alt text-primary"></i> Sedi Multiple</h5>      
+                        <p>Trova la sede più vicina a te in tutto il Veneto. Oltre 10 location per la massima comodità.</p>      
+                              
+                        <h5><i class="fas fa-gift text-primary"></i> Prova Gratuita</h5>      
+                        <p>Vieni a provare gratuitamente una lezione senza alcun impegno!</p>      
+                              
+                        <div class="social-links mt-4">      
+                            <h6>Seguici sui Social</h6>      
+                            <a href="#" class="me-3"><i class="fab fa-facebook"></i></a>      
+                            <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>      
+                            <a href="#" class="me-3"><i class="fab fa-youtube"></i></a>      
+                            <a href="#"><i class="fab fa-tiktok"></i></a>      
+                        </div>      
+                    </div>      
+                </div>      
+            </div>      
+        </div>      
+    </section>      
+      
+    <!-- FOOTER -->      
+    <footer class="footer">      
+        <div class="container">      
+            <div class="row footer-content">      
+                <div class="col-md-4">      
+                    <h5>Ballando Sull'Onda</h5>      
+                    <p>La tua scuola di danza di fiducia nel Veneto. Passione, professionalità e divertimento in ogni lezione dal 2004.</p>      
+                    <div class="social-links">      
+                        <a href="#"><i class="fab fa-facebook"></i></a>      
+                        <a href="#"><i class="fab fa-instagram"></i></a>      
+                        <a href="#"><i class="fab fa-youtube"></i></a>      
+                        <a href="#"><i class="fab fa-tiktok"></i></a>      
+                    </div>      
+                </div>      
+                      
+                <div class="col-md-4">      
+                    <h5>Link Utili</h5>      
+                    <div class="footer-links">      
+                        <a href="#about">Chi Siamo</a>      
+                        <a href="#sedi">Le Nostre Sedi</a>      
+                        <a href="#corsi">Corsi di Danza</a>      
+                        <a href="#team">Il Nostro Team</a>      
+                        <a href="#agonistico">Settore Agonistico</a>      
+                        <a href="#contatti">Contatti</a>      
+                    </div>      
+                </div>      
+                      
+                <div class="col-md-4">      
+                    <h5>Informazioni</h5>      
+                    <div class="footer-links">      
+                        <p><i class="fas fa-map-marker-alt"></i> 13 sedi in Veneto</p>      
+                        <p><i class="fas fa-users"></i> 500+ allievi attivi</p>      
+                        <p><i class="fas fa-calendar"></i> Stagione 2024/25</p>      
+                        <p><i class="fas fa-gift"></i> Lezione di prova gratuita</p>      
+                    </div>      
+                </div>      
+            </div>      
+                  
+            <div class="text-center pt-3" style="border-top: 1px solid rgba(255,255,255,0.1);">      
+                <p>&copy; 2025 Ballando Sull'Onda. Tutti i diritti riservati.  Direttori Tecnici Simone Daniele e Ilaria Pedron</p>      
+            </div>      
+        </div>      
+    </footer>      
+      
+    <!-- Scripts -->      
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>      
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>      
+          
+    <script>      
+        // Hide loading screen      
+        window.addEventListener('load', function() {      
+            setTimeout(function() {      
+                document.getElementById('loadingScreen').classList.add('hidden');      
+            }, 3000);      
+        });      
+      
+        // Initialize AOS      
+        AOS.init({      
+            duration: 1000,      
+            once: true,      
+            offset: 100      
+        });      
+      
+        // Navbar scroll effect      
+        window.addEventListener('scroll', function() {      
+            const navbar = document.getElementById('mainNavbar');      
+            if (window.scrollY > 50) {      
+                navbar.classList.add('scrolled');      
+            } else {      
+                navbar.classList.remove('scrolled');      
+            }      
+        });      
+      
+        // Smooth scrolling for anchor links      
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {      
+            anchor.addEventListener('click', function (e) {      
+                e.preventDefault();      
+                const target = document.querySelector(this.getAttribute('href'));      
+                if (target) {      
+                    const offsetTop = target.offsetTop - 80;      
+                    window.scrollTo({      
+                        top: offsetTop,      
+                        behavior: 'smooth'      
+                    });      
+                }      
+            });      
+        });      
+      
+        // Form submission      
+        document.getElementById('contactForm').addEventListener('submit', function(e) {      
+            e.preventDefault();      
+                  
+            const nome = document.getElementById('nome').value;      
+            const email = document.getElementById('email').value;      
+                  
+            if (!nome || !email) {      
+                alert('Per favore compila i campi obbligatori (Nome ed Email)');      
+                return;      
+            }      
+                  
+            alert('Grazie per il tuo messaggio! Ti contatteremo presto per organizzare la tua lezione di prova gratuita.');      
+            this.reset();      
+        });      
+      
+        // Mobile menu handling      
+        const navbarToggler = document.querySelector('.navbar-toggler');      
+        const navbarCollapse = document.querySelector('.navbar-collapse');      
+              
+        if (navbarToggler) {      
+            navbarToggler.addEventListener('click', function() {      
+                navbarCollapse.classList.toggle('show');      
+            });      
+        }      
+      
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {      
+            link.addEventListener('click', function() {      
+                if (navbarCollapse.classList.contains('show')) {      
+                    navbarCollapse.classList.remove('show');      
+                }      
+            });      
+        });    
+    
+        // Gestione touch devices per l'effetto hover delle sedi    
+        document.querySelectorAll('.sede-card-with-preview').forEach(card => {    
+            card.addEventListener('click', function(e) {    
+                // Solo per dispositivi touch    
+                if ('ontouchstart' in window) {    
+                    e.preventDefault();    
+                        
+                    // Rimuovi la classe touched da tutti gli altri    
+                    document.querySelectorAll('.sede-card-with-preview').forEach(otherCard => {    
+                        if (otherCard !== this) {    
+                            otherCard.classList.remove('touched');    
+                        }    
+                    });    
+                        
+                    // Toggle la classe touched su questo elemento    
+                    this.classList.toggle('touched');    
+                }    
+            });    
+        });    
+    
+        // Chiudi preview al tap fuori (solo touch devices)    
+        if ('ontouchstart' in window) {    
+            document.addEventListener('click', function(e) {    
+                if (!e.target.closest('.sede-card-with-preview')) {    
+                    document.querySelectorAll('.sede-card-with-preview').forEach(card => {    
+                        card.classList.remove('touched');    
+                    });    
+                }    
+            });    
+        }    
+    </script>      
+</body>      
+</html>  
