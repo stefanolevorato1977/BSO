@@ -288,20 +288,20 @@
         }    
   
         /* ===== FOTO COPPIE AGGIUNTA ===== */    
-        .coppia-photo-container {    
-            width: 80px;    
-            height: 80px;    
-            float: right;    
-            margin-left: 15px;    
-            margin-bottom: 10px;    
-            border-radius: 50%;    
-            overflow: hidden;    
-            border: 3px solid var(--primary-color);    
-            cursor: pointer;    
-            transition: all 0.3s ease;    
-            position: relative;    
-        }    
-  
+     .coppia-photo-container {  
+    width: 60px;  /* Ridotto da 80px a 60px */  
+    height: 60px; /* Ridotto da 80px a 60px */  
+    float: right;  
+    margin-left: 10px; /* Ridotto da 15px a 10px */  
+    margin-bottom: 5px; /* Ridotto da 10px a 5px */ 
+    margin-top: 25px; /* AGGIUNTO: sposta il circolo più in basso */   
+    border-radius: 50%;  
+    overflow: hidden;  
+    border: 2px solid var(--primary-color); /* Ridotto da 3px a 2px */  
+    cursor: pointer;  
+    transition: all 0.3s ease;  
+    position: relative;  
+}  
         .coppia-photo-container:hover {    
             transform: scale(1.05);    
             box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);    
@@ -468,13 +468,16 @@
             color: var(--white);    
         }    
   
-        .coppia-names {    
-            font-size: 1.5rem;    
-            color: var(--secondary-color);    
-            font-weight: 700;    
-            margin-bottom: 10px;    
-            font-family: 'Dancing Script', cursive;    
-        }    
+   /* ===== NOMI COPPIE - DIMENSIONE RIDOTTA ===== */  
+.coppia-names {  
+    font-size: 1.3rem; /* Ridotto da 1.5rem */  
+    color: var(--secondary-color);  
+    font-weight: 700;  
+    margin-bottom: 15px; /* Aumentato da 10px per dare più spazio */  
+    font-family: 'Dancing Script', cursive;  
+    line-height: 1.2; /* Aggiunto per migliore spaziatura */  
+    clear: none; /* Permette al testo di stare accanto alla foto */  
+}  
   
         .coppia-info {    
             margin-bottom: 15px;    
@@ -683,7 +686,7 @@
             }    
                 
             .coppia-names {    
-                font-size: 1.3rem;    
+                font-size: 1.2rem;    
             }    
                 
             .actions-grid {    
@@ -703,8 +706,8 @@
             }    
   
             .coppia-photo-container {    
-                width: 70px;    
-                height: 70px;    
+                width: 50px;    
+                height: 50px;    
             }    
         }    
   
