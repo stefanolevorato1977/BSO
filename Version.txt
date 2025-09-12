@@ -1,3 +1,6 @@
 Version 2.0 Stefano Levorato 
 09/09/2025 Mobile css detector java included. , Index.html --> auto redirect 
+11/09/2025 included  visualisation of sedi
+12/09 Included Direttori tecnici visualisation
+12/09 Trying to include settore agonistico
 
